@@ -3,7 +3,7 @@
 import numpy as np
 
 from coverage_assistant.embeddings import cached_document_embeddings
-from coverage_assistant.retrieval import BM25Retriever, DenseRetriever, Hit, HybridRetriever
+from coverage_assistant.retrieval import BM25Retriever, DenseRetriever, Hit, HybridRetriever, RerankingRetriever
 from coverage_assistant.schemas import Chunk
 
 
@@ -89,3 +89,51 @@ def test_embedding_cache_reuses_vectors(tmp_path):
     np.testing.assert_array_equal(a, b)
     cached_document_embeddings(emb, ["cpap", "acupuncture"], tmp_path)  # different texts -> new cache entry
     assert emb.doc_calls == 2
+
+
+class FakeReranker:
+    """Scores a passage by how many query words it contains; enough to check the reordering logic."""
+
+    def score(self, query, passages):
+        words = set(query.lower().split())
+        return [float(sum(w in p.lower() for w in words)) for p in passages]
+
+
+class FixedRetriever:
+    def __init__(self, chunks):
+        self.chunks = chunks
+        self.requested_k = None
+
+    def search(self, query, k=5):
+        self.requested_k = k
+        return [Hit(c, 1.0 / (i + 1)) for i, c in enumerate(self.chunks[:k])]
+
+
+def _c(i, text):
+    return Chunk(chunk_id=f"NCD-{i}#indications_limitations-0", ncd_id=str(i), document_id=i, document_version=1,
+                 title=f"NCD {i}", section="indications_limitations", effective_date=None, text=text)
+
+
+def test_reranker_promotes_a_low_ranked_match_from_the_pool():
+    chunks = [_c(1, "hearing aids"), _c(2, "dental exam"), _c(3, "pulmonary rehabilitation for copd breathing")]
+    base = FixedRetriever(chunks)
+    r = RerankingRetriever(base, FakeReranker(), pool=50)
+    hits = r.search("breathing program for copd", k=1)
+    assert [h.chunk.ncd_id for h in hits] == ["3"]
+    assert base.requested_k == 50  # reranks the whole pool, not just the top k
+
+
+def test_reranker_ties_keep_first_stage_order():
+    chunks = [_c(1, "alpha"), _c(2, "beta"), _c(3, "gamma")]
+    hits = RerankingRetriever(FixedRetriever(chunks), FakeReranker()).search("unrelated words", k=3)
+    assert [h.chunk.ncd_id for h in hits] == ["1", "2", "3"]
+
+
+def test_reranker_handles_empty_pool():
+    assert RerankingRetriever(FixedRetriever([]), FakeReranker()).search("q") == []
+
+
+def test_chunks_past_the_rerank_pool_follow_in_first_stage_order():
+    chunks = [_c(1, "alpha"), _c(2, "copd"), _c(3, "copd copd"), _c(4, "delta")]
+    hits = RerankingRetriever(FixedRetriever(chunks), FakeReranker(), pool=2).search("copd", k=4)
+    assert [h.chunk.ncd_id for h in hits] == ["2", "1", "3", "4"]  # 3 matches but is outside the pool

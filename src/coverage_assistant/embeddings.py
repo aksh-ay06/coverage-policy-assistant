@@ -41,6 +41,21 @@ class SentenceTransformerEmbedder:
         return self.model.encode(self.query_prefix + text, normalize_embeddings=True)
 
 
+class CrossEncoderReranker:
+    """Scores (query, passage) pairs jointly with a cross-encoder. Slower than embeddings, so it only
+    reorders a small candidate pool. Requires the `hybrid` extra."""
+
+    def __init__(self, model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2", batch_size: int = 32) -> None:
+        from sentence_transformers import CrossEncoder
+
+        self.name = model_name
+        self.model = CrossEncoder(model_name, device="cpu")
+        self.batch_size = batch_size
+
+    def score(self, query: str, passages: list[str]) -> list[float]:
+        return [float(s) for s in self.model.predict([(query, p) for p in passages], batch_size=self.batch_size)]
+
+
 def cached_document_embeddings(embedder: Embedder, texts: list[str], cache_dir: Path | None) -> np.ndarray:
     """Embed texts, reusing a .npy cache keyed by model name and a hash of the exact texts."""
     if cache_dir is None:

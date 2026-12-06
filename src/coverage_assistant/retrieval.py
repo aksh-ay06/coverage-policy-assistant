@@ -109,8 +109,45 @@ class HybridRetriever:
         return [Hit(by_id[cid], s) for cid, s in top]
 
 
-def build_retriever(kind: str, chunks: list[Chunk], model: str = "BAAI/bge-small-en-v1.5", cache_dir: Path | None = None):
-    """Factory used by the CLI and the eval so both build retrievers the same way."""
+class RerankingRetriever:
+    """Second stage: take the base retriever's top `pool` chunks and reorder them with a reranker.
+
+    The reranker reads the query and each chunk (title + text) together, so it can match
+    "breathing exercise program for COPD" to "pulmonary rehabilitation" even when the two
+    first-stage retrievers disagree about the chunk. It can only promote what is in the pool.
+    """
+
+    def __init__(self, base, reranker, pool: int = 50) -> None:
+        self.base = base
+        self.reranker = reranker
+        self.pool = pool
+
+    def search(self, query: str, k: int = 5) -> list[Hit]:
+        candidates = self.base.search(query, max(self.pool, k))
+        head, tail = candidates[: self.pool], candidates[self.pool :]
+        if not head:
+            return []
+        scores = self.reranker.score(query, [chunk_embedding_text(h.chunk) for h in head])
+        order = sorted(range(len(head)), key=lambda i: (-scores[i], i))  # ties keep first-stage order
+        lowest = min(scores)
+        # Chunks past the reranked pool keep first-stage order below every reranked chunk.
+        return ([Hit(head[i].chunk, scores[i]) for i in order] + [Hit(h.chunk, lowest - 1.0) for h in tail])[:k]
+
+
+RETRIEVERS = ("bm25", "dense", "hybrid", "rerank")
+DEFAULT_RERANKER = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+
+def build_retriever(
+    kind: str,
+    chunks: list[Chunk],
+    model: str = "BAAI/bge-small-en-v1.5",
+    cache_dir: Path | None = None,
+    reranker: str = DEFAULT_RERANKER,
+    rerank_pool: int = 20,
+):
+    """Factory used by the CLI and the eval so both build retrievers the same way.
+    'rerank' = hybrid first stage + cross-encoder reranker over its top `rerank_pool` chunks (20: see DECISIONS.md)."""
     if kind == "bm25":
         return BM25Retriever(chunks)
     from .embeddings import SentenceTransformerEmbedder
@@ -118,6 +155,11 @@ def build_retriever(kind: str, chunks: list[Chunk], model: str = "BAAI/bge-small
     dense = DenseRetriever(chunks, SentenceTransformerEmbedder(model), cache_dir)
     if kind == "dense":
         return dense
+    hybrid = HybridRetriever([BM25Retriever(chunks), dense])
     if kind == "hybrid":
-        return HybridRetriever([BM25Retriever(chunks), dense])
+        return hybrid
+    if kind == "rerank":
+        from .embeddings import CrossEncoderReranker
+
+        return RerankingRetriever(hybrid, CrossEncoderReranker(reranker), pool=rerank_pool)
     raise ValueError(f"unknown retriever: {kind}")

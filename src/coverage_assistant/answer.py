@@ -24,8 +24,8 @@ from .retrieval import Hit
 from .schemas import Answer
 
 ROOT = Path(__file__).resolve().parents[2]
-PROMPT_VERSION = "answer-v1"
-SYSTEM_PROMPT = (ROOT / "prompts" / "answer_v1.md").read_text(encoding="utf-8")
+PROMPT_VERSION = "answer-v2"  # v2 adds the passing-mention rule (q037, hearing aids); v1 kept for comparison
+SYSTEM_PROMPT = (ROOT / "prompts" / f"{PROMPT_VERSION.replace('-', '_')}.md").read_text(encoding="utf-8")
 DEFAULT_MODEL = "claude-opus-5-5"
 DEFAULT_EFFORT = "medium"
 LOG_PATH = ROOT / "logs" / "requests.jsonl"

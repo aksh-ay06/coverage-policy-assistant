@@ -5,10 +5,16 @@ In 2 of them (q018, q021) the right NCD was retrieved, but only its background s
 (item_service_description). The coverage rules live in indications_limitations, which ranked lower
 and fell outside the top k, so the model correctly said the excerpts gave no criteria.
 
-Rule ("rules expansion"): take the top-k chunks. For every NCD among them that has no
-indications_limitations chunk in the context yet, add one: the best-ranked rules chunk of that NCD
-in the retriever's pool, or, if none ranked, the NCD's first rules chunk. At most one chunk per NCD
-is added, so the context is at most 2k chunks.
+Rule ("rules expansion"), for every NCD among the top-k chunks:
+  1. If none of its indications_limitations chunks is in the context, add its best-ranked one from
+     the retriever's pool (if any ranked).
+  2. Always make sure its opening rules chunk (indications_limitations-0) is in the context. The
+     rules section opens with the covered indications in 249 of 342 NCDs.
+At most two chunks per NCD are added, so the context is at most 3k chunks.
+
+Step 2 was added after the reranker eval (2026-12-06): for CPAP (q011) the reranker kept two late
+rules chunks about research-study requirements and dropped the opening one with the coverage
+criteria. Step 1 alone didn't help, because the NCD already had "a" rules chunk.
 """
 
 from __future__ import annotations
@@ -30,19 +36,24 @@ def rules_index(chunks: list[Chunk]) -> dict[str, list[Chunk]]:
 
 
 def expand_with_rules(top: list[Hit], pool: list[Hit], rules: dict[str, list[Chunk]]) -> list[Hit]:
-    """Add one rules chunk for each NCD in `top` that lacks one. Added hits get score 0.0 (not ranked)."""
+    """Apply the rules-expansion rule above. Added hits get score 0.0 (they weren't ranked into the top k)."""
     context = list(top)
     have = {h.chunk.chunk_id for h in context}
     covered = {h.chunk.ncd_id for h in context if h.chunk.section == RULES_SECTION}
+
+    def add(c: Chunk) -> None:
+        if c.chunk_id not in have:
+            context.append(Hit(c, 0.0))
+            have.add(c.chunk_id)
+
     for ncd in dict.fromkeys(h.chunk.ncd_id for h in top):  # rank order, de-duplicated
-        if ncd in covered or ncd not in rules:
+        if ncd not in rules:
             continue
-        ranked = next((h.chunk for h in pool if h.chunk.ncd_id == ncd and h.chunk.section == RULES_SECTION and h.chunk.chunk_id not in have), None)
-        add = ranked or rules[ncd][0]
-        if add.chunk_id not in have:
-            context.append(Hit(add, 0.0))
-            have.add(add.chunk_id)
-            covered.add(ncd)
+        if ncd not in covered:
+            ranked = next((h.chunk for h in pool if h.chunk.ncd_id == ncd and h.chunk.section == RULES_SECTION), None)
+            if ranked is not None:
+                add(ranked)
+        add(rules[ncd][0])
     return context
 
 

@@ -6,6 +6,7 @@
   "ctx_rules_topk": 0.864,
   "ctx_rules_expanded": 0.924,
   "ctx_size_mean": 5.24,
+  "latency_ms_p50": 24.4,
   "by_phrasing": {
     "plain": {
       "recall@5": 0.96,
@@ -82,6 +83,7 @@
         "30.3",
         "30.3.3"
       ],
+      "latency_ms": 28.2,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -110,6 +112,7 @@
       "gold": [
         "30.3.3"
       ],
+      "latency_ms": 24.4,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -139,6 +142,7 @@
         "30.3",
         "30.3.3"
       ],
+      "latency_ms": 21.1,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -167,6 +171,7 @@
       "gold": [
         "240.4"
       ],
+      "latency_ms": 22.2,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -195,6 +200,7 @@
       "gold": [
         "240.4"
       ],
+      "latency_ms": 22.7,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -224,6 +230,7 @@
         "240.4",
         "240.4.1"
       ],
+      "latency_ms": 27.9,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -252,6 +259,7 @@
       "gold": [
         "50.3"
       ],
+      "latency_ms": 24.8,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -280,6 +288,7 @@
       "gold": [
         "160.27"
       ],
+      "latency_ms": 24.8,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -308,6 +317,7 @@
       "gold": [
         "240.4"
       ],
+      "latency_ms": 25.0,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -336,6 +346,7 @@
       "gold": [
         "240.2"
       ],
+      "latency_ms": 25.6,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -364,6 +375,7 @@
       "gold": [
         "280.7"
       ],
+      "latency_ms": 24.9,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -392,6 +404,7 @@
       "gold": [
         "280.4"
       ],
+      "latency_ms": 22.0,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -420,6 +433,7 @@
       "gold": [
         "280.16"
       ],
+      "latency_ms": 33.6,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -448,6 +462,7 @@
       "gold": [
         "210.14"
       ],
+      "latency_ms": 29.4,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -477,6 +492,7 @@
       "gold": [
         "210.1"
       ],
+      "latency_ms": 20.4,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -506,6 +522,7 @@
       "gold": [
         "210.9"
       ],
+      "latency_ms": 20.3,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 0.0,
       "ctx_rules_expanded": 1.0,
@@ -535,6 +552,7 @@
       "gold": [
         "210.12"
       ],
+      "latency_ms": 19.7,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -563,6 +581,7 @@
       "gold": [
         "100.1"
       ],
+      "latency_ms": 21.6,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -591,6 +610,7 @@
       "gold": [
         "210.13"
       ],
+      "latency_ms": 23.1,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 0.0,
       "ctx_rules_expanded": 1.0,
@@ -620,6 +640,7 @@
       "gold": [
         "150.3"
       ],
+      "latency_ms": 19.3,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -648,6 +669,7 @@
       "gold": [
         "80.7"
       ],
+      "latency_ms": 23.4,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -677,6 +699,7 @@
       "gold": [
         "80.12"
       ],
+      "latency_ms": 25.3,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -705,6 +728,7 @@
       "gold": [
         "200.3"
       ],
+      "latency_ms": 31.2,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -734,6 +758,7 @@
       "gold": [
         "40.1"
       ],
+      "latency_ms": 27.6,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -762,6 +787,7 @@
       "gold": [
         "20.29"
       ],
+      "latency_ms": 27.6,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -790,6 +816,7 @@
       "gold": [
         "20.10.1"
       ],
+      "latency_ms": 24.4,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -818,6 +845,7 @@
       "gold": [
         "240.8"
       ],
+      "latency_ms": 19.6,
       "ctx_ncd_topk": 0.0,
       "ctx_rules_topk": 0.0,
       "ctx_rules_expanded": 0.0,
@@ -846,6 +874,7 @@
       "gold": [
         "20.32"
       ],
+      "latency_ms": 26.5,
       "ctx_ncd_topk": 0.0,
       "ctx_rules_topk": 0.0,
       "ctx_rules_expanded": 0.0,
@@ -875,6 +904,7 @@
       "gold": [
         "210.4.1"
       ],
+      "latency_ms": 24.3,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -904,6 +934,7 @@
         "30.3.2",
         "30.3.3"
       ],
+      "latency_ms": 23.1,
       "ctx_ncd_topk": 0.5,
       "ctx_rules_topk": 0.5,
       "ctx_rules_expanded": 0.5,
@@ -932,6 +963,7 @@
       "gold": [
         "110.6"
       ],
+      "latency_ms": 25.3,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -961,6 +993,7 @@
       "gold": [
         "160.24"
       ],
+      "latency_ms": 24.8,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -989,6 +1022,7 @@
       "gold": [
         "210.15"
       ],
+      "latency_ms": 21.3,
       "ctx_ncd_topk": 1.0,
       "ctx_rules_topk": 1.0,
       "ctx_rules_expanded": 1.0,
@@ -1005,6 +1039,7 @@
   "config": {
     "retriever": "hybrid",
     "model": "BAAI/bge-small-en-v1.5",
+    "reranker": null,
     "k": 5,
     "max_chars": 1500,
     "corpus": "full",

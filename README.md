@@ -13,22 +13,25 @@ refusal instead.
 Why this project exists, with links to the payer job postings it targets: [PROJECT_PLAN.md](PROJECT_PLAN.md).
 Why it's built this way: [DECISIONS.md](DECISIONS.md).
 
-> Status: **v1 in progress.** Retrieval, answering and both evals work end to end. On 40 questions the
-> assistant answers 31 of 33 answerable questions, refuses all 7 unanswerable ones, and every quote
-> it gives appears word for word in the policy. The 2 misses are retrieval-ranking failures.
+> Status: **v1 in progress.** Retrieval, answering and both evals work end to end. With the reranker
+> and prompt `answer-v2`, the assistant answers all 33 answerable questions, refuses all 7
+> unanswerable ones, and every quote appears word for word in the policy. Every fix was designed
+> on these same 40 questions, so this is a training score: a held-out set is next.
 
 ## Results so far
 
 ### Answers (end to end)
 
-40 questions (33 answerable, 7 unanswerable), hybrid retrieval, Claude Opus 5.5 at effort medium,
-prompt `answer-v1`. "Rules expansion" adds the coverage-rules section of every retrieved NCD that
+40 questions (33 answerable, 7 unanswerable), Claude Opus 5.5 at effort medium. Rows 1–3 use
+prompt `answer-v1`; row 4 uses `answer-v2`. "Rules expansion" adds the coverage-rules section of every retrieved NCD that
 lacks one (see [DECISIONS.md](DECISIONS.md)).
 
 | Context given to the model | Answered (answerable) | Refused (unanswerable) | Quotes verbatim | Cites a gold NCD | Retries | p50 / p95 | Cost per question |
 |---|---|---|---|---|---|---|---|
 | Top 5 chunks | 0.879 | 1.00 | 1.00 | 1.00 | 0 | 7.5 s / 15.7 s | $0.033 |
 | **Top 5 + rules expansion** | **0.939** | 1.00 | 1.00 | 1.00 | 0 | 7.4 s / 15.1 s | $0.034 |
+| Reranked top 5 + rules expansion | 0.970 | 0.857 | 1.00 | 1.00 | 0 | 8.3 s / 16.2 s | $0.035 |
+| **Reranked + opening rules chunk + prompt `answer-v2`** | **1.00** | **1.00** | 1.00 | 1.00 | 0 | 8.9 s / 14.7 s | $0.037 |
 
 Result files: [top 5](evals/results/2026-12-05-answer-answer-v1-top-k-claude-opus-5-5-medium-n40.json),
 [rules expansion](evals/results/2026-12-05-answer-answer-v1-rules-claude-opus-5-5-medium-n40.json).
@@ -47,6 +50,17 @@ What the numbers say:
   raises that to 0.924 for about 0.25 extra chunks per question. The retrieval eval now reports both.
 - **Still failing:** pulmonary rehab (q029) and TAVR (q030). The right NCD never reaches the top-5
   chunks, so the model correctly refuses. This is a ranking problem (reranker or weighted RRF).
+- **The reranker fixes TAVR and pulmonary rehab but breaks two others**, so it isn't the default
+  yet. CPAP (q011) lost the chunk with the coverage criteria (rules expansion only fills an NCD
+  with *no* rules chunk). On hearing aids (q037) it surfaced a clinical-trials NCD that lists hearing
+  aids as statutorily excluded, and the model answered "No" from that quote. The quote is real, but
+  a passing example in another service's policy isn't a coverage policy, so q037 stays unanswerable
+  and this counts as a failure. Details in [DECISIONS.md](DECISIONS.md).
+- **Two targeted fixes recovered both.** Each NCD in the context now also brings its opening rules
+  chunk (where the covered indications usually are), and prompt `answer-v2` says not to answer from
+  a service named only in passing in another NCD. Result: 40/40, with no new wrong refusals.
+- **40/40 is a training score.** Every fix since the first run was designed after reading failures in
+  these same questions. A fresh held-out set is the real test.
 - **Not yet measured:** whether answers *mean* what their quotes say. The citation check proves a
   quote exists, not that it supports the claim. That needs the faithfulness judge.
 
@@ -63,12 +77,18 @@ and embedding results by rank, using reciprocal rank fusion (RRF, k=60).
 | Dense, all-MiniLM-L6-v2 | 0.92 | 0.78 | 1.00 | 1.00 | 0.94 | 0.82 | |
 | **Hybrid, BM25 + bge-small** | **0.96** | 0.72 | 1.00 | 1.00 | **0.97** | 0.77 | 37 ms |
 | Hybrid, BM25 + MiniLM | **0.96** | 0.73 | 1.00 | 1.00 | **0.97** | 0.78 | |
+| **Hybrid + cross-encoder rerank (top 20)** | **1.00** | **0.88** | 1.00 | 1.00 | **1.00** | **0.91** | 1.8 s |
 
 Result files: [`evals/results/`](evals/results/). R@5 = recall@5. Latency is per query on a
 laptop CPU, with the embedding index cached. p50 is measured for BM25 and hybrid bge-small only.
 
 What the numbers say:
 
+- **A cross-encoder reranker fixes the last two misses.** `ms-marco-MiniLM-L-6-v2` re-scores the
+  hybrid top 20 by reading the question and each chunk together. Pulmonary rehab and TAVR, both at
+  hybrid rank 7, move into the top 5, MRR rises from 0.77 to 0.91, and the right NCD's rules section
+  reaches the model for all 33 questions (0.924 before). The cost is 1.8 s per query on a laptop
+  CPU. It stays opt-in (`--retriever rerank`): in the answer eval it fixed 2 questions and broke 2 (see above).
 - **Hybrid fixes all 6 of BM25's plain-language misses**: CPAP ("breathing machine"),
   depression screening, hepatitis C, PrEP ("the pill that prevents HIV") and both redirect cases.
 - **It breaks one question BM25 got right.** For "replace my heart valve through a tube instead
@@ -108,6 +128,7 @@ uv run coverage ask "Will Medicare pay for a breathing machine?"
 uv run pytest                                              # deterministic tests: parsing, chunking, ranking, citation checks
 uv run python evals/run_retrieval_eval.py                  # BM25 on the full corpus; saves evals/results/<date>-bm25-full-n<N>.json
 uv run python evals/run_retrieval_eval.py --retriever hybrid --model BAAI/bge-small-en-v1.5
+uv run python evals/run_retrieval_eval.py --retriever rerank   # hybrid + cross-encoder over the top 20 (--rerank-pool)
 uv run python evals/run_retrieval_eval.py --fixture --no-save   # what CI runs (6 committed NCDs, no network)
 uv run python evals/run_answer_eval.py --estimate         # answer eval cost estimate, no API calls (~$1.40 for 40 questions on Opus 5.5)
 uv run python evals/run_answer_eval.py --limit 5          # paid: retrieve, answer and score
@@ -133,13 +154,13 @@ With `--fixture`, the eval only scores questions whose gold policies are among t
 src/coverage_assistant/
   ingest.py      CMS API client, HTML cleaning (fields arrive double-escaped)
   chunking.py    section-aware chunks with NCD ID, version, section, effective date
-  retrieval.py   BM25 (written from scratch), dense, and RRF hybrid retrievers, all with the same search(query, k)
-  context.py     context assembly: top-k chunks plus each retrieved NCD's coverage-rules section
+  retrieval.py   BM25 (written from scratch), dense, RRF hybrid and cross-encoder reranking retrievers, all with the same search(query, k)
+  context.py     context assembly: top-k chunks plus each retrieved NCD's opening and best-ranked rules chunks
   embeddings.py  local sentence-transformers embedder and an embedding cache keyed by the chunk texts
   answer.py      answering step: Claude structured output, citation check, one retry, downgrade, JSONL log
   schemas.py     Chunk, Answer, Citation, EvalQuestion
   cli.py         `coverage ingest | chunk | search | ask`
-prompts/         versioned system prompts (answer_v1.md); PROMPT_VERSION is logged on every request
+prompts/         versioned system prompts (answer_v1.md, answer_v2.md); PROMPT_VERSION is logged on every request
 evals/           question set, retrieval and answer eval runners, dated results
 tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI)
 ```
@@ -156,7 +177,13 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] First live answer eval run (answered 0.879, refused 1.00)
 - [x] Rules expansion in context assembly: answered 0.879 → 0.939, and a retrieval metric for what the model sees
 - [x] Hybrid retrieval (BM25 + embeddings, RRF): plain-language recall@5 rises from 0.76 to 0.96
-- [ ] Fix the RRF failure on TAVR (weighted RRF or a reranker), and recover MRR
+- [x] Fix the RRF failure on TAVR and recover MRR: cross-encoder reranker, recall@5 1.00, MRR 0.91 (retrieval only)
+- [x] Answer eval with the reranker: answered 0.97, refused 0.857 (q011 lost its criteria chunk; q037 answered from a passing mention)
+- [x] Rules expansion always adds each NCD's opening rules chunk (q011); built, retrieval-checked
+- [x] Prompt `answer-v2`: don't answer from a service named only in passing in another policy (q037); built
+- [x] Answer eval of both fixes with the reranker: 40/40 (training score)
+- [ ] Held-out eval set written before running the system on it
+- [ ] Decide the default retriever (hybrid or rerank)
 - [ ] Faithfulness judge (an LLM grading answers), checked against hand labels
 - [ ] FastAPI + Docker, and a demo GIF
 

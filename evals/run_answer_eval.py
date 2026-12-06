@@ -24,7 +24,7 @@ from pathlib import Path
 from coverage_assistant.answer import DEFAULT_MODEL, PRICES, PROMPT_VERSION, SYSTEM_PROMPT, answer_question, format_context
 from coverage_assistant.chunking import read_chunks
 from coverage_assistant.context import MODES, build_context, rules_index
-from coverage_assistant.retrieval import build_retriever
+from coverage_assistant.retrieval import RETRIEVERS, build_retriever
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -63,7 +63,7 @@ def score(rows: list[dict]) -> dict:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--retriever", choices=["bm25", "dense", "hybrid"], default="hybrid")
+    p.add_argument("--retriever", choices=RETRIEVERS, default="hybrid")
     p.add_argument("-k", type=int, default=5)
     p.add_argument("--model", default=DEFAULT_MODEL)
     p.add_argument("--effort", default="medium")
@@ -116,7 +116,7 @@ def main() -> None:
     summary = score(rows)
     summary["config"] = {"retriever": args.retriever, "k": args.k, "context": args.context, "model": args.model, "effort": args.effort, "prompt_version": PROMPT_VERSION, "ids": args.ids}
     print(json.dumps({k: v for k, v in summary.items() if k != "config"}, indent=2))
-    out = ROOT / "evals" / "results" / f"{date.today()}-answer-{PROMPT_VERSION}-{args.context}-{args.model}-{args.effort}-n{len(rows)}{'-subset' if args.ids else ''}.json"
+    out = ROOT / "evals" / "results" / f"{date.today()}-answer-{PROMPT_VERSION}-{'' if args.retriever == 'hybrid' else args.retriever + '-'}{args.context}-{args.model}-{args.effort}-n{len(rows)}{'-subset' if args.ids else ''}.json"
     out.write_text(json.dumps({**summary, "per_question": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"saved {out.relative_to(ROOT)}")
 

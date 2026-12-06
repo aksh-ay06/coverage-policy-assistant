@@ -116,6 +116,85 @@ yourself, and rewrite it in your own words when you do. Interviewers will ask wh
 - **Would change if:** the answer re-run doesn't recover q018 and q021, or the extra chunk lowers
   accuracy elsewhere.
 
+## 2026-12-06: Cross-encoder reranker over the hybrid top 20 (proposed, opt-in for now)
+
+- **Trigger:** after rules expansion, the 2 remaining answer-eval misses were ranking failures.
+  Pulmonary rehab (q029, "breathing exercise program for my COPD") and TAVR (q030, "replace my heart
+  valve through a tube") both sat at hybrid rank 7: in the pool, but outside the top-5 chunks.
+- **Model:** `cross-encoder/ms-marco-MiniLM-L-6-v2` (about 90 MB, local CPU, no API cost). It reads
+  the question and each chunk (title + text) together, instead of comparing two separate vectors.
+- **Evidence** (33 answerable questions, [`evals/results/`](evals/results/)):
+
+  | | Hybrid | Rerank, pool 50 | **Rerank, pool 20** | Rerank, pool 10 |
+  |---|---|---|---|---|
+  | NCD recall@5 | 0.97 | 1.00 | 1.00 | 1.00 |
+  | MRR | 0.771 | 0.905 | 0.907 | 0.894 |
+  | Rules section in context (after expansion) | 0.924 | 0.985 | **1.00** | 1.00 |
+  | p50 retrieval latency | 24 ms | 3.9 s | 1.8 s | 1.3 s |
+
+  - Fixes both q029 (now rank 3) and q030 (now rank 1). 7 other questions move up, most to rank 1.
+  - Regressions vs. hybrid: q012, q013 and q023 drop a rank or two (all still in the top 5). With
+    pool 50, q003 (multi-NCD) lost one gold NCD's rules section; pool 20 keeps it.
+- **Why pool 20:** same accuracy as 50 at half the latency; both fixed questions sit at hybrid rank 7,
+  so 10 leaves little margin.
+- **Cost:** +1.8 s per question on a laptop CPU, against about 7.5 s for the LLM call. It is the
+  biggest latency cost in retrieval. A GPU, a smaller pool or batching would cut it.
+- **Answer eval (40 questions, $1.39,
+  [`evals/results/`](evals/results/2026-12-06-answer-answer-v1-rerank-rules-claude-opus-5-5-medium-n40.json)):**
+  answered-when-answerable 0.939 → 0.970 (32/33); refused-when-unanswerable 1.00 → 0.857 (6/7);
+  citations still 1.00 valid; p50 latency 7.4 s → 8.3 s; $0.035 per question.
+  - Fixed: q029 (pulmonary rehab) and q030 (TAVR), both answered from the right NCD.
+  - **New miss, q011 (CPAP):** the reranker swapped NCD 240.4's first rules chunk (the coverage
+    criteria) for two later ones. Rules expansion only adds a rules chunk when an NCD has none, so it
+    didn't help. The retrieval metric scored this as a hit because it counts *any* rules chunk.
+    Both the expansion rule and the metric are too coarse.
+  - **New "wrong answer", q037 (hearing aids):** the reranker surfaced NCD 310.1 (clinical trials),
+    which lists hearing aids as "statutorily excluded from coverage". The model answered "No" from
+    that quote and said it was a passing mention, not a hearing-aid policy. That is grounded and
+    correct, so this is an eval-label question rather than a model error: the label says no NCD
+    addresses hearing aids. **Decided (2026-12-06, by me): q037 stays unanswerable.** A passing
+    example inside the clinical-trials policy isn't a coverage policy for hearing aids, so the
+    assistant should not answer from it. This counts as a real failure: the fix belongs in the
+    prompt (don't answer from a service named only in passing in another service's policy).
+- **Status:** opt-in. With both fixes below it scores 40/40, so it is the candidate default.
+  **Decide:** make `rerank` the default (+1.5 s per question), or wait for a held-out eval set.
+
+## 2026-12-06: Rules expansion always includes the opening rules chunk; prompt answer-v2 (proposed)
+
+- **q011 (CPAP) fix, context:** for every NCD in the top k, also add its opening rules chunk
+  (`indications_limitations-0`) if it is missing. The rules section opens with the covered
+  indications in 249 of 342 NCDs (checked by keyword); for CPAP it holds the coverage criteria.
+  - Retrieval eval, rerank top 20: opening chunk of the gold NCD in the top 5 = 0.818 before
+    expansion, 1.00 after. So about 1 question in 5 was at risk of the q011 failure, not just q011.
+  - Cost: mean context grows from 5.27 to 6.3 chunks (hybrid 5.24 → 5.85). Estimated full-run cost
+    $1.64 vs. $1.39.
+  - Metric honesty: "opening chunk after expansion" equals "gold NCD in the top k" by construction,
+    so it shows the rule works, not that the opening chunk is always the right one.
+- **q037 (hearing aids) fix, prompt `answer-v2`:** one added rule. Answer only from an NCD whose
+  subject is the service asked about; a service named in passing inside another NCD (an example in
+  a list, a comparison, an aside) doesn't count. `answer_v1.md` is kept for comparison.
+- **Risk to watch:** the new rule could make the model refuse redirect or multi-NCD questions where the
+  answer legitimately comes from a broader NCD (for example acupuncture's parent NCD 30.3).
+- **Answer eval (40 questions, reranker + both fixes, $1.49,
+  [`evals/results/`](evals/results/2026-12-06-answer-answer-v2-rerank-rules-claude-opus-5-5-medium-n40.json)):**
+  answered-when-answerable 1.00 (33/33), refused-when-unanswerable 1.00 (7/7), citations 1.00
+  valid, 0 retries. p50 / p95 latency 8.9 s / 14.7 s; $0.037 per question.
+  - q011 (CPAP) now answered from the opening chunk; q037 (hearing aids) now refused.
+  - No new wrong refusals. Compared with the v1 reranker run, only q011 and q037 changed outcome;
+    q012, q015 and q030 changed which NCDs they cite (one fewer, one fewer, one more).
+  - Checked by hand against the gold notes: q011, q029 (redirect to LCDs, no invented criteria),
+    q030 (symptomatic covered, asymptomatic only under CED, heart-team and facility rules), q037.
+- **Overfitting caveat, the big one:** every fix since the first run (rules expansion, reranker,
+  opening chunk, the v2 rule) was designed after reading failures in these same 40 questions. 40/40
+  is a training score. The next honest number comes from a fresh held-out set written before
+  running the system on it.
+- **Would change if:** the held-out set shows wrong refusals from the v2 rule, or misses the
+  reranker doesn't fix.
+- **Overfitting risk:** the reranker was chosen after seeing 2 failures in a 33-question set, so
+  the gain is optimistic. A larger, fresh question set is the real test.
+- **Would change if:** the answer eval regresses, or a medical-domain or larger reranker
+  (for example bge-reranker-base) does better on a bigger eval set.
+
 ## TODO: decisions you own next
 
 - [ ] Confirm the model after the first eval run, or try Sonnet 5.5 / Haiku 5.5 on the same questions

@@ -35,7 +35,8 @@ def test_background_only_ncd_gets_its_best_ranked_rules_chunk():
     # A's background is in the top 2; A's second rules chunk ranks above its first in the pool.
     r = ListRetriever([BG_A, RULES_B0, RULES_A1, RULES_A0])
     ctx = build_context(r, "q", k=2, mode="rules", rules=rules_index(ALL))
-    assert ids(ctx) == [BG_A.chunk_id, RULES_B0.chunk_id, RULES_A1.chunk_id]
+    # It also gets its opening rules chunk (A0), which holds the covered indications.
+    assert ids(ctx) == [BG_A.chunk_id, RULES_B0.chunk_id, RULES_A1.chunk_id, RULES_A0.chunk_id]
 
 
 def test_unranked_rules_fall_back_to_first_rules_chunk():
@@ -53,7 +54,13 @@ def test_top_k_mode_is_unchanged_retrieval():
     assert ids(build_context(r, "q", k=2, mode="top-k")) == [BG_A.chunk_id, RULES_B0.chunk_id]
 
 
-def test_context_is_at_most_2k():
-    r = ListRetriever([BG_A, BG_C, RULES_B0])
+def test_opening_rules_chunk_added_when_ncd_has_only_a_later_one():
+    # The CPAP case (q011): a later rules chunk is in the context, the opening one with the criteria isn't.
+    top = [Hit(RULES_A1, 1.0)]
+    assert ids(expand_with_rules(top, top, rules_index(ALL))) == [RULES_A1.chunk_id, RULES_A0.chunk_id]
+
+
+def test_context_is_at_most_3k():
+    r = ListRetriever([BG_A, BG_C, RULES_B0, RULES_A1, RULES_A0])
     ctx = build_context(r, "q", k=3, mode="rules", rules=rules_index(ALL))
-    assert len(ctx) <= 6 and len({h.chunk.chunk_id for h in ctx}) == len(ctx)
+    assert len(ctx) <= 9 and len({h.chunk.chunk_id for h in ctx}) == len(ctx)
