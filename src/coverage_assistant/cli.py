@@ -1,0 +1,50 @@
+"""Command line: `coverage ingest | chunk | search "<question>"`."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RAW_DIR = ROOT / "data" / "raw" / "ncd"
+CHUNKS = ROOT / "data" / "processed" / "chunks.jsonl"
+
+
+def main(argv: list[str] | None = None) -> None:
+    p = argparse.ArgumentParser(prog="coverage")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    ing = sub.add_parser("ingest", help="download NCDs from the CMS Coverage API")
+    ing.add_argument("--force", action="store_true")
+    ch = sub.add_parser("chunk", help="build data/processed/chunks.jsonl")
+    ch.add_argument("--max-chars", type=int, default=1500)
+    s = sub.add_parser("search", help="BM25 search over chunks")
+    s.add_argument("question")
+    s.add_argument("-k", type=int, default=5)
+    args = p.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):  # Windows consoles default to cp1252 and mangle § and ’
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+    if args.cmd == "ingest":
+        from .ingest import fetch_all
+
+        n = fetch_all(RAW_DIR, force=args.force)
+        print(f"fetched {n} new NCDs into {RAW_DIR}")
+    elif args.cmd == "chunk":
+        from .chunking import chunk_all, write_chunks
+        from .ingest import load_raw
+
+        chunks = chunk_all(load_raw(RAW_DIR), args.max_chars)
+        write_chunks(chunks, CHUNKS)
+        print(f"wrote {len(chunks)} chunks to {CHUNKS}")
+    elif args.cmd == "search":
+        from .chunking import read_chunks
+        from .retrieval import BM25Retriever
+
+        for h in BM25Retriever(read_chunks(CHUNKS)).search(args.question, args.k):
+            preview = h.chunk.text[:160].replace("\n", " ")
+            print(f"{h.score:6.2f}  {h.chunk.chunk_id}  [{h.chunk.title}]\n        {preview}...")
+
+
+if __name__ == "__main__":
+    main()
