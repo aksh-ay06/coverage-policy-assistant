@@ -2,7 +2,7 @@
 
     uv run python evals/run_answer_eval.py --estimate        # token and cost estimate, no API calls
     uv run python evals/run_answer_eval.py --limit 5         # small paid smoke run
-    uv run python evals/run_answer_eval.py                   # all 40 questions
+    uv run python evals/run_answer_eval.py                   # all 60 training questions (hybrid by default)
 
 Deterministic metrics (no LLM judge yet):
   - refusal behaviour: unanswerable questions must come back supported=False; all others supported=True
@@ -63,7 +63,7 @@ def score(rows: list[dict]) -> dict:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--retriever", choices=RETRIEVERS, default="rerank")
+    p.add_argument("--retriever", choices=RETRIEVERS, default="hybrid")
     p.add_argument("-k", type=int, default=5)
     p.add_argument("--model", default=DEFAULT_MODEL)
     p.add_argument("--effort", default="medium")

@@ -150,7 +150,7 @@ CMS Coverage API ──> ingest.py ──> data/raw/ncd/*.json (cache)
                      chunking.py ──> data/processed/chunks.jsonl
                                    │   (section chunks + one chunk per DME list row)
                                    ▼
-                question ──> retrieval (BM25 + dense, RRF ─> cross-encoder rerank of top 20)
+                question ──> retrieval (BM25 + dense, RRF; optional cross-encoder rerank of top 20)
                                    │ ranked pool
                                    ▼
                      context.py: top 5 (at most 1 list row per NCD), then for each NCD add

@@ -13,11 +13,13 @@ refusal instead.
 Why this project exists, with links to the payer job postings it targets: [PROJECT_PLAN.md](PROJECT_PLAN.md).
 Why it's built this way: [DECISIONS.md](DECISIONS.md).
 
-> Status: **v1 in progress.** Retrieval, answering and both evals work end to end. With the reranker
-> and prompt `answer-v2`, the assistant answers all 33 answerable questions, refuses all 7
-> unanswerable ones, and every quote appears word for word in the policy. Every fix was designed
-> on these same 40 questions, so that is a training score. **On a 36-question held-out set, run
-> once: 27/29 answerable answered (0.931), 7/7 unanswerable refused, citations 1.00 valid.**
+> Status: **v1 in progress.** Retrieval, answering and both evals work end to end. On 60 training
+> questions (with the reranker), the assistant answers 50 of 51 answerable questions, refuses all 9
+> unanswerable ones, and every quote appears word for word in the policy; every fix was designed on
+> these questions, so that is a training score. **Held-out sets, each run once: set 1, 27/29
+> answered and 7/7 refused; set 2, 28/28 answered and 5/7 refused (both misses are label errors).**
+> The default retriever is now hybrid (no reranker); all answer results above used the reranker,
+> so the hybrid default hasn't been measured end to end yet.
 
 ## Results so far
 
@@ -97,7 +99,7 @@ uv run coverage search "Will Medicare pay for a breathing machine?" --retriever 
 
 # answering needs the llm extra and Anthropic credentials (ant auth login, or set ANTHROPIC_API_KEY)
 uv sync --extra hybrid --extra llm
-uv run coverage ask "Will Medicare pay for a breathing machine?"   # hybrid + rerank (default), rules expansion, answer-v2
+uv run coverage ask "Will Medicare pay for a breathing machine?"   # hybrid (default; --retriever rerank to compare), rules expansion, answer-v2
 ```
 
 ## Tests and evals
@@ -170,9 +172,9 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] Answer eval on all 60 training questions with the new chunks: answered 0.941 (48/51), refused 9/9; list rows still retrieved imprecisely, hospital-bed question crowded out
 - [x] Row-level gold labels for list questions, a cap of one list row per NCD in the top 5, and plural stripping in BM25: list rows in context 0.60 → 0.80; retrieval-only
 - [x] Answer eval with these changes: answered 0.980 (50/51), refused 9/9; open: patient lift (q045), PSA dropped by the reranker (q054)
-- [x] Default retriever: hybrid + cross-encoder rerank
+- [x] Default retriever: hybrid + cross-encoder rerank (2026-12-06)
 - [x] List pointer rows ("See Patient Lifts") carry their target row: patient lift fixed with hybrid, not with rerank; a larger reranker was worse (retrieval-only)
-- [ ] Revisit the default retriever (the held-out run and the lab-test questions lean hybrid)
+- [x] Default retriever back to hybrid (reranker kept as `--retriever rerank`); not yet measured end to end
 - [x] Second held-out set (35 questions): answered 1.00, refused 0.714; both "wrong answers" are label errors
 - [ ] Faithfulness judge (an LLM grading answers), checked against hand labels
 - [ ] FastAPI + Docker, and a demo GIF

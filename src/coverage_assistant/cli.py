@@ -28,7 +28,7 @@ def main(argv: list[str] | None = None) -> None:
     a = sub.add_parser("ask", help="answer a question with citations (needs Anthropic credentials)")
     a.add_argument("question")
     a.add_argument("-k", type=int, default=5)
-    a.add_argument("--retriever", choices=["bm25", "dense", "hybrid", "rerank"], default="rerank")
+    a.add_argument("--retriever", choices=["bm25", "dense", "hybrid", "rerank"], default="hybrid")
     a.add_argument("--context", choices=["top-k", "rules"], default="rules", help="add each retrieved NCD's rules section")
     a.add_argument("--model", default=None, help="Claude model (default: ANSWER_MODEL or claude-opus-5-5)")
     args = p.parse_args(argv)

@@ -35,7 +35,7 @@ what to keep or reject are mine. Entries marked **proposed** aren't settled yet.
 - **Next:** add embeddings plus reciprocal rank fusion, and keep them only if recall@5 improves on
   paraphrased questions.
 
-## 2026-12-05: I use hybrid retrieval (BM25 + dense, RRF k=60) as the first stage (default until 2026-12-06, now under the reranker)
+## 2026-12-05: I use hybrid retrieval (BM25 + dense, RRF k=60) (the default again since 2026-12-06)
 
 - **Alternatives:** BM25 only; dense only; weighted score blending (alpha * BM25 + (1 - alpha) * cosine).
 - **Evidence** (33 answerable questions, [`evals/results/`](evals/results/)):
@@ -117,7 +117,7 @@ what to keep or reject are mine. Entries marked **proposed** aren't settled yet.
   `ctx_rules_expanded` next to recall@k, and the answer eval records `--context` in its config and filename.
 - **I'd change it if:** the extra chunk lowers accuracy elsewhere.
 
-## 2026-12-06: I added a cross-encoder reranker over the hybrid top 20 (default since 2026-12-06)
+## 2026-12-06: I added a cross-encoder reranker over the hybrid top 20 (default for part of 2026-12-06, now an option)
 
 - **Trigger:** after rules expansion, the 2 remaining answer-eval misses were ranking failures.
   Pulmonary rehab (q029, "breathing exercise program for my COPD") and TAVR (q030, "replace my heart
@@ -445,11 +445,28 @@ symptoms). Decisions below use training questions only.
 - **Not tried:** LLM query rewriting (turning "a lift to move my wife from bed to chair" into
   policy terms like "patient lift"). It adds an API call per question, so it needs a paid eval.
 
+## 2026-12-06: I switched the default retriever back to hybrid (reranker kept as an option)
+
+- **Change:** `coverage ask` and the answer eval default to `--retriever hybrid`. The reranker stays
+  available as `--retriever rerank`. The retrieval eval's default stays BM25, the baseline.
+- **Evidence on training questions** (51 answerable, with list-pointer rows): gold NCD in the top-5
+  chunks 0.951 (hybrid) vs. 0.98 (rerank); list row in context 1.00 vs. 0.80; p50 query 63 ms vs.
+  3.1 s. Hybrid fixes q045 (patient lift) and q054 (PSA) and misses q029 (pulmonary rehab), q030
+  (TAVR) and q032 (multi-NCD); the reranker is the reverse.
+- **Also on the record:** both held-out sets were already run once with the reranker and those
+  results stand. On held-out set 1, hybrid's retrieval was slightly better than the reranker's
+  (recall@5 0.966 vs. 0.931); the reranker's training-set gain didn't carry over.
+- **Cost:** the reranker was chosen to fix q029 and q030; those two misses come back. Each
+  question gets about 3 s faster.
+- **Not measured yet:** the answer eval with hybrid on the current corpus. Until it runs, every
+  answer number in the README comes from the reranker.
+- _Why (write in your own words):_
+
 ## Next decisions
 
-- [ ] Default retriever: hybrid or rerank. The held-out run and the lab-test questions lean hybrid.
 - [ ] Write a fresh held-out set myself, frozen before running it.
-- [ ] q045 (patient lift) and q054 (PSA) now hinge on the default retriever (see the pointer-rows entry); or try LLM query rewriting (paid).
+- [ ] Run the answer eval with the hybrid default on the 60 training questions (paid, about $2).
+- [ ] Pulmonary rehab (q029) and TAVR (q030) are missed again with hybrid; LLM query rewriting (paid) is the untried option.
 - [ ] Run the chunk-size comparison (800 / 1500 / 3000 characters).
 - [ ] Compare Sonnet 5.5 and Haiku 5.5 against Opus 5.5 on the same questions.
 - [ ] Faithfulness judge: which model grades, and how many hand labels I check it against.
