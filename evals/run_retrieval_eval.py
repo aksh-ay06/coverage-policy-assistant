@@ -123,6 +123,7 @@ def main() -> None:
     p.add_argument("--max-chars", type=int, default=1500)
     p.add_argument("--min-recall", type=float, default=0.0, help="exit non-zero if recall@k falls below this")
     p.add_argument("--no-save", action="store_true")
+    p.add_argument("--questions", default="questions.jsonl", help="question file in evals/ (heldout.jsonl = held-out set)")
     args = p.parse_args()
 
     if args.fixture:
@@ -132,7 +133,8 @@ def main() -> None:
         chunks = read_chunks(ROOT / "data" / "processed" / "chunks.jsonl")
         corpus = "full"
 
-    questions = load_questions(ROOT / "evals" / "questions.jsonl")
+    questions = load_questions(ROOT / "evals" / args.questions)
+    qset = "" if args.questions == "questions.jsonl" else Path(args.questions).stem + "-"
     if args.fixture:  # only score questions whose gold NCDs exist in the small fixture corpus
         present = {c.ncd_id for c in chunks}
         questions = [q for q in questions if q.gold_ncd_ids and set(q.gold_ncd_ids) <= present]
@@ -140,7 +142,7 @@ def main() -> None:
     result = evaluate(retriever, questions, args.k, rules=rules_index(chunks))
     model = None if args.retriever == "bm25" else args.model
     rr_model = args.reranker if args.retriever == "rerank" else None
-    result["config"] = {"retriever": args.retriever, "model": model, "reranker": rr_model, "rerank_pool": args.rerank_pool if rr_model else None, "k": args.k, "max_chars": args.max_chars, "corpus": corpus, "n_chunks": len(chunks)}
+    result["config"] = {"retriever": args.retriever, "model": model, "reranker": rr_model, "rerank_pool": args.rerank_pool if rr_model else None, "k": args.k, "max_chars": args.max_chars, "corpus": corpus, "n_chunks": len(chunks), "questions": args.questions}
 
     for r in result["per_question"]:
         flag = "ok  " if r["recall"] == 1 else "MISS"
@@ -156,7 +158,7 @@ def main() -> None:
             print(f"  {group[3:]}={name:<12} recall@{args.k}={s[f'recall@{args.k}']:.3f}  mrr={s['mrr']:.3f}  n={s['n_questions']}")
 
     if not args.no_save:
-        out = ROOT / "evals" / "results" / f"{date.today()}-{args.retriever}{'-' + args.model.split('/')[-1] if model else ''}{'-' + rr_model.split('/')[-1] + f'-pool{args.rerank_pool}' if rr_model else ''}-{corpus}-n{result['n_questions']}.json"
+        out = ROOT / "evals" / "results" / f"{date.today()}-{qset}{args.retriever}{'-' + args.model.split('/')[-1] if model else ''}{'-' + rr_model.split('/')[-1] + f'-pool{args.rerank_pool}' if rr_model else ''}-{corpus}-n{result['n_questions']}.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(result, indent=2), encoding="utf-8")
         print(f"saved {out.relative_to(ROOT)}")

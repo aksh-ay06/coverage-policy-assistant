@@ -197,6 +197,27 @@ yourself, and rewrite it in your own words when you do. Interviewers will ask wh
 - **Would change if:** the answer eval regresses, or a medical-domain or larger reranker
   (for example bge-reranker-base) does better on a bigger eval set.
 
+## 2026-12-06: Held-out eval set, drafted by Claude, labels reviewed by me, frozen before any run
+
+- **Why:** the 40-question set has been used to design every fix, so 40/40 is a training score.
+- **How the questions were chosen** (to limit cherry-picking): 30 NCDs sampled with a fixed seed
+  (`random.seed(20261206)`) from the 286 that are neither retired nor gold in `questions.jsonl`.
+  One question was written per sampled NCD (two NCDs share a multi-NCD question; the white-cane
+  question also has the DME list as gold). None were skipped. Seven unanswerable questions were
+  checked against the corpus by text search to confirm no NCD addresses them; most have a
+  related-but-different trap NCD named in the notes.
+- **How the labels were written:** by reading the NCD text directly, not by running the retriever
+  or the assistant. Each `gold_answer_notes` cites the section.
+- **Mix:** 36 questions: 13 answerable, 13 conditions, 2 multi-NCD, 1 redirect, 7 unanswerable;
+  31 plain, 5 policy wording.
+- **Known biases:** Claude wrote these after seeing every failure on the training set, so the
+  question style may unconsciously avoid known weaknesses; a human-written set would be stronger.
+  Only 1 redirect question came up in the sample. h007 (EKG) puts the rule in the General section,
+  which tests whether rules expansion is too narrow.
+- **Protocol:** review and edit the labels before the first run. Then run it once with the current
+  default config and report the number as is. Don't change the system based on held-out failures;
+  fix with new training questions instead, and write a new held-out set for the next measurement.
+
 ## TODO: decisions you own next
 
 - [ ] Confirm the model after the first eval run, or try Sonnet 5.5 / Haiku 5.5 on the same questions

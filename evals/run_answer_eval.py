@@ -29,8 +29,8 @@ from coverage_assistant.retrieval import RETRIEVERS, build_retriever
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def load_questions():
-    with (ROOT / "evals" / "questions.jsonl").open(encoding="utf-8") as f:
+def load_questions(path: Path):
+    with path.open(encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
 
 
@@ -69,11 +69,13 @@ def main() -> None:
     p.add_argument("--effort", default="medium")
     p.add_argument("--context", choices=MODES, default="rules", help="top-k chunks only, or add each NCD's rules section")
     p.add_argument("--limit", type=int, default=None)
+    p.add_argument("--questions", default="questions.jsonl", help="question file in evals/ (heldout.jsonl = held-out set)")
     p.add_argument("--ids", default=None, help="comma-separated question ids to run, e.g. q018,q021")
     p.add_argument("--estimate", action="store_true", help="print a token/cost estimate and exit (no API calls)")
     args = p.parse_args()
 
-    questions = load_questions()
+    questions = load_questions(ROOT / "evals" / args.questions)
+    qset = "" if args.questions == "questions.jsonl" else Path(args.questions).stem + "-"
     if args.ids:
         wanted = set(args.ids.split(","))
         questions = [q for q in questions if q["id"] in wanted]
@@ -114,9 +116,9 @@ def main() -> None:
               f"attempts={r.attempts} {r.latency_ms}ms ${r.cost_usd:.4f}")
 
     summary = score(rows)
-    summary["config"] = {"retriever": args.retriever, "k": args.k, "context": args.context, "model": args.model, "effort": args.effort, "prompt_version": PROMPT_VERSION, "ids": args.ids}
+    summary["config"] = {"retriever": args.retriever, "k": args.k, "context": args.context, "model": args.model, "effort": args.effort, "prompt_version": PROMPT_VERSION, "ids": args.ids, "questions": args.questions}
     print(json.dumps({k: v for k, v in summary.items() if k != "config"}, indent=2))
-    out = ROOT / "evals" / "results" / f"{date.today()}-answer-{PROMPT_VERSION}-{'' if args.retriever == 'hybrid' else args.retriever + '-'}{args.context}-{args.model}-{args.effort}-n{len(rows)}{'-subset' if args.ids else ''}.json"
+    out = ROOT / "evals" / "results" / f"{date.today()}-{qset}answer-{PROMPT_VERSION}-{'' if args.retriever == 'hybrid' else args.retriever + '-'}{args.context}-{args.model}-{args.effort}-n{len(rows)}{'-subset' if args.ids else ''}.json"
     out.write_text(json.dumps({**summary, "per_question": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"saved {out.relative_to(ROOT)}")
 

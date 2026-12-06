@@ -133,6 +133,7 @@ uv run python evals/run_answer_eval.py --estimate         # answer eval cost est
 uv run python evals/run_answer_eval.py --limit 5          # paid: retrieve, answer and score
 uv run python evals/run_answer_eval.py --ids q029,q030    # paid: re-run specific questions
 uv run python evals/run_answer_eval.py --context top-k    # paid: without rules expansion, for comparison
+uv run python evals/run_answer_eval.py --questions heldout.jsonl   # paid: held-out set (run once, after label review)
 ```
 
 Eval questions are in [`evals/questions.jsonl`](evals/questions.jsonl): 40 questions, 30 of them in plain wording.
@@ -181,7 +182,8 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] Rules expansion always adds each NCD's opening rules chunk (q011); built, retrieval-checked
 - [x] Prompt `answer-v2`: don't answer from a service named only in passing in another policy (q037); built
 - [x] Answer eval of both fixes with the reranker: 40/40 (training score)
-- [ ] Held-out eval set written before running the system on it
+- [x] Held-out eval set drafted: [`evals/heldout.jsonl`](evals/heldout.jsonl), 36 questions from 30 NCDs sampled with a fixed seed, labels reviewed
+- [ ] Review held-out labels, then run once and report
 - [x] Default retriever: hybrid + cross-encoder rerank
 - [ ] Faithfulness judge (an LLM grading answers), checked against hand labels
 - [ ] FastAPI + Docker, and a demo GIF
