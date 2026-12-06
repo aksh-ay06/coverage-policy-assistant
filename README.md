@@ -41,19 +41,27 @@ Result files: [top 5](evals/results/2026-12-05-answer-answer-v1-top-k-claude-opu
 
 ### Held-out set (the honest number)
 
-36 questions from 30 NCDs sampled with a fixed seed, labels written from the NCD text and reviewed
-before the first run ([`evals/heldout.jsonl`](evals/heldout.jsonl)). Run once with the default
-config; nothing was changed because of it.
+Each set: questions from 30 NCDs sampled with a fixed seed, labels written from the NCD text and
+reviewed before the first run, then run once with the default config; nothing was changed because
+of it. Set 1: [`evals/heldout.jsonl`](evals/heldout.jsonl) (36 questions). Set 2:
+[`evals/heldout-2.jsonl`](evals/heldout-2.jsonl) (35 questions), written after the list-row,
+cap and stemming changes.
 
 | | Answered (answerable) | Refused (unanswerable) | Quotes verbatim | Cites a gold NCD | p50 / p95 | Cost per question |
 |---|---|---|---|---|---|---|
 | Training set (40) | 1.00 | 1.00 | 1.00 | 1.00 | 8.9 s / 14.7 s | $0.037 |
-| **Held-out set (36)** | **0.931** | **1.00** | 1.00 | 1.00 | 4.2 s / 15.6 s | $0.028 |
+| **Held-out set 1 (36)** | **0.931** | **1.00** | 1.00 | 1.00 | 4.2 s / 15.6 s | $0.028 |
+| **Held-out set 2 (35)** | **1.00** | **0.714** | 1.00 | 1.00 | 5.5 s / 13.2 s | $0.029 |
 
 - **Both misses are retrieval misses,** and the model correctly refused. The bedside-commode rule
   is one line in a 16,000-character DME list that no retriever finds. The AFP-test NCD is in the
   hybrid top 5, but the reranker pushes it out.
-- **The reranker didn't generalise.** Held-out retrieval: hybrid recall@5 0.966 / MRR 0.899,
+- **Set 2: every answerable question answered, but 2 of 7 "unanswerable" questions answered,
+  and both are label errors, not model errors.** The medical alert button is in the DME
+  list ("Telephone Alert Systems: Deny"), which the corpus text search missed; tattoo removal falls
+  under the general laser NCD (140.5), which leaves it to the local contractor. The model's
+  answers are grounded and correct. The score stays as recorded, because the labels were frozen.
+- **Set 1: the reranker didn't generalise.** Held-out retrieval: hybrid recall@5 0.966 / MRR 0.899,
   hybrid + rerank 0.931 / 0.871. Its training-set gain (MRR 0.77 → 0.91) was mostly fitted to the
   questions it was chosen to fix. Details and next steps in [DECISIONS.md](DECISIONS.md).
 
@@ -164,7 +172,7 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] Answer eval with these changes: answered 0.980 (50/51), refused 9/9; open: patient lift (q045), PSA dropped by the reranker (q054)
 - [x] Default retriever: hybrid + cross-encoder rerank
 - [ ] Revisit the default retriever (the held-out run and the lab-test questions lean hybrid)
-- [ ] Fresh held-out set, written before running it
+- [x] Second held-out set (35 questions): answered 1.00, refused 0.714; both "wrong answers" are label errors
 - [ ] Faithfulness judge (an LLM grading answers), checked against hand labels
 - [ ] FastAPI + Docker, and a demo GIF
 

@@ -368,6 +368,48 @@ what to keep or reject are mine. Entries marked **proposed** aren't settled yet.
     screening-PSA NCD; the reranker drops the diagnostic PSA NCD (190.31). Substantively 49/51.
   - No other question changed outcome; q014 and q015 changed which NCDs they cite.
 
+## 2026-12-06: Second held-out set and its result (recorded as is; no system changes from it)
+
+- **Set:** [`evals/heldout-2.jsonl`](evals/heldout-2.jsonl), committed before its run (08731ec). 30
+  NCDs sampled with `random.seed(20261207)` from the 245 that are neither retired nor gold in the
+  training set or held-out set 1. Claude drafted the questions and labels from the NCD text
+  without running the retriever or the assistant; I reviewed them. 35 questions: 9 answerable,
+  16 conditions, 2 multi-NCD, 1 redirect, 7 unanswerable; 30 plain, 5 policy wording.
+- **Run:** default config (hybrid + rerank top 20, list-row chunks with cap 1, BM25 plural
+  stripping, rules expansion with opening chunk, prompt `answer-v2`, Opus 5.5 effort medium),
+  once. $1.02.
+  [Result](evals/results/2026-12-06-heldout-2-answer-answer-v2-rerank-rules-claude-opus-5-5-medium-n35.json).
+- **Answer metrics:** answered-when-answerable 1.00 (28/28), refused-when-unanswerable 0.714 (5/7),
+  citations 1.00 valid, cites a gold NCD 1.00, 0 retries; p50 / p95 5.5 s / 13.2 s; $0.029 per question.
+- **Both "wrong answers" are label errors, not model errors:**
+  - h134 (medical alert button): the DME reference list (280.1) has a row "Telephone Alert
+    Systems: Deny - these are emergency communications systems and do not serve a diagnostic or
+    therapeutic purpose." The text search behind the label looked for "medical alert" and
+    "personal emergency", not "alert". The model found the row and answered correctly, noting the
+    reviewer should confirm the button is that kind of system.
+  - h135 (laser tattoo removal): the general Laser Procedures NCD (140.5) says that without a
+    specific noncoverage instruction, the contractor decides for FDA-approved lasers. The model
+    said no NCD names tattoo removal and redirected to the local contractor. That is a redirect,
+    not an invented answer.
+  - The recorded score stays 0.714, because the labels were frozen before the run. With the two
+    labels corrected (h134 answerable from 280.1, h135 a redirect to 140.5) it would be 1.00 / 1.00,
+    but that is a post-hoc correction, so I report both.
+- **Retrieval (no API cost, 28 answerable):**
+
+  | | Recall@5 | MRR | Rules section in context | p50 query |
+  |---|---|---|---|---|
+  | Hybrid | 1.00 | 0.964 | 0.982 | 33 ms |
+  | Hybrid + rerank (default) | 1.00 | 0.952 | 1.00 | 2.0 s |
+
+  Both retrievers find every gold NCD. The reranker again has slightly lower MRR, but it gets the
+  rules section into the context for every question; hybrid misses one (h123, the nerve-ablation
+  rules of 160.1). The reranker is neither clearly better nor clearly worse here.
+- **Lessons:** an unanswerable label needs a search for the concept, not one or two phrasings,
+  and it should check general NCDs (lasers, the DME list) that can govern a service without
+  naming it. Writing unanswerable questions is harder than it looks on a corpus with catch-all policies.
+- **Caveat:** this set is easier than set 1 on retrieval (recall@5 1.00 vs. 0.966 for hybrid), so
+  part of the improvement may be the sample, not the system changes.
+
 ## Next decisions
 
 - [ ] Default retriever: hybrid or rerank. The held-out run and the lab-test questions lean hybrid.

@@ -1,0 +1,993 @@
+{
+  "recall@5": 1.0,
+  "mrr": 0.964,
+  "n_questions": 28,
+  "ctx_ncd_topk": 0.982,
+  "ctx_rules_topk": 0.982,
+  "ctx_rules_expanded": 0.982,
+  "ctx_opening_topk": 0.875,
+  "ctx_opening_expanded": 0.982,
+  "ctx_size_mean": 5.96,
+  "latency_ms_p50": 33.3,
+  "by_phrasing": {
+    "plain": {
+      "recall@5": 1.0,
+      "mrr": 0.957,
+      "n_questions": 23,
+      "ctx_ncd_topk": 0.978,
+      "ctx_rules_topk": 0.978,
+      "ctx_rules_expanded": 0.978,
+      "ctx_opening_topk": 0.848,
+      "ctx_opening_expanded": 0.978,
+      "ctx_size_mean": 5.87
+    },
+    "policy": {
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "n_questions": 5,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size_mean": 6.4
+    }
+  },
+  "by_category": {
+    "answerable": {
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "n_questions": 9,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 0.889,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size_mean": 5.89
+    },
+    "conditions": {
+      "recall@5": 1.0,
+      "mrr": 0.938,
+      "n_questions": 16,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 0.938,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size_mean": 6.0
+    },
+    "multi_ncd": {
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "n_questions": 2,
+      "ctx_ncd_topk": 0.75,
+      "ctx_rules_topk": 0.75,
+      "ctx_rules_expanded": 0.75,
+      "ctx_opening_topk": 0.75,
+      "ctx_opening_expanded": 0.75,
+      "ctx_size_mean": 6.0
+    },
+    "redirect": {
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "n_questions": 1,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 0.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size_mean": 6.0
+    }
+  },
+  "per_question": [
+    {
+      "id": "h101",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "140.1",
+        "110.7",
+        "210.2.1",
+        "20.8.1",
+        "100.10"
+      ],
+      "gold": [
+        "140.1"
+      ],
+      "latency_ms": 28.7,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 8,
+      "context": [
+        "NCD-140.1#indications_limitations-0",
+        "NCD-110.7#indications_limitations-1",
+        "NCD-210.2.1#item_service_description-0",
+        "NCD-20.8.1#item_service_description-0",
+        "NCD-100.10#indications_limitations-0",
+        "NCD-110.7#indications_limitations-0",
+        "NCD-210.2.1#indications_limitations-0",
+        "NCD-20.8.1#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h102",
+      "category": "answerable",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "280.12",
+        "280.11",
+        "110.7",
+        "300.1",
+        "110.23"
+      ],
+      "gold": [
+        "280.12"
+      ],
+      "latency_ms": 32.1,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 7,
+      "context": [
+        "NCD-280.12#indications_limitations-0",
+        "NCD-280.11#indications_limitations-0",
+        "NCD-110.7#indications_limitations-1",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-110.23#indications_limitations-2",
+        "NCD-110.7#indications_limitations-0",
+        "NCD-110.23#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h103",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "80.4",
+        "80.1",
+        "80.8",
+        "80.7",
+        "140.4"
+      ],
+      "gold": [
+        "80.4"
+      ],
+      "latency_ms": 29.7,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 5,
+      "context": [
+        "NCD-80.4#indications_limitations-0",
+        "NCD-80.1#item_service_description-0",
+        "NCD-80.8#indications_limitations-0",
+        "NCD-80.1#indications_limitations-0",
+        "NCD-80.7#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h104",
+      "category": "redirect",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "110.23",
+        "260.3.1",
+        "260.9",
+        "110.8",
+        "260.3"
+      ],
+      "gold": [
+        "110.23"
+      ],
+      "latency_ms": 30.0,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 0.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 6,
+      "context": [
+        "NCD-110.23#indications_limitations-2",
+        "NCD-110.23#item_service_description-1",
+        "NCD-110.23#indications_limitations-3",
+        "NCD-110.23#indications_limitations-1",
+        "NCD-110.23#indications_limitations-8",
+        "NCD-110.23#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h105",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "250.1",
+        "280.1",
+        "190.23",
+        "270.6",
+        "270.4"
+      ],
+      "gold": [
+        "250.1"
+      ],
+      "latency_ms": 29.9,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 6,
+      "context": [
+        "NCD-250.1#indications_limitations-0",
+        "NCD-280.1#indications_limitations-entry-118",
+        "NCD-190.23#indications_limitations-2",
+        "NCD-270.6#indications_limitations-0",
+        "NCD-270.4#indications_limitations-0",
+        "NCD-190.23#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h106",
+      "category": "multi_ncd",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "130.7",
+        "130.2",
+        "10.4",
+        "130.1",
+        "130.6"
+      ],
+      "gold": [
+        "130.6",
+        "130.7"
+      ],
+      "latency_ms": 37.1,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 5,
+      "context": [
+        "NCD-130.7#indications_limitations-0",
+        "NCD-130.2#indications_limitations-0",
+        "NCD-10.4#indications_limitations-0",
+        "NCD-130.1#indications_limitations-0",
+        "NCD-130.6#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h107",
+      "category": "answerable",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "230.17",
+        "280.1",
+        "110.6",
+        "230.13",
+        "110.9"
+      ],
+      "gold": [
+        "230.17"
+      ],
+      "latency_ms": 33.3,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 5,
+      "context": [
+        "NCD-230.17#item_service_description-0",
+        "NCD-230.17#indications_limitations-0",
+        "NCD-280.1#indications_limitations-entry-90",
+        "NCD-110.6#indications_limitations-0",
+        "NCD-230.13#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h108",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 0.5,
+      "ranked": [
+        "110.7",
+        "190.15",
+        "190.23",
+        "300.1",
+        "210.3"
+      ],
+      "gold": [
+        "190.15"
+      ],
+      "latency_ms": 33.4,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 0.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 7,
+      "context": [
+        "NCD-110.7#indications_limitations-1",
+        "NCD-110.7#indications_limitations-0",
+        "NCD-190.15#indications_limitations-5",
+        "NCD-190.23#indications_limitations-2",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-190.15#indications_limitations-0",
+        "NCD-190.23#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h109",
+      "category": "conditions",
+      "phrasing": "policy",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "190.1",
+        "190.28",
+        "280.1",
+        "190.15",
+        "100.3"
+      ],
+      "gold": [
+        "190.1"
+      ],
+      "latency_ms": 33.1,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 8,
+      "context": [
+        "NCD-190.1#indications_limitations-0",
+        "NCD-190.1#item_service_description-0",
+        "NCD-190.28#indications_limitations-1",
+        "NCD-280.1#indications_limitations-10",
+        "NCD-190.15#indications_limitations-3",
+        "NCD-190.28#indications_limitations-0",
+        "NCD-280.1#indications_limitations-0",
+        "NCD-190.15#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h110",
+      "category": "answerable",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "170.1",
+        "30.1",
+        "20.35",
+        "260.3.1",
+        "40.1"
+      ],
+      "gold": [
+        "170.1"
+      ],
+      "latency_ms": 34.1,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 0.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 6,
+      "context": [
+        "NCD-170.1#indications_limitations-1",
+        "NCD-30.1#indications_limitations-0",
+        "NCD-20.35#indications_limitations-1",
+        "NCD-20.35#indications_limitations-0",
+        "NCD-20.35#item_service_description-0",
+        "NCD-170.1#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h111",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "110.18",
+        "110.10",
+        "190.3",
+        "200.1",
+        "110.9"
+      ],
+      "gold": [
+        "110.18"
+      ],
+      "latency_ms": 31.1,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 5,
+      "context": [
+        "NCD-110.18#indications_limitations-0",
+        "NCD-110.18#indications_limitations-1",
+        "NCD-110.18#item_service_description-0",
+        "NCD-110.10#indications_limitations-0",
+        "NCD-190.3#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h112",
+      "category": "answerable",
+      "phrasing": "policy",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "100.12",
+        "170.1",
+        "220.13",
+        "100.10",
+        "180.2"
+      ],
+      "gold": [
+        "100.12"
+      ],
+      "latency_ms": 28.7,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 7,
+      "context": [
+        "NCD-100.12#indications_limitations-0",
+        "NCD-170.1#indications_limitations-1",
+        "NCD-220.13#indications_limitations-0",
+        "NCD-100.10#indications_limitations-0",
+        "NCD-180.2#item_service_description-0",
+        "NCD-170.1#indications_limitations-0",
+        "NCD-180.2#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h113",
+      "category": "answerable",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "110.16",
+        "110.7",
+        "260.3",
+        "110.8",
+        "110.5"
+      ],
+      "gold": [
+        "110.16"
+      ],
+      "latency_ms": 38.3,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 5,
+      "context": [
+        "NCD-110.16#indications_limitations-0",
+        "NCD-110.16#item_service_description-0",
+        "NCD-110.7#indications_limitations-0",
+        "NCD-260.3#indications_limitations-0",
+        "NCD-110.8#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h114",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 0.5,
+      "ranked": [
+        "220.6.1",
+        "220.6.8",
+        "220.12",
+        "220.6.13",
+        "220.6"
+      ],
+      "gold": [
+        "220.6.8"
+      ],
+      "latency_ms": 36.7,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 5,
+      "context": [
+        "NCD-220.6.1#indications_limitations-2",
+        "NCD-220.6.8#indications_limitations-0",
+        "NCD-220.6.1#indications_limitations-1",
+        "NCD-220.6.1#indications_limitations-0",
+        "NCD-220.12#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h115",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "220.4",
+        "210.7",
+        "210.2.1",
+        "210.1",
+        "210.13"
+      ],
+      "gold": [
+        "220.4"
+      ],
+      "latency_ms": 33.9,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 8,
+      "context": [
+        "NCD-220.4#indications_limitations-0",
+        "NCD-210.7#indications_limitations-2",
+        "NCD-210.2.1#item_service_description-0",
+        "NCD-210.1#indications_limitations-0",
+        "NCD-210.13#item_service_description-1",
+        "NCD-210.7#indications_limitations-0",
+        "NCD-210.2.1#indications_limitations-0",
+        "NCD-210.13#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h116",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "280.8",
+        "280.1",
+        "110.23",
+        "240.2.2",
+        "280.7"
+      ],
+      "gold": [
+        "280.8"
+      ],
+      "latency_ms": 37.6,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 5,
+      "context": [
+        "NCD-280.8#indications_limitations-0",
+        "NCD-280.8#indications_limitations-2",
+        "NCD-280.8#indications_limitations-1",
+        "NCD-280.8#item_service_description-0",
+        "NCD-280.1#indications_limitations-entry-2"
+      ]
+    },
+    {
+      "id": "h117",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "190.12",
+        "210.10",
+        "210.7",
+        "290.2",
+        "100.3"
+      ],
+      "gold": [
+        "190.12"
+      ],
+      "latency_ms": 32.0,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 5,
+      "context": [
+        "NCD-190.12#indications_limitations-2",
+        "NCD-190.12#other_text-1",
+        "NCD-190.12#item_service_description-0",
+        "NCD-190.12#indications_limitations-0",
+        "NCD-190.12#indications_limitations-1"
+      ]
+    },
+    {
+      "id": "h118",
+      "category": "answerable",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "230.16",
+        "230.10",
+        "160.7",
+        "230.2",
+        "160.19"
+      ],
+      "gold": [
+        "230.16"
+      ],
+      "latency_ms": 35.3,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 6,
+      "context": [
+        "NCD-230.16#indications_limitations-0",
+        "NCD-230.16#item_service_description-0",
+        "NCD-230.10#indications_limitations-0",
+        "NCD-160.7#indications_limitations-2",
+        "NCD-230.2#indications_limitations-0",
+        "NCD-160.7#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h119",
+      "category": "answerable",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "80.6",
+        "80.11",
+        "10.1",
+        "290.1",
+        "80.8"
+      ],
+      "gold": [
+        "80.6"
+      ],
+      "latency_ms": 32.9,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 6,
+      "context": [
+        "NCD-80.6#indications_limitations-0",
+        "NCD-80.11#indications_limitations-0",
+        "NCD-10.1#indications_limitations-0",
+        "NCD-290.1#indications_limitations-1",
+        "NCD-290.1#indications_limitations-2",
+        "NCD-290.1#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h120",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "200.1",
+        "20.36",
+        "260.9",
+        "20.10.1",
+        "20.39"
+      ],
+      "gold": [
+        "200.1"
+      ],
+      "latency_ms": 28.9,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 6,
+      "context": [
+        "NCD-200.1#item_service_description-0",
+        "NCD-200.1#indications_limitations-0",
+        "NCD-20.36#indications_limitations-0",
+        "NCD-260.9#indications_limitations-2",
+        "NCD-20.10.1#indications_limitations-0",
+        "NCD-260.9#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h121",
+      "category": "answerable",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "50.4",
+        "20.37",
+        "50.1",
+        "20.32",
+        "20.38"
+      ],
+      "gold": [
+        "50.4"
+      ],
+      "latency_ms": 27.6,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 5,
+      "context": [
+        "NCD-50.4#indications_limitations-0",
+        "NCD-20.37#indications_limitations-0",
+        "NCD-50.1#indications_limitations-0",
+        "NCD-20.32#indications_limitations-0",
+        "NCD-20.38#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h122",
+      "category": "conditions",
+      "phrasing": "policy",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "230.14",
+        "110.15",
+        "230.7",
+        "230.19",
+        "230.13"
+      ],
+      "gold": [
+        "230.14"
+      ],
+      "latency_ms": 28.9,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 6,
+      "context": [
+        "NCD-230.14#indications_limitations-0",
+        "NCD-110.15#item_service_description-0",
+        "NCD-110.15#item_service_description-1",
+        "NCD-110.15#indications_limitations-2",
+        "NCD-230.14#item_service_description-0",
+        "NCD-110.15#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h123",
+      "category": "multi_ncd",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "10.4",
+        "10.3",
+        "160.27",
+        "160.1",
+        "150.11"
+      ],
+      "gold": [
+        "10.4",
+        "160.1"
+      ],
+      "latency_ms": 36.7,
+      "ctx_ncd_topk": 0.5,
+      "ctx_rules_topk": 0.5,
+      "ctx_rules_expanded": 0.5,
+      "ctx_opening_topk": 0.5,
+      "ctx_opening_expanded": 0.5,
+      "ctx_size": 7,
+      "context": [
+        "NCD-10.4#indications_limitations-0",
+        "NCD-10.4#item_service_description-0",
+        "NCD-10.3#indications_limitations-2",
+        "NCD-10.3#indications_limitations-1",
+        "NCD-160.27#item_service_description-0",
+        "NCD-10.3#indications_limitations-0",
+        "NCD-160.27#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h124",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "230.5",
+        "210.1",
+        "90.2",
+        "300.1",
+        "210.3"
+      ],
+      "gold": [
+        "230.5"
+      ],
+      "latency_ms": 36.3,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 6,
+      "context": [
+        "NCD-230.5#indications_limitations-0",
+        "NCD-230.5#item_service_description-0",
+        "NCD-210.1#indications_limitations-0",
+        "NCD-90.2#indications_limitations-2",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-90.2#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h125",
+      "category": "conditions",
+      "phrasing": "policy",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "150.13",
+        "220.13",
+        "20.7",
+        "160.16",
+        "150.10"
+      ],
+      "gold": [
+        "150.13"
+      ],
+      "latency_ms": 38.2,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 5,
+      "context": [
+        "NCD-150.13#item_service_description-0",
+        "NCD-150.13#indications_limitations-0",
+        "NCD-150.13#indications_limitations-10",
+        "NCD-150.13#indications_limitations-1",
+        "NCD-150.13#indications_limitations-4"
+      ]
+    },
+    {
+      "id": "h126",
+      "category": "conditions",
+      "phrasing": "policy",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "20.13",
+        "190.3",
+        "150.3",
+        "20.8.4",
+        "20.33"
+      ],
+      "gold": [
+        "20.13"
+      ],
+      "latency_ms": 31.7,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 6,
+      "context": [
+        "NCD-20.13#indications_limitations-0",
+        "NCD-20.13#item_service_description-0",
+        "NCD-190.3#indications_limitations-0",
+        "NCD-150.3#item_service_description-0",
+        "NCD-20.8.4#indications_limitations-0",
+        "NCD-150.3#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h127",
+      "category": "answerable",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "20.21",
+        "20.22",
+        "20.7",
+        "20.35",
+        "130.3"
+      ],
+      "gold": [
+        "20.21"
+      ],
+      "latency_ms": 37.2,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 6,
+      "context": [
+        "NCD-20.21#item_service_description-0",
+        "NCD-20.21#indications_limitations-0",
+        "NCD-20.22#indications_limitations-0",
+        "NCD-20.7#indications_limitations-4",
+        "NCD-20.7#indications_limitations-1",
+        "NCD-20.7#indications_limitations-0"
+      ]
+    },
+    {
+      "id": "h128",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "90.2",
+        "190.3",
+        "210.14",
+        "210.1",
+        "260.1"
+      ],
+      "gold": [
+        "90.2"
+      ],
+      "latency_ms": 39.0,
+      "ctx_ncd_topk": 1.0,
+      "ctx_rules_topk": 1.0,
+      "ctx_rules_expanded": 1.0,
+      "ctx_opening_topk": 1.0,
+      "ctx_opening_expanded": 1.0,
+      "ctx_size": 5,
+      "context": [
+        "NCD-90.2#indications_limitations-0",
+        "NCD-90.2#indications_limitations-2",
+        "NCD-90.2#indications_limitations-1",
+        "NCD-90.2#item_service_description-0",
+        "NCD-190.3#indications_limitations-0"
+      ]
+    }
+  ],
+  "config": {
+    "retriever": "hybrid",
+    "model": "BAAI/bge-small-en-v1.5",
+    "reranker": null,
+    "rerank_pool": null,
+    "k": 5,
+    "max_chars": 1500,
+    "corpus": "full",
+    "n_chunks": 1171,
+    "questions": "heldout-2.jsonl",
+    "max_entries": 1
+  }
+}
