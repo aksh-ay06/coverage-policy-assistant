@@ -24,7 +24,9 @@ what to keep or reject are mine. Entries marked **proposed** aren't settled yet.
 - **Alternatives:** fixed-size token windows with overlap; whole-document chunks.
 - **Why:** coverage rules live in specific sections ("Indications and Limitations"), and I want
   citations to point to a section. Whole documents are too long, and fixed windows cut rules in half.
-- **Evidence:** not measured yet. I plan to compare max_chars at 800, 1500 and 3000.
+- **Evidence:** none yet. I planned to compare max_chars at 800, 1500 and 3000 and haven't run it;
+  1,500 characters is untested. Later changes (rules expansion, list-row chunks) worked around
+  chunking problems rather than re-tuning the size.
 
 ## 2026-12-05: I start from BM25 as the baseline, not vector search
 
@@ -332,8 +334,9 @@ what to keep or reject are mine. Entries marked **proposed** aren't settled yet.
   context. Before this change it was 0.60 (3/5) for every retriever, matching the answer eval
   (q043 humidifier and q045 patient lift refused). The NCD-level score had said 1.00.
 - **Cap on list rows:** `context.select_top` keeps at most `DEFAULT_MAX_ENTRIES` row chunks per NCD
-  in the top k, and a list NCD no longer gets its "opening rules chunk" (that's just its first
-  rows). Sweep (rows in context unchanged at 0.60 for every cap):
+  in the top k. An NCD with a list row in the top k also skips rules expansion entirely: no
+  best-ranked rules chunk and no opening rules chunk (for the DME list, those are just more rows).
+  Sweep (rows in context unchanged at 0.60 for every cap):
 
   | Cap | Hybrid: q013 rules in context | Rerank: q013 rules in context | Rerank: original 33 rules in context |
   |---|---|---|---|
@@ -370,5 +373,6 @@ what to keep or reject are mine. Entries marked **proposed** aren't settled yet.
 - [ ] Default retriever: hybrid or rerank. The held-out run and the lab-test questions lean hybrid.
 - [ ] Write a fresh held-out set myself, frozen before running it.
 - [ ] Fix q045 (patient lift) and q054 (PSA dropped by the reranker) with training-set changes only.
+- [ ] Run the chunk-size comparison (800 / 1500 / 3000 characters).
 - [ ] Compare Sonnet 5.5 and Haiku 5.5 against Opus 5.5 on the same questions.
 - [ ] Faithfulness judge: which model grades, and how many hand labels I check it against.

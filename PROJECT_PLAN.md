@@ -115,7 +115,8 @@ public data with real ground truth, and becomes a tool for Project 2.
 - keyword (BM25) retrieval baseline, plus a retrieval eval (Recall@k, MRR) on the labelled question set
 - answer from the retrieved chunks using structured output: answer, conditions and citations
 - check every citation: the quoted span must appear in the cited chunk
-- refuse when retrieval confidence is low or the model reports no support
+- refuse when the model reports no support, or when its quotes still fail the check after one
+  retry (no retrieval-score threshold: RRF scores aren't calibrated; see `DECISIONS.md`)
 - run from the CLI; run tests and evals with one command each
 
 **v1 won't:**
@@ -147,10 +148,14 @@ CMS Coverage API ──> ingest.py ──> data/raw/ncd/*.json (cache)
                                    │
                                    ▼
                      chunking.py ──> data/processed/chunks.jsonl
-                                   │
+                                   │   (section chunks + one chunk per DME list row)
                                    ▼
-                question ──> retrieval (BM25 ─> hybrid ─> rerank)
-                                   │ top-k chunks
+                question ──> retrieval (BM25 + dense, RRF ─> cross-encoder rerank of top 20)
+                                   │ ranked pool
+                                   ▼
+                     context.py: top 5 (at most 1 list row per NCD), then for each NCD add
+                                 its best-ranked rules chunk and its opening rules chunk
+                                   │ ~6 chunks
                                    ▼
                      answer (LLM, structured output: answer, conditions, citations[])
                                    │
@@ -165,7 +170,8 @@ See Evidence above. Raw API responses are cached in `data/raw/` (gitignored). Re
 
 ## Evaluation
 
-Target: **60–100 questions** in `evals/questions.jsonl`, written by hand from the NCD text:
+Target: **60–100 questions** in `evals/questions.jsonl`, with labels written from the NCD text
+(some questions drafted by Claude, every label reviewed by me):
 
 | Category | Share | Example |
 |---|---|---|
@@ -174,8 +180,25 @@ Target: **60–100 questions** in `evals/questions.jsonl`, written by hand from 
 | Multi-NCD | ~10% | questions spanning a general NCD and its specific variant |
 | Unanswerable or out of scope | ~20% | commercial-plan questions, services with no NCD |
 
-Metrics: Recall@5, MRR (retrieval); citation correctness; faithfulness; refusal precision and
-recall. Every run is saved to `evals/results/` with a date and the configuration used.
+Status (2026-12-06): 60 training questions, against the target mix above: answerable 11 (18%),
+conditions 35 (58%), multi-NCD 2 (3%), unanswerable 9 (15%), plus 3 redirect questions (5%; a
+policy that points to a manual or to local coverage). Multi-NCD and unanswerable are below target.
+
+**Held-out set:** `evals/heldout.jsonl`, 36 questions from 30 NCDs sampled with a fixed seed.
+Labels are reviewed and the file is committed before its first run; it is run once with the
+default config, and nothing in the system is changed because of it. Failures are fixed with new
+training questions, and the next measurement needs a fresh held-out set.
+
+Metrics:
+
+- Retrieval: Recall@5 and MRR by NCD; what the model actually sees (gold NCD, its rules section,
+  its opening rules chunk and, for list questions, the gold row in the context).
+- Answers: answered rate on answerable questions, refused rate on unanswerable ones, quotes found
+  verbatim, cites a gold NCD, retries, downgrades, latency p50/p95, cost per question.
+- Not built yet: faithfulness (does the answer mean what its quotes say), via an LLM judge
+  checked against hand labels.
+
+Every run is saved to `evals/results/` with a date and the configuration used.
 
 ## Tests
 
@@ -184,8 +207,10 @@ so no network calls happen in CI.
 
 ## Monitoring
 
-`logs/requests.jsonl`, one line per request. A script summarizes p50 and p95 latency, cost per
-question and refusal rate.
+`logs/requests.jsonl`, one line per request (request ID, model, prompt version, chunk IDs,
+latency, tokens, cost). For now p50/p95 latency, cost per question and refusal rate come from the
+answer eval (`evals/run_answer_eval.py`). Planned: a script that summarizes them from the request
+log, so they cover real use, not only eval runs.
 
 ## Demo
 

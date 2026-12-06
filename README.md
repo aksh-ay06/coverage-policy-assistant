@@ -144,7 +144,7 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] BM25 baseline and retrieval eval (Recall@k, MRR)
 - [x] Citation validator: each quote must appear verbatim in a retrieved chunk
 - [x] Add 30 plain-language questions (25 answerable or redirect, 5 unanswerable traps). The BM25 baseline drops to recall@5 0.76.
-- [ ] Grow the eval set to 60–100 questions
+- [x] Grow the eval set to 60–100 questions (60 training, 36 held-out)
 - [x] Answering step: structured output, prompt versioning, citation retry/downgrade, JSONL request log (latency, tokens, cost)
 - [x] Answer eval runner: refusal behaviour, citation validity, cites-gold-NCD, retries, cost, latency
 - [x] First live answer eval run (answered 0.879, refused 1.00)
@@ -162,8 +162,9 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] Answer eval on all 60 training questions with the new chunks: answered 0.941 (48/51), refused 9/9; list rows still retrieved imprecisely, hospital-bed question crowded out
 - [x] Row-level gold labels for list questions, a cap of one list row per NCD in the top 5, and plural stripping in BM25: list rows in context 0.60 → 0.80; retrieval-only
 - [x] Answer eval with these changes: answered 0.980 (50/51), refused 9/9; open: patient lift (q045), PSA dropped by the reranker (q054)
-- [ ] Revisit the default retriever; fresh held-out set
 - [x] Default retriever: hybrid + cross-encoder rerank
+- [ ] Revisit the default retriever (the held-out run and the lab-test questions lean hybrid)
+- [ ] Fresh held-out set, written before running it
 - [ ] Faithfulness judge (an LLM grading answers), checked against hand labels
 - [ ] FastAPI + Docker, and a demo GIF
 
