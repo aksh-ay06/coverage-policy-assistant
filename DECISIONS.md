@@ -496,10 +496,36 @@ symptoms). Decisions below use training questions only.
   the safe failure for a reviewer tool; answering from the wrong policy, as the reranker did on
   PSA, is the costly one.
 
+## 2026-12-06: Faithfulness judge, checked against my hand labels before it's trusted (proposed)
+
+- **Why:** the citation check proves each quote exists, not that the answer means what the quotes
+  say. A changed visit count, a dropped "only if" or an extra condition all pass it.
+- **Design** (`coverage_assistant/judge.py`, prompt `judge-v1`): the judge gets the question, every
+  excerpt the answering model saw, and the answer with its conditions. It splits them into claims
+  and gives each one `supported`, `unsupported` or `contradicted`, with a quote and a reason. The
+  code, not the judge, decides the verdict: faithful only if every claim is supported (and there
+  is at least one).
+- **Judge model:** Claude Sonnet 5.5 at effort medium, a different model from the one that writes
+  the answers (Opus 5.5), so it isn't grading its own output, and half the price. To revisit if
+  its agreement with my labels is poor.
+- **Hand-label set** (`evals/judge/`, built by `build_items.py`, no API cost): 30 answers from the
+  hybrid answer eval on training questions. 20 sampled as they are (seed 20261208); 10 others with
+  one deliberate error each (5 changed numbers, 2 flipped rules, 1 dropped condition, 2 added
+  claims; Claude wrote the edits, listed in `key.jsonl`). Real answers may be unfaithful too; the
+  labels decide, not the key.
+- **Protocol:** I label all 30 in `labels.jsonl` from `label_sheet.md` before the judge runs and
+  without opening the key. Then one judge run (`evals/run_judge_eval.py`, about $0.90), reporting
+  agreement, kappa, and above all unfaithful recall: a missed unfaithful answer is the costly error.
+- **Known limits:** 30 items is small (one item is 3 points); the edited errors are cleaner than
+  real ones; and labelling against long excerpts is slow, so the sheet shows cited excerpts in full
+  and folds the rest.
+- **I'd change it if:** the judge misses unfaithful answers I labelled, or flags many faithful
+  ones; then the prompt or the model changes, re-checked on a fresh label set.
+
 ## Next decisions
 
 - [ ] Write a fresh held-out set myself, frozen before running it.
 - [ ] Pulmonary rehab (q029) and TAVR (q030) are missed again with hybrid; LLM query rewriting (paid) is the untried option.
 - [ ] Run the chunk-size comparison (800 / 1500 / 3000 characters).
 - [ ] Compare Sonnet 5.5 and Haiku 5.5 against Opus 5.5 on the same questions.
-- [ ] Faithfulness judge: which model grades, and how many hand labels I check it against.
+- [ ] Label the 30 judge items (`evals/judge/labels.jsonl`), then run the judge eval once.

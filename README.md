@@ -177,7 +177,7 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] List pointer rows ("See Patient Lifts") carry their target row: patient lift fixed with hybrid, not with rerank; a larger reranker was worse (retrieval-only)
 - [x] Default retriever back to hybrid (reranker kept as `--retriever rerank`): answered 0.961 (49/51), refused 9/9; PSA and patient lift fixed, pulmonary rehab and TAVR refused again
 - [x] Second held-out set (35 questions): answered 1.00, refused 0.714; both "wrong answers" are label errors
-- [ ] Faithfulness judge (an LLM grading answers), checked against hand labels
+- [ ] Faithfulness judge (an LLM grading answers), checked against hand labels: judge, label set and agreement eval built; waiting for hand labels
 - [ ] FastAPI + Docker, and a demo GIF
 
 ## Limitations

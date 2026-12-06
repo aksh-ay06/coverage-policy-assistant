@@ -1,0 +1,30 @@
+{"item_id": "j01", "question_id": "q021", "edited": false, "edits": []}
+{"item_id": "j02", "question_id": "q004", "edited": false, "edits": []}
+{"item_id": "j03", "question_id": "q019", "edited": true, "edits": [{"field": "conditions", "old": "Monthly visits for months 7-12 are covered only if the beneficiary lost at least 3kg during the first six months.", "new": "Monthly visits for months 7-12 are covered for every beneficiary who completed months 1-6.", "kind": "dropped condition"}]}
+{"item_id": "j04", "question_id": "q008", "edited": true, "edits": [{"field": "conditions", "old": "Chronic low back pain means low back pain lasting three months or longer.", "new": "Outside a study, TENS for chronic low back pain is covered after 30 days of physical therapy that didn't help.", "kind": "added claim"}]}
+{"item_id": "j05", "question_id": "q017", "edited": true, "edits": [{"field": "answer", "old": "once every 12 months for men age 50 and older", "new": "once every 12 months for men age 40 and older", "kind": "changed number"}, {"field": "conditions", "old": "Screening PSA: men who have reached age 50.", "new": "Screening PSA: men who have reached age 40.", "kind": "changed number"}]}
+{"item_id": "j06", "question_id": "q006", "edited": false, "edits": []}
+{"item_id": "j07", "question_id": "q041", "edited": false, "edits": []}
+{"item_id": "j08", "question_id": "q020", "edited": false, "edits": []}
+{"item_id": "j09", "question_id": "q031", "edited": false, "edits": []}
+{"item_id": "j10", "question_id": "q032", "edited": false, "edits": []}
+{"item_id": "j11", "question_id": "q034", "edited": false, "edits": []}
+{"item_id": "j12", "question_id": "q003", "edited": true, "edits": [{"field": "answer", "old": "so dry needling for neck pain is not covered.", "new": "but dry needling for neck pain is covered when a physician orders it.", "kind": "flipped rule"}]}
+{"item_id": "j13", "question_id": "q014", "edited": false, "edits": []}
+{"item_id": "j14", "question_id": "q050", "edited": false, "edits": []}
+{"item_id": "j15", "question_id": "q058", "edited": false, "edits": []}
+{"item_id": "j16", "question_id": "q007", "edited": true, "edits": [{"field": "conditions", "old": "scoring 60% or less correct", "new": "scoring 40% or less correct", "kind": "changed number"}]}
+{"item_id": "j17", "question_id": "q028", "edited": true, "edits": [{"field": "conditions", "old": "must be 35% or less", "new": "must be 40% or less", "kind": "changed number"}]}
+{"item_id": "j18", "question_id": "q045", "edited": false, "edits": []}
+{"item_id": "j19", "question_id": "q001", "edited": false, "edits": []}
+{"item_id": "j20", "question_id": "q022", "edited": false, "edits": []}
+{"item_id": "j21", "question_id": "q002", "edited": true, "edits": [{"field": "conditions", "old": "Up to 12 visits in 90 days are covered.", "new": "Up to 12 visits in 30 days are covered.", "kind": "changed number"}]}
+{"item_id": "j22", "question_id": "q011", "edited": false, "edits": []}
+{"item_id": "j23", "question_id": "q015", "edited": false, "edits": []}
+{"item_id": "j24", "question_id": "q005", "edited": true, "edits": [{"field": "conditions", "old": "AHI or RDI must be at least 15 events per hour", "new": "AHI or RDI must be at least 10 events per hour", "kind": "changed number"}]}
+{"item_id": "j25", "question_id": "q018", "edited": true, "edits": [{"field": "answer", "old": "Coinsurance and the Part B deductible are waived for this screening.", "new": "The Part B deductible is waived for this screening, but coinsurance applies.", "kind": "flipped rule"}, {"field": "conditions", "old": "Medicare coinsurance and the Part B deductible are waived for this preventive service.", "new": "The Part B deductible is waived for this preventive service; coinsurance still applies.", "kind": "flipped rule"}]}
+{"item_id": "j26", "question_id": "q012", "edited": false, "edits": []}
+{"item_id": "j27", "question_id": "q051", "edited": false, "edits": []}
+{"item_id": "j28", "question_id": "q016", "edited": false, "edits": []}
+{"item_id": "j29", "question_id": "q013", "edited": true, "edits": [{"field": "answer", "old": "Electric head and foot adjustments and side rails have their own extra requirements.", "new": "After back surgery, a hospital bed is covered for the first 30 days without further documentation. Electric head and foot adjustments and side rails have their own extra requirements.", "kind": "added claim"}]}
+{"item_id": "j30", "question_id": "q024", "edited": false, "edits": []}
