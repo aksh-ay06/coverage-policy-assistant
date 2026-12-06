@@ -1,4 +1,11 @@
-"""Retrieval eval: Recall@k and MRR at the NCD (document) level.
+"""Retrieval eval: Recall@k and MRR at the NCD (document) level, plus what the answering model sees.
+
+Two views:
+  - NCD ranking (recall@k, mrr): are the right NCDs among the first k distinct NCDs? Measures ranking.
+  - Context (ctx_*): is the right NCD's coverage-rules section (indications_limitations) in the chunks
+    the model is actually given? ctx_rules_topk = plain top-k chunks; ctx_rules_expanded = after rules
+    expansion (see coverage_assistant/context.py). The first answer eval showed the NCD ranking
+    overstates what the model gets, so both are reported.
 
 Usage:
     uv run python evals/run_retrieval_eval.py                       # full corpus, saves a result file
@@ -17,6 +24,7 @@ from pathlib import Path
 
 from coverage_assistant.chunking import chunk_all, read_chunks
 from coverage_assistant.ingest import load_raw
+from coverage_assistant.context import RULES_SECTION, expand_with_rules, rules_index
 from coverage_assistant.retrieval import build_retriever
 from coverage_assistant.schemas import EvalQuestion
 
@@ -39,18 +47,33 @@ def ranked_ncds(retriever, question: str, k: int, pool: int = 50) -> list[str]:
     return seen
 
 
-def evaluate(retriever, questions: list[EvalQuestion], k: int) -> dict:
+def rules_coverage(hits, gold: set[str], rules: dict) -> float:
+    """Share of gold NCDs whose rules section is in `hits`. A gold NCD with no rules section counts if any of its chunks is."""
+    have_rules = {h.chunk.ncd_id for h in hits if h.chunk.section == RULES_SECTION}
+    have_any = {h.chunk.ncd_id for h in hits}
+    return sum(1 for g in gold if (g in have_rules) or (g not in rules and g in have_any)) / len(gold)
+
+
+def evaluate(retriever, questions: list[EvalQuestion], k: int, rules: dict | None = None, pool: int = 50) -> dict:
     rows = []
     for q in questions:
         if not q.gold_ncd_ids:
             continue
-        ranked = ranked_ncds(retriever, q.question, k)
+        pool_hits = retriever.search(q.question, k=max(pool, k))
+        ranked = ranked_ncds(retriever, q.question, k, pool)
         gold = set(q.gold_ncd_ids)
         recall = len(gold & set(ranked)) / len(gold)
         rr = next((1 / (i + 1) for i, n in enumerate(ranked) if n in gold), 0.0)
-        rows.append(
-            {"id": q.id, "category": q.category, "phrasing": q.phrasing, "recall": recall, "rr": rr, "ranked": ranked, "gold": sorted(gold)}
-        )
+        row = {"id": q.id, "category": q.category, "phrasing": q.phrasing, "recall": recall, "rr": rr, "ranked": ranked, "gold": sorted(gold)}
+        if rules is not None:
+            top = pool_hits[:k]
+            ctx = expand_with_rules(top, pool_hits, rules)
+            row["ctx_ncd_topk"] = len(gold & {h.chunk.ncd_id for h in top}) / len(gold)
+            row["ctx_rules_topk"] = rules_coverage(top, gold, rules)
+            row["ctx_rules_expanded"] = rules_coverage(ctx, gold, rules)
+            row["ctx_size"] = len(ctx)
+            row["context"] = [h.chunk.chunk_id for h in ctx]
+        rows.append(row)
     result = _summary(rows, k)
     result["by_phrasing"] = {p: _summary([r for r in rows if r["phrasing"] == p], k) for p in sorted({r["phrasing"] for r in rows})}
     result["by_category"] = {c: _summary([r for r in rows if r["category"] == c], k) for c in sorted({r["category"] for r in rows})}
@@ -60,11 +83,16 @@ def evaluate(retriever, questions: list[EvalQuestion], k: int) -> dict:
 
 def _summary(rows: list[dict], k: int) -> dict:
     n = max(len(rows), 1)
-    return {
+    out = {
         f"recall@{k}": round(sum(r["recall"] for r in rows) / n, 3),
         "mrr": round(sum(r["rr"] for r in rows) / n, 3),
         "n_questions": len(rows),
     }
+    if rows and "ctx_rules_topk" in rows[0]:
+        for key in ("ctx_ncd_topk", "ctx_rules_topk", "ctx_rules_expanded"):
+            out[key] = round(sum(r[key] for r in rows) / n, 3)
+        out["ctx_size_mean"] = round(sum(r["ctx_size"] for r in rows) / n, 2)
+    return out
 
 
 def main() -> None:
@@ -90,14 +118,17 @@ def main() -> None:
         present = {c.ncd_id for c in chunks}
         questions = [q for q in questions if q.gold_ncd_ids and set(q.gold_ncd_ids) <= present]
     retriever = build_retriever(args.retriever, chunks, args.model, cache_dir=ROOT / "data" / "processed")
-    result = evaluate(retriever, questions, args.k)
+    result = evaluate(retriever, questions, args.k, rules=rules_index(chunks))
     model = None if args.retriever == "bm25" else args.model
     result["config"] = {"retriever": args.retriever, "model": model, "k": args.k, "max_chars": args.max_chars, "corpus": corpus, "n_chunks": len(chunks)}
 
     for r in result["per_question"]:
         flag = "ok  " if r["recall"] == 1 else "MISS"
-        print(f"{flag} {r['id']} [{r['phrasing']}/{r['category']}] recall={r['recall']:.2f} rr={r['rr']:.2f} gold={r['gold']} got={r['ranked']}")
+        ctx = "" if r["ctx_rules_expanded"] == 1 else f" CTX-MISS(rules topk={r['ctx_rules_topk']:.2f} expanded={r['ctx_rules_expanded']:.2f})"
+        print(f"{flag} {r['id']} [{r['phrasing']}/{r['category']}] recall={r['recall']:.2f} rr={r['rr']:.2f} gold={r['gold']} got={r['ranked']}{ctx}")
     print(f"\nrecall@{args.k}={result[f'recall@{args.k}']}  mrr={result['mrr']}  n={result['n_questions']}  ({corpus}, {len(chunks)} chunks)")
+    print(f"context: gold NCD in top-{args.k} chunks={result['ctx_ncd_topk']}  rules in top-{args.k}={result['ctx_rules_topk']}  "
+          f"rules after expansion={result['ctx_rules_expanded']}  mean chunks={result['ctx_size_mean']}")
     for group in ("by_phrasing", "by_category"):
         for name, s in result[group].items():
             print(f"  {group[3:]}={name:<12} recall@{args.k}={s[f'recall@{args.k}']:.3f}  mrr={s['mrr']:.3f}  n={s['n_questions']}")

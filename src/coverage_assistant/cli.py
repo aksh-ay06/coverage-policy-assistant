@@ -27,6 +27,7 @@ def main(argv: list[str] | None = None) -> None:
     a.add_argument("question")
     a.add_argument("-k", type=int, default=5)
     a.add_argument("--retriever", choices=["bm25", "dense", "hybrid"], default="hybrid")
+    a.add_argument("--context", choices=["top-k", "rules"], default="rules", help="add each retrieved NCD's rules section")
     a.add_argument("--model", default=None, help="Claude model (default: ANSWER_MODEL or claude-opus-5-5)")
     args = p.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):  # Windows consoles default to cp1252 and mangle § and ’
@@ -56,9 +57,12 @@ def main(argv: list[str] | None = None) -> None:
     elif args.cmd == "ask":
         from .answer import answer_question
         from .chunking import read_chunks
+        from .context import build_context, rules_index
         from .retrieval import build_retriever
 
-        hits = build_retriever(args.retriever, read_chunks(CHUNKS), cache_dir=CHUNKS.parent).search(args.question, args.k)
+        chunks = read_chunks(CHUNKS)
+        retriever = build_retriever(args.retriever, chunks, cache_dir=CHUNKS.parent)
+        hits = build_context(retriever, args.question, args.k, args.context, rules_index(chunks))
         r = answer_question(args.question, hits, model=args.model)
         ans = r.answer
         print(("SUPPORTED" if ans.supported else "NOT SUPPORTED") + f": {ans.answer}")

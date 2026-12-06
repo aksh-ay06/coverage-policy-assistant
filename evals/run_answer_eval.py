@@ -23,6 +23,7 @@ from pathlib import Path
 
 from coverage_assistant.answer import DEFAULT_MODEL, PRICES, PROMPT_VERSION, SYSTEM_PROMPT, answer_question, format_context
 from coverage_assistant.chunking import read_chunks
+from coverage_assistant.context import MODES, build_context, rules_index
 from coverage_assistant.retrieval import build_retriever
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,16 +67,27 @@ def main() -> None:
     p.add_argument("-k", type=int, default=5)
     p.add_argument("--model", default=DEFAULT_MODEL)
     p.add_argument("--effort", default="medium")
+    p.add_argument("--context", choices=MODES, default="rules", help="top-k chunks only, or add each NCD's rules section")
     p.add_argument("--limit", type=int, default=None)
+    p.add_argument("--ids", default=None, help="comma-separated question ids to run, e.g. q018,q021")
     p.add_argument("--estimate", action="store_true", help="print a token/cost estimate and exit (no API calls)")
     args = p.parse_args()
 
-    questions = load_questions()[: args.limit]
-    retriever = build_retriever(args.retriever, read_chunks(ROOT / "data" / "processed" / "chunks.jsonl"), cache_dir=ROOT / "data" / "processed")
+    questions = load_questions()
+    if args.ids:
+        wanted = set(args.ids.split(","))
+        questions = [q for q in questions if q["id"] in wanted]
+    questions = questions[: args.limit]
+    chunks = read_chunks(ROOT / "data" / "processed" / "chunks.jsonl")
+    retriever = build_retriever(args.retriever, chunks, cache_dir=ROOT / "data" / "processed")
+    rules = rules_index(chunks)
+
+    def context(question: str):
+        return build_context(retriever, question, args.k, args.context, rules)
 
     if args.estimate:
         # ~4 characters per token for English. Output includes adaptive thinking, which varies a lot; 1,500 is a guess.
-        chars = sum(len(SYSTEM_PROMPT) + len(format_context(retriever.search(q["question"], args.k))) + len(q["question"]) for q in questions)
+        chars = sum(len(SYSTEM_PROMPT) + len(format_context(context(q["question"]))) + len(q["question"]) for q in questions)
         tin, tout = chars / 4, 1500 * len(questions)
         pin, pout = PRICES.get(args.model, (0, 0))
         print(f"{len(questions)} questions, ~{tin:,.0f} input + ~{tout:,.0f} output tokens "
@@ -84,13 +96,14 @@ def main() -> None:
 
     rows = []
     for q in questions:
-        hits = retriever.search(q["question"], args.k)
+        hits = context(q["question"])
         r = answer_question(q["question"], hits, model=args.model, effort=args.effort)
         chunk_ncd = {h.chunk.chunk_id: h.chunk.ncd_id for h in hits}
         row = {
             "id": q["id"], "category": q["category"], "phrasing": q.get("phrasing", "policy"), "gold": q["gold_ncd_ids"],
             "supported": r.answer.supported, "answer": r.answer.answer, "conditions": r.answer.conditions,
             "citations": [c.model_dump() for c in r.answer.citations],
+            "context_chunks": [h.chunk.chunk_id for h in hits],
             "cited_ncds": sorted({chunk_ncd.get(c.chunk_id) for c in r.answer.citations} - {None}),
             "attempts": r.attempts, "problems": r.problems, "refused": r.refused, "downgraded": r.downgraded,
             "latency_ms": r.latency_ms, "cost_usd": r.cost_usd, "served_by": r.served_by, "request_id": r.request_id,
@@ -101,9 +114,9 @@ def main() -> None:
               f"attempts={r.attempts} {r.latency_ms}ms ${r.cost_usd:.4f}")
 
     summary = score(rows)
-    summary["config"] = {"retriever": args.retriever, "k": args.k, "model": args.model, "effort": args.effort, "prompt_version": PROMPT_VERSION}
+    summary["config"] = {"retriever": args.retriever, "k": args.k, "context": args.context, "model": args.model, "effort": args.effort, "prompt_version": PROMPT_VERSION, "ids": args.ids}
     print(json.dumps({k: v for k, v in summary.items() if k != "config"}, indent=2))
-    out = ROOT / "evals" / "results" / f"{date.today()}-answer-{PROMPT_VERSION}-{args.model}-{args.effort}-n{len(rows)}.json"
+    out = ROOT / "evals" / "results" / f"{date.today()}-answer-{PROMPT_VERSION}-{args.context}-{args.model}-{args.effort}-n{len(rows)}{'-subset' if args.ids else ''}.json"
     out.write_text(json.dumps({**summary, "per_question": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"saved {out.relative_to(ROOT)}")
 

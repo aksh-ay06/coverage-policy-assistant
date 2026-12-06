@@ -1,0 +1,211 @@
+{
+  "n": 4,
+  "answered_when_answerable": 0.5,
+  "refused_when_unanswerable": null,
+  "wrongly_answered_unanswerable": [],
+  "wrongly_refused_answerable": [
+    "q029",
+    "q030"
+  ],
+  "citation_valid_supported": 1.0,
+  "cites_gold_ncd": 1.0,
+  "retry_rate": 0.0,
+  "downgrade_rate": 0.0,
+  "model_refusals": 0,
+  "latency_ms_p50": 5838.5,
+  "latency_ms_p95": 9396,
+  "total_cost_usd": 0.1151,
+  "cost_per_question_usd": 0.0288,
+  "config": {
+    "retriever": "hybrid",
+    "k": 5,
+    "context": "rules",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "prompt_version": "answer-v1",
+    "ids": "q018,q021,q029,q030"
+  },
+  "per_question": [
+    {
+      "id": "q018",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "210.9"
+      ],
+      "supported": true,
+      "answer": "Yes, Medicare covers an annual depression screening of up to 15 minutes, effective for dates of service on or after October 14, 2011, as long as the practice has staff-assisted depression care supports in place. Screening more than once in a 12-month period is not covered. Coinsurance and the Part B deductible are waived for this preventive service.",
+      "conditions": [
+        "Limited to one screening per year, up to 15 minutes.",
+        "Staff-assisted depression care supports must be in place, at minimum clinical staff (such as a nurse or physician assistant) in the primary care setting who can advise the physician of results and coordinate referrals to mental health treatment.",
+        "Screening done more than once in a 12-month period is not covered.",
+        "Self-help materials, telephone calls, and web-based counseling are not separately paid under this NCD.",
+        "No coinsurance or Part B deductible applies."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-210.9#indications_limitations-0",
+          "quote": "Effective for claims with dates of service on or after October 14, 2011, CMS will cover annual screening up to 15 minutes for Medicare beneficiaries when staff-assisted depression care supports are in place to assure accurate diagnosis, effective treatment, and follow-up."
+        },
+        {
+          "chunk_id": "NCD-210.9#indications_limitations-0",
+          "quote": "Screening for depression is non-covered when performed more than one time in a 12-month period."
+        },
+        {
+          "chunk_id": "NCD-210.9#indications_limitations-0",
+          "quote": "In addition, self-help materials, telephone calls, and web-based counseling are not separately reimbursable by Medicare and are not part of this NCD."
+        },
+        {
+          "chunk_id": "NCD-210.9#indications_limitations-0",
+          "quote": "Medicare coinsurance and Part B deductible are waived for this preventive service."
+        }
+      ],
+      "context_chunks": [
+        "NCD-300.1#indications_limitations-0",
+        "NCD-310.1#indications_limitations-7",
+        "NCD-230.4#indications_limitations-0",
+        "NCD-210.9#item_service_description-0",
+        "NCD-210.3#indications_limitations-1",
+        "NCD-210.9#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "210.9"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 5337,
+      "cost_usd": 0.028528,
+      "served_by": "claude-opus-5-5",
+      "request_id": "afff0400dcf2"
+    },
+    {
+      "id": "q021",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "210.13"
+      ],
+      "supported": true,
+      "answer": "Yes. Medicare covers hepatitis C screening for adults at high risk, and a past history of injection drug use counts as high risk. The test must be ordered by your primary care doctor or practitioner in a primary care setting. This coverage applies to services on or after June 2, 2014.",
+      "conditions": [
+        "You must be entitled to Medicare Part A or enrolled in Part B.",
+        "A past history of illicit injection drug use meets the definition of high risk.",
+        "The test must be ordered by your primary care physician or practitioner within a primary care setting.",
+        "The test must be an FDA-approved or FDA-cleared lab test, performed by an eligible Medicare provider.",
+        "Repeat screening every year is covered only for people who have kept using injection drugs since their last negative test. A person who stopped years ago would not qualify for yearly repeats on that basis."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-210.13#indications_limitations-0",
+          "quote": "A screening test is covered for adults at high risk for HCV infection."
+        },
+        {
+          "chunk_id": "NCD-210.13#indications_limitations-0",
+          "quote": "is defined as persons with a current or past history of illicit injection drug use"
+        },
+        {
+          "chunk_id": "NCD-210.13#indications_limitations-0",
+          "quote": "primary care physician or practitioner within the context of a primary care setting"
+        },
+        {
+          "chunk_id": "NCD-210.13#indications_limitations-0",
+          "quote": "Effective for services performed on or after June 2, 2014, CMS has determined the following:"
+        },
+        {
+          "chunk_id": "NCD-210.13#indications_limitations-0",
+          "quote": "is appropriate for individuals entitled to benefits under Part A or enrolled under Part B, as described below."
+        },
+        {
+          "chunk_id": "NCD-210.13#indications_limitations-0",
+          "quote": "Therefore, CMS will cover screening for HCV with the appropriate U.S. Food and Drug Administration (FDA)-approved/cleared laboratory tests"
+        },
+        {
+          "chunk_id": "NCD-210.13#indications_limitations-0",
+          "quote": "and performed by an eligible Medicare provider for these services"
+        },
+        {
+          "chunk_id": "NCD-210.13#indications_limitations-0",
+          "quote": "Repeat screening for high risk persons is covered annually only for persons who have had continued illicit injection drug use since the prior negative screening test."
+        }
+      ],
+      "context_chunks": [
+        "NCD-190.33#item_service_description-0",
+        "NCD-190.33#item_service_description-3",
+        "NCD-190.10#indications_limitations-2",
+        "NCD-210.13#item_service_description-0",
+        "NCD-190.33#indications_limitations-0",
+        "NCD-210.13#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "210.13"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 9396,
+      "cost_usd": 0.038912,
+      "served_by": "claude-opus-5-5",
+      "request_id": "9c456b876c80"
+    },
+    {
+      "id": "q029",
+      "category": "redirect",
+      "phrasing": "plain",
+      "gold": [
+        "240.8"
+      ],
+      "supported": false,
+      "answer": "The coverage excerpts provided don't address a breathing exercise program for COPD. The COPD excerpts cover only home breathing machines (respiratory assist devices and home ventilators), and the supervised exercise excerpt applies only to peripheral artery disease, not COPD. Please have a reviewer check other Medicare coverage sources or your plan's own documents for this service.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-240.9#indications_limitations-0",
+        "NCD-240.9#indications_limitations-3",
+        "NCD-20.35#indications_limitations-1",
+        "NCD-30.1#indications_limitations-0",
+        "NCD-20.35#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 3527,
+      "cost_usd": 0.02122,
+      "served_by": "claude-opus-5-5",
+      "request_id": "857796dcaca1"
+    },
+    {
+      "id": "q030",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "20.32"
+      ],
+      "supported": false,
+      "answer": "The coverage excerpts provided here don't address replacing a heart valve through a catheter (a tube) instead of open-heart surgery. The only catheter-based valve excerpt is about repairing a leaky mitral valve, which is a different procedure from replacing a valve. The reviewer should look for coverage text that specifically addresses catheter-based valve replacement, and the patient should ask their heart care team which procedure they are being considered for.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-50.4#indications_limitations-0",
+        "NCD-20.33#indications_limitations-3",
+        "NCD-20.9.1#indications_limitations-0",
+        "NCD-20.33#indications_limitations-2",
+        "NCD-20.6#item_service_description-0",
+        "NCD-20.6#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 6340,
+      "cost_usd": 0.026436,
+      "served_by": "claude-opus-5-5",
+      "request_id": "8e54fa086ade"
+    }
+  ]
+}

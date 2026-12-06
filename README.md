@@ -13,10 +13,44 @@ refusal instead.
 Why this project exists, with links to the payer job postings it targets: [PROJECT_PLAN.md](PROJECT_PLAN.md).
 Why it's built this way: [DECISIONS.md](DECISIONS.md).
 
-> Status: **v1 in progress.** Retrieval (BM25 / dense / hybrid) and its eval work. The answering
-> step is built and unit-tested against a fake client; its first live eval run is pending.
+> Status: **v1 in progress.** Retrieval, answering and both evals work end to end. On 40 questions the
+> assistant answers 31 of 33 answerable questions, refuses all 7 unanswerable ones, and every quote
+> it gives appears word for word in the policy. The 2 misses are retrieval-ranking failures.
 
 ## Results so far
+
+### Answers (end to end)
+
+40 questions (33 answerable, 7 unanswerable), hybrid retrieval, Claude Opus 5.5 at effort medium,
+prompt `answer-v1`. "Rules expansion" adds the coverage-rules section of every retrieved NCD that
+lacks one (see [DECISIONS.md](DECISIONS.md)).
+
+| Context given to the model | Answered (answerable) | Refused (unanswerable) | Quotes verbatim | Cites a gold NCD | Retries | p50 / p95 | Cost per question |
+|---|---|---|---|---|---|---|---|
+| Top 5 chunks | 0.879 | 1.00 | 1.00 | 1.00 | 0 | 7.5 s / 15.7 s | $0.033 |
+| **Top 5 + rules expansion** | **0.939** | 1.00 | 1.00 | 1.00 | 0 | 7.4 s / 15.1 s | $0.034 |
+
+Result files: [top 5](evals/results/2026-12-05-answer-answer-v1-top-k-claude-opus-5-5-medium-n40.json),
+[rules expansion](evals/results/2026-12-05-answer-answer-v1-rules-claude-opus-5-5-medium-n40.json).
+
+What the numbers say:
+
+- **The model never answered an unanswerable question.** All 7 traps (hearing aids, dental
+  cleanings and others that pull in a related policy) were refused.
+- **The first run's 4 wrong refusals were context failures, not model failures.** In 2 of them
+  (depression screening, hepatitis C) only the NCD's background section reached the model, and it
+  correctly said the excerpts gave no criteria. Rules expansion fixed both; the other 38 questions
+  kept the same outcome and cited the same NCDs.
+- **The retrieval eval was measuring the wrong thing.** It counted the first 5 *distinct NCDs* from a
+  50-chunk pool (recall@5 0.97), while the model reads the top 5 *chunks*. Measured on what the model
+  actually sees, the right NCD's rules section was there for 0.864 of questions; rules expansion
+  raises that to 0.924 for about 0.25 extra chunks per question. The retrieval eval now reports both.
+- **Still failing:** pulmonary rehab (q029) and TAVR (q030). The right NCD never reaches the top-5
+  chunks, so the model correctly refuses. This is a ranking problem (reranker or weighted RRF).
+- **Not yet measured:** whether answers *mean* what their quotes say. The citation check proves a
+  quote exists, not that it supports the claim. That needs the faithfulness judge.
+
+### Retrieval
 
 Retrieval, scored by NCD, over 345 NCDs (1,040 chunks), 33 answerable questions (25 in plain
 wording). Embeddings come from small local CPU models, with no API cost. Hybrid combines BM25
@@ -75,8 +109,10 @@ uv run pytest                                              # deterministic tests
 uv run python evals/run_retrieval_eval.py                  # BM25 on the full corpus; saves evals/results/<date>-bm25-full-n<N>.json
 uv run python evals/run_retrieval_eval.py --retriever hybrid --model BAAI/bge-small-en-v1.5
 uv run python evals/run_retrieval_eval.py --fixture --no-save   # what CI runs (6 committed NCDs, no network)
-uv run python evals/run_answer_eval.py --estimate         # answer eval cost estimate, no API calls (~$1.50 for 40 questions on Opus 5.5)
+uv run python evals/run_answer_eval.py --estimate         # answer eval cost estimate, no API calls (~$1.40 for 40 questions on Opus 5.5)
 uv run python evals/run_answer_eval.py --limit 5          # paid: retrieve, answer and score
+uv run python evals/run_answer_eval.py --ids q029,q030    # paid: re-run specific questions
+uv run python evals/run_answer_eval.py --context top-k    # paid: without rules expansion, for comparison
 ```
 
 Eval questions are in [`evals/questions.jsonl`](evals/questions.jsonl): 40 questions, 30 of them in plain wording.
@@ -88,7 +124,7 @@ Eval questions are in [`evals/questions.jsonl`](evals/questions.jsonl): 40 quest
 - `phrasing`: `policy` (uses the NCD's own terms) or `plain` (how a patient or staffer would ask).
 
 Every label was checked against the NCD text, and `gold_answer_notes` cites the section.
-Unanswerable questions are skipped by the retrieval eval; the refusal eval will score them.
+Unanswerable questions are skipped by the retrieval eval; the answer eval scores them.
 With `--fixture`, the eval only scores questions whose gold policies are among the 6 fixture NCDs.
 
 ## Layout
@@ -98,10 +134,11 @@ src/coverage_assistant/
   ingest.py      CMS API client, HTML cleaning (fields arrive double-escaped)
   chunking.py    section-aware chunks with NCD ID, version, section, effective date
   retrieval.py   BM25 (written from scratch), dense, and RRF hybrid retrievers, all with the same search(query, k)
+  context.py     context assembly: top-k chunks plus each retrieved NCD's coverage-rules section
   embeddings.py  local sentence-transformers embedder and an embedding cache keyed by the chunk texts
   answer.py      answering step: Claude structured output, citation check, one retry, downgrade, JSONL log
   schemas.py     Chunk, Answer, Citation, EvalQuestion
-  cli.py         `coverage ingest | chunk | search`
+  cli.py         `coverage ingest | chunk | search | ask`
 prompts/         versioned system prompts (answer_v1.md); PROMPT_VERSION is logged on every request
 evals/           question set, retrieval and answer eval runners, dated results
 tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI)
@@ -116,7 +153,8 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [ ] Grow the eval set to 60–100 questions
 - [x] Answering step: structured output, prompt versioning, citation retry/downgrade, JSONL request log (latency, tokens, cost)
 - [x] Answer eval runner: refusal behaviour, citation validity, cites-gold-NCD, retries, cost, latency
-- [ ] First live answer eval run
+- [x] First live answer eval run (answered 0.879, refused 1.00)
+- [x] Rules expansion in context assembly: answered 0.879 → 0.939, and a retrieval metric for what the model sees
 - [x] Hybrid retrieval (BM25 + embeddings, RRF): plain-language recall@5 rises from 0.76 to 0.96
 - [ ] Fix the RRF failure on TAVR (weighted RRF or a reranker), and recover MRR
 - [ ] Faithfulness judge (an LLM grading answers), checked against hand labels

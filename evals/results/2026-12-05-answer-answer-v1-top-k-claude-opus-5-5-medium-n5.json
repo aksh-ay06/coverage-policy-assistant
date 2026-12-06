@@ -1,0 +1,346 @@
+{
+  "n": 5,
+  "answered_when_answerable": 1.0,
+  "refused_when_unanswerable": null,
+  "wrongly_answered_unanswerable": [],
+  "wrongly_refused_answerable": [],
+  "citation_valid_supported": 1.0,
+  "cites_gold_ncd": 1.0,
+  "retry_rate": 0.0,
+  "downgrade_rate": 0.0,
+  "model_refusals": 0,
+  "latency_ms_p50": 8030,
+  "latency_ms_p95": 9057,
+  "total_cost_usd": 0.1621,
+  "cost_per_question_usd": 0.0324,
+  "config": {
+    "retriever": "hybrid",
+    "k": 5,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "prompt_version": "answer-v1"
+  },
+  "per_question": [
+    {
+      "id": "q001",
+      "category": "answerable",
+      "phrasing": "policy",
+      "gold": [
+        "30.3.3",
+        "30.3"
+      ],
+      "supported": true,
+      "answer": "Medicare covers up to 12 acupuncture visits in 90 days for chronic low back pain, for services on or after January 21, 2020. Patients who show improvement can get 8 more sessions, but no more than 20 treatments a year are allowed. Treatment must stop if the patient is not improving or is getting worse.",
+      "conditions": [
+        "The back pain must have lasted 12 weeks or longer.",
+        "The back pain must be nonspecific, with no identifiable systemic cause such as metastatic, inflammatory or infectious disease.",
+        "The back pain must not be associated with surgery.",
+        "The back pain must not be associated with pregnancy.",
+        "An additional 8 sessions are covered only for patients demonstrating improvement.",
+        "No more than 20 acupuncture treatments may be given per year.",
+        "Treatment must be discontinued if the patient is not improving or is regressing.",
+        "Acupuncture for any condition other than chronic low back pain, including dry needling, is not covered."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Up to 12 visits in 90 days are covered for Medicare beneficiaries under the following circumstance:"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Effective for services performed on or after January 21, 2020, CMS will cover acupuncture for Medicare patients with chronic Lower Back Pain (cLBP)."
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Lasting 12 weeks or longer;"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "nonspecific, in that it has no identifiable systemic cause (i.e., not associated with metastatic, inflammatory, infectious, etc.disease);"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "not associated with surgery; and,"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "not associated with pregnancy."
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "An additional 8 sessions will be covered for those patients demonstrating an improvement."
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "No more than 20 acupuncture treatments may be administered annually"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Treatment must be discontinued if the patient is not improving or is regressing."
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-1",
+          "quote": "All types of acupuncture including dry needling for any condition other than cLBP are non-covered by Medicare."
+        }
+      ],
+      "cited_ncds": [
+        "30.3.3"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 8030,
+      "cost_usd": 0.031332,
+      "served_by": "claude-opus-5-5",
+      "request_id": "c2fb4839c536"
+    },
+    {
+      "id": "q002",
+      "category": "conditions",
+      "phrasing": "policy",
+      "gold": [
+        "30.3.3"
+      ],
+      "supported": true,
+      "answer": "To qualify for Medicare acupuncture coverage, chronic low back pain must last 12 weeks or longer. The pain must also be nonspecific, with no identifiable systemic cause, and not associated with surgery or pregnancy. This coverage applies to services performed on or after January 21, 2020.",
+      "conditions": [
+        "Back pain must have lasted 12 weeks or longer.",
+        "Pain must be nonspecific, with no identifiable systemic cause such as metastatic, inflammatory, or infectious disease.",
+        "Pain must not be associated with surgery.",
+        "Pain must not be associated with pregnancy.",
+        "Up to 12 visits in 90 days are covered, with an additional 8 sessions for patients who show improvement.",
+        "No more than 20 acupuncture treatments may be given per year.",
+        "Treatment must stop if the patient is not improving or is regressing."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Lasting 12 weeks or longer;"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "nonspecific, in that it has no identifiable systemic cause (i.e., not associated with metastatic, inflammatory, infectious, etc.disease);"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "not associated with surgery; and,"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "not associated with pregnancy."
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Effective for services performed on or after January 21, 2020, CMS will cover acupuncture for Medicare patients with chronic Lower Back Pain (cLBP)."
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Up to 12 visits in 90 days are covered for Medicare beneficiaries under the following circumstance:"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "An additional 8 sessions will be covered for those patients demonstrating an improvement."
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "No more than 20 acupuncture treatments may be administered annually"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Treatment must be discontinued if the patient is not improving or is regressing."
+        }
+      ],
+      "cited_ncds": [
+        "30.3.3"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 7384,
+      "cost_usd": 0.030384,
+      "served_by": "claude-opus-5-5",
+      "request_id": "a5b460a70427"
+    },
+    {
+      "id": "q003",
+      "category": "answerable",
+      "phrasing": "policy",
+      "gold": [
+        "30.3.3",
+        "30.3"
+      ],
+      "supported": true,
+      "answer": "No. Medicare does not cover any type of acupuncture, including dry needling, for any condition other than chronic low back pain, so dry needling for neck pain is not covered. Since January 21, 2020, acupuncture is covered only for chronic low back pain.",
+      "conditions": [
+        "Dry needling and all other acupuncture for conditions other than chronic low back pain, such as neck pain, are nationally non-covered.",
+        "Acupuncture coverage is limited to chronic low back pain for dates of service on or after January 21, 2020."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-1",
+          "quote": "All types of acupuncture including dry needling for any condition other than cLBP are non-covered by Medicare."
+        },
+        {
+          "chunk_id": "NCD-30.3#indications_limitations-0",
+          "quote": "Effective for claims with dates of service on and after January 21, 2020, acupuncture is only covered for chronic low back pain under section 1862(a)(1)(A) of the Social Security Act (the Act)."
+        },
+        {
+          "chunk_id": "NCD-30.3#indications_limitations-0",
+          "quote": "All indications for acupuncture outside of NCD section 30.3.3 remain non-covered."
+        }
+      ],
+      "cited_ncds": [
+        "30.3",
+        "30.3.3"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 3901,
+      "cost_usd": 0.022536,
+      "served_by": "claude-opus-5-5",
+      "request_id": "46465ca2c9f4"
+    },
+    {
+      "id": "q004",
+      "category": "conditions",
+      "phrasing": "policy",
+      "gold": [
+        "240.4"
+      ],
+      "supported": true,
+      "answer": "Medicare covers an initial 12-week period of CPAP for adults with obstructive sleep apnea when the sleep test shows an AHI or RDI of 15 or more events per hour. A lower AHI or RDI of 5 to 14 events per hour also qualifies, but only with certain documented symptoms or conditions. CPAP continues after the 12 weeks only for beneficiaries who benefit from it during that period.",
+      "conditions": [
+        "AHI or RDI of 15 or more events per hour qualifies on its own.",
+        "AHI or RDI of 5 to 14 events per hour qualifies only with documented excessive daytime sleepiness, impaired cognition, mood disorders or insomnia, or documented hypertension, ischemic heart disease, or history of stroke.",
+        "If the AHI or RDI is based on less than 2 hours of continuous recorded sleep, the total recorded events must be at least the number that would be required in a 2-hour period.",
+        "OSA diagnosis requires a clinical evaluation plus a positive attended PSG in a sleep lab, or an unattended home sleep test with a Type II, Type III, or Type IV (at least 3 channels) device.",
+        "The sleep test must have been ordered by the treating physician and furnished under appropriate physician supervision.",
+        "Coverage applies to claims with dates of service on and after March 13, 2008."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "An initial 12-week period of CPAP is covered in adult patients with OSA if either of the following criterion using the AHI or RDI are met:"
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "AHI or RDI greater than or equal to 15 events per hour, or"
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour with documented symptoms of excessive daytime sleepiness, impaired cognition, mood disorders or insomnia, or documented hypertension, ischemic heart disease, or history of stroke."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep, the total number of recorded events to calculate the AHI or RDI during sleep testing must be at a minimum the number of events that would have been required in a 2-hour period."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "CPAP is subsequently covered only for those beneficiaries diagnosed with OSA who benefit from CPAP during this 12-week period."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive:"
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "unattended HST with a Type IV home sleep monitoring device that measures at least 3 channels."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "Effective for claims with dates of service on and after March 13, 2008"
+        }
+      ],
+      "cited_ncds": [
+        "240.4"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 8750,
+      "cost_usd": 0.038676,
+      "served_by": "claude-opus-5-5",
+      "request_id": "6416ccd1b6f3"
+    },
+    {
+      "id": "q005",
+      "category": "conditions",
+      "phrasing": "policy",
+      "gold": [
+        "240.4"
+      ],
+      "supported": true,
+      "answer": "Medicare initially covers CPAP for adults with obstructive sleep apnea for a 12-week period. After that, CPAP stays covered only for beneficiaries who benefit from it during those 12 weeks. This applies to claims with dates of service on and after March 13, 2008.",
+      "conditions": [
+        "The patient must be an adult with obstructive sleep apnea (OSA).",
+        "Continued coverage after the 12 weeks requires that the beneficiary benefited from CPAP during the 12-week period.",
+        "The OSA diagnosis must include a clinical evaluation and a positive attended sleep study (PSG) in a sleep lab, or a positive unattended home sleep test with a Type II, Type III, or Type IV (at least 3 channels) device.",
+        "The sleep test must have been ordered by the treating physician and done under appropriate physician supervision.",
+        "The AHI or RDI must be 15 or more events per hour, or 5 to 14 events per hour with documented symptoms or conditions such as excessive daytime sleepiness, impaired cognition, mood disorders, insomnia, hypertension, ischemic heart disease, or history of stroke.",
+        "The CPAP provider must educate the beneficiary on proper use of the device before use."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "Coverage of CPAP is initially limited to a 12-week period to identify beneficiaries diagnosed with OSA as subsequently described who benefit from CPAP."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "CPAP is subsequently covered only for those beneficiaries diagnosed with OSA who benefit from CPAP during this 12-week period."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "Effective for claims with dates of service on and after March 13, 2008"
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "The use of CPAP is covered under Medicare when used in adult patients with OSA."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive:"
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "unattended HST with a Type IV home sleep monitoring device that measures at least 3 channels."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "AHI or RDI greater than or equal to 15 events per hour, or"
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour with documented symptoms of excessive daytime sleepiness, impaired cognition, mood disorders or insomnia, or documented hypertension, ischemic heart disease, or history of stroke."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device to ensure that the beneficiary has been educated in the proper use of the device."
+        }
+      ],
+      "cited_ncds": [
+        "240.4"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 9057,
+      "cost_usd": 0.039128,
+      "served_by": "claude-opus-5-5",
+      "request_id": "94bed991003f"
+    }
+  ]
+}
