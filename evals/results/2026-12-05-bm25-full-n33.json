@@ -1,0 +1,613 @@
+{
+  "recall@5": 0.818,
+  "mrr": 0.679,
+  "n_questions": 33,
+  "by_phrasing": {
+    "plain": {
+      "recall@5": 0.76,
+      "mrr": 0.597,
+      "n_questions": 25
+    },
+    "policy": {
+      "recall@5": 1.0,
+      "mrr": 0.938,
+      "n_questions": 8
+    }
+  },
+  "by_category": {
+    "answerable": {
+      "recall@5": 1.0,
+      "mrr": 0.9,
+      "n_questions": 5
+    },
+    "conditions": {
+      "recall@5": 0.826,
+      "mrr": 0.67,
+      "n_questions": 23
+    },
+    "multi_ncd": {
+      "recall@5": 1.0,
+      "mrr": 0.75,
+      "n_questions": 2
+    },
+    "redirect": {
+      "recall@5": 0.333,
+      "mrr": 0.333,
+      "n_questions": 3
+    }
+  },
+  "per_question": [
+    {
+      "id": "q001",
+      "category": "answerable",
+      "phrasing": "policy",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "30.3.3",
+        "160.27",
+        "30.3",
+        "150.11",
+        "290.2"
+      ],
+      "gold": [
+        "30.3",
+        "30.3.3"
+      ]
+    },
+    {
+      "id": "q002",
+      "category": "conditions",
+      "phrasing": "policy",
+      "recall": 1.0,
+      "rr": 0.5,
+      "ranked": [
+        "30.3",
+        "30.3.3",
+        "150.11",
+        "160.27",
+        "30.3.2"
+      ],
+      "gold": [
+        "30.3.3"
+      ]
+    },
+    {
+      "id": "q003",
+      "category": "answerable",
+      "phrasing": "policy",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "30.3.3",
+        "30.3",
+        "30.3.2",
+        "30.3.1",
+        "150.8"
+      ],
+      "gold": [
+        "30.3",
+        "30.3.3"
+      ]
+    },
+    {
+      "id": "q004",
+      "category": "conditions",
+      "phrasing": "policy",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "240.4",
+        "240.4.1",
+        "240.9",
+        "280.6",
+        "220.6.17"
+      ],
+      "gold": [
+        "240.4"
+      ]
+    },
+    {
+      "id": "q005",
+      "category": "conditions",
+      "phrasing": "policy",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "240.4",
+        "160.13",
+        "220.6.13",
+        "310.1",
+        "20.8.4"
+      ],
+      "gold": [
+        "240.4"
+      ]
+    },
+    {
+      "id": "q006",
+      "category": "multi_ncd",
+      "phrasing": "policy",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "240.4.1",
+        "240.4",
+        "240.9",
+        "190.15",
+        "20.40"
+      ],
+      "gold": [
+        "240.4",
+        "240.4.1"
+      ]
+    },
+    {
+      "id": "q007",
+      "category": "conditions",
+      "phrasing": "policy",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "50.3",
+        "50.5",
+        "80.8",
+        "230.3",
+        "80.12"
+      ],
+      "gold": [
+        "50.3"
+      ]
+    },
+    {
+      "id": "q008",
+      "category": "conditions",
+      "phrasing": "policy",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "160.27",
+        "150.11",
+        "10.2",
+        "30.3",
+        "160.13"
+      ],
+      "gold": [
+        "160.27"
+      ]
+    },
+    {
+      "id": "q011",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 0.0,
+      "rr": 0.0,
+      "ranked": [
+        "240.4.1",
+        "240.9",
+        "240.2",
+        "280.1",
+        "160.19"
+      ],
+      "gold": [
+        "240.4"
+      ]
+    },
+    {
+      "id": "q012",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 0.5,
+      "ranked": [
+        "240.2.1",
+        "240.2",
+        "240.2.2",
+        "20.29",
+        "270.4"
+      ],
+      "gold": [
+        "240.2"
+      ]
+    },
+    {
+      "id": "q013",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 0.3333333333333333,
+      "ranked": [
+        "280.8",
+        "280.1",
+        "280.7",
+        "160.27",
+        "240.4"
+      ],
+      "gold": [
+        "280.7"
+      ]
+    },
+    {
+      "id": "q014",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "280.4",
+        "190.23",
+        "260.3.1",
+        "100.1",
+        "30.2"
+      ],
+      "gold": [
+        "280.4"
+      ]
+    },
+    {
+      "id": "q015",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "280.16",
+        "280.3",
+        "280.1",
+        "280.4",
+        "280.15"
+      ],
+      "gold": [
+        "280.16"
+      ]
+    },
+    {
+      "id": "q016",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "210.14",
+        "210.4.1",
+        "210.9",
+        "100.6",
+        "240.1"
+      ],
+      "gold": [
+        "210.14"
+      ]
+    },
+    {
+      "id": "q017",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "210.1",
+        "190.31",
+        "110.22",
+        "230.9",
+        "210.3"
+      ],
+      "gold": [
+        "210.1"
+      ]
+    },
+    {
+      "id": "q018",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 0.0,
+      "rr": 0.0,
+      "ranked": [
+        "190.24",
+        "310.1",
+        "200.3",
+        "20.34",
+        "220.5"
+      ],
+      "gold": [
+        "210.9"
+      ]
+    },
+    {
+      "id": "q019",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "210.12",
+        "100.1",
+        "210.9",
+        "190.15",
+        "210.11"
+      ],
+      "gold": [
+        "210.12"
+      ]
+    },
+    {
+      "id": "q020",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "100.1",
+        "240.1",
+        "30.6",
+        "260.3.1",
+        "140.9"
+      ],
+      "gold": [
+        "100.1"
+      ]
+    },
+    {
+      "id": "q021",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 0.0,
+      "rr": 0.0,
+      "ranked": [
+        "100.6",
+        "190.33",
+        "70.2.1",
+        "190.10",
+        "210.15"
+      ],
+      "gold": [
+        "210.13"
+      ]
+    },
+    {
+      "id": "q022",
+      "category": "redirect",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "150.3",
+        "190.19",
+        "190.15",
+        "220.2",
+        "220.5"
+      ],
+      "gold": [
+        "150.3"
+      ]
+    },
+    {
+      "id": "q023",
+      "category": "answerable",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "80.7",
+        "10.1",
+        "80.5",
+        "140.5",
+        "80.8"
+      ],
+      "gold": [
+        "80.7"
+      ]
+    },
+    {
+      "id": "q024",
+      "category": "answerable",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 0.5,
+      "ranked": [
+        "10.1",
+        "80.12",
+        "80.8",
+        "80.7",
+        "80.5"
+      ],
+      "gold": [
+        "80.12"
+      ]
+    },
+    {
+      "id": "q025",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "200.3",
+        "110.20",
+        "260.3.1",
+        "20.29",
+        "220.6.13"
+      ],
+      "gold": [
+        "200.3"
+      ]
+    },
+    {
+      "id": "q026",
+      "category": "redirect",
+      "phrasing": "plain",
+      "recall": 0.0,
+      "rr": 0.0,
+      "ranked": [
+        "260.3",
+        "170.2",
+        "160.13",
+        "280.6",
+        "180.1"
+      ],
+      "gold": [
+        "40.1"
+      ]
+    },
+    {
+      "id": "q027",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 0.3333333333333333,
+      "ranked": [
+        "240.2",
+        "70.2.1",
+        "20.29",
+        "270.4",
+        "20.8.3"
+      ],
+      "gold": [
+        "20.29"
+      ]
+    },
+    {
+      "id": "q028",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 0.5,
+      "ranked": [
+        "20.31.2",
+        "20.10.1",
+        "20.39",
+        "20.9.1",
+        "20.33"
+      ],
+      "gold": [
+        "20.10.1"
+      ]
+    },
+    {
+      "id": "q029",
+      "category": "redirect",
+      "phrasing": "plain",
+      "recall": 0.0,
+      "rr": 0.0,
+      "ranked": [
+        "240.9",
+        "20.35",
+        "240.1",
+        "240.2",
+        "20.31.2"
+      ],
+      "gold": [
+        "240.8"
+      ]
+    },
+    {
+      "id": "q030",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "20.32",
+        "20.33",
+        "50.4",
+        "20.9.1",
+        "20.6"
+      ],
+      "gold": [
+        "20.32"
+      ]
+    },
+    {
+      "id": "q031",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 0.25,
+      "ranked": [
+        "210.4",
+        "210.14",
+        "190.9",
+        "210.4.1",
+        "280.2"
+      ],
+      "gold": [
+        "210.4.1"
+      ]
+    },
+    {
+      "id": "q032",
+      "category": "multi_ncd",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 0.5,
+      "ranked": [
+        "150.9",
+        "30.3.2",
+        "30.3.1",
+        "30.3",
+        "30.3.3"
+      ],
+      "gold": [
+        "30.3.2",
+        "30.3.3"
+      ]
+    },
+    {
+      "id": "q033",
+      "category": "answerable",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "110.6",
+        "190.6",
+        "30.1",
+        "230.9",
+        "170.1"
+      ],
+      "gold": [
+        "110.6"
+      ]
+    },
+    {
+      "id": "q034",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked": [
+        "160.24",
+        "160.2",
+        "10.5",
+        "150.12",
+        "160.19"
+      ],
+      "gold": [
+        "160.24"
+      ]
+    },
+    {
+      "id": "q035",
+      "category": "conditions",
+      "phrasing": "plain",
+      "recall": 0.0,
+      "rr": 0.0,
+      "ranked": [
+        "210.7",
+        "280.3",
+        "230.17",
+        "190.14",
+        "190.13"
+      ],
+      "gold": [
+        "210.15"
+      ]
+    }
+  ],
+  "config": {
+    "retriever": "bm25",
+    "k": 5,
+    "max_chars": 1500,
+    "corpus": "full",
+    "n_chunks": 1040
+  }
+}

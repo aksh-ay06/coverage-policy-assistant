@@ -48,13 +48,22 @@ def evaluate(retriever, questions: list[EvalQuestion], k: int) -> dict:
         gold = set(q.gold_ncd_ids)
         recall = len(gold & set(ranked)) / len(gold)
         rr = next((1 / (i + 1) for i, n in enumerate(ranked) if n in gold), 0.0)
-        rows.append({"id": q.id, "category": q.category, "recall": recall, "rr": rr, "ranked": ranked, "gold": sorted(gold)})
+        rows.append(
+            {"id": q.id, "category": q.category, "phrasing": q.phrasing, "recall": recall, "rr": rr, "ranked": ranked, "gold": sorted(gold)}
+        )
+    result = _summary(rows, k)
+    result["by_phrasing"] = {p: _summary([r for r in rows if r["phrasing"] == p], k) for p in sorted({r["phrasing"] for r in rows})}
+    result["by_category"] = {c: _summary([r for r in rows if r["category"] == c], k) for c in sorted({r["category"] for r in rows})}
+    result["per_question"] = rows
+    return result
+
+
+def _summary(rows: list[dict], k: int) -> dict:
     n = max(len(rows), 1)
     return {
         f"recall@{k}": round(sum(r["recall"] for r in rows) / n, 3),
         "mrr": round(sum(r["rr"] for r in rows) / n, 3),
         "n_questions": len(rows),
-        "per_question": rows,
     }
 
 
@@ -75,16 +84,22 @@ def main() -> None:
         corpus = "full"
 
     questions = load_questions(ROOT / "evals" / "questions.jsonl")
+    if args.fixture:  # only score questions whose gold NCDs exist in the small fixture corpus
+        present = {c.ncd_id for c in chunks}
+        questions = [q for q in questions if q.gold_ncd_ids and set(q.gold_ncd_ids) <= present]
     result = evaluate(BM25Retriever(chunks), questions, args.k)
     result["config"] = {"retriever": "bm25", "k": args.k, "max_chars": args.max_chars, "corpus": corpus, "n_chunks": len(chunks)}
 
     for r in result["per_question"]:
         flag = "ok  " if r["recall"] == 1 else "MISS"
-        print(f"{flag} {r['id']} [{r['category']}] recall={r['recall']:.2f} rr={r['rr']:.2f} gold={r['gold']} got={r['ranked']}")
+        print(f"{flag} {r['id']} [{r['phrasing']}/{r['category']}] recall={r['recall']:.2f} rr={r['rr']:.2f} gold={r['gold']} got={r['ranked']}")
     print(f"\nrecall@{args.k}={result[f'recall@{args.k}']}  mrr={result['mrr']}  n={result['n_questions']}  ({corpus}, {len(chunks)} chunks)")
+    for group in ("by_phrasing", "by_category"):
+        for name, s in result[group].items():
+            print(f"  {group[3:]}={name:<12} recall@{args.k}={s[f'recall@{args.k}']:.3f}  mrr={s['mrr']:.3f}  n={s['n_questions']}")
 
     if not args.no_save:
-        out = ROOT / "evals" / "results" / f"{date.today()}-bm25-{corpus}.json"
+        out = ROOT / "evals" / "results" / f"{date.today()}-bm25-{corpus}-n{result['n_questions']}.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(result, indent=2), encoding="utf-8")
         print(f"saved {out.relative_to(ROOT)}")

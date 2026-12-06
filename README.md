@@ -18,19 +18,32 @@ Why it's built this way: [DECISIONS.md](DECISIONS.md).
 
 ## Results so far
 
-| Retriever | Corpus | Recall@5 | MRR | Questions | Run |
+Retrieval, scored by NCD, over 345 NCDs (1,040 chunks). Unanswerable questions are excluded here.
+
+| Retriever | Question set | Recall@5 | MRR | n | Run |
 |---|---|---|---|---|---|
-| BM25 (baseline) | 345 NCDs, 1,040 chunks | 1.00 | 0.94 | 8 seed | [2026-12-05](evals/results/2026-12-05-bm25-full.json) |
+| BM25 (baseline) | **plain wording** | **0.76** | **0.60** | 25 | [n33](evals/results/2026-12-05-bm25-full-n33.json) |
+| BM25 (baseline) | policy wording | 1.00 | 0.94 | 8 | [n33](evals/results/2026-12-05-bm25-full-n33.json) |
+| BM25 (baseline) | redirect cases | 0.33 | 0.33 | 3 | [n33](evals/results/2026-12-05-bm25-full-n33.json) |
+| BM25 (baseline) | all | 0.82 | 0.68 | 33 | [n33](evals/results/2026-12-05-bm25-full-n33.json) |
 
-The seed questions use the policies' own wording, so BM25 looks perfect on them. That is
-misleading. The same baseline fails when the question is worded the way a person would ask it:
+The first 8 questions use the policies' own wording, and BM25 scored a perfect 1.00 on them
+([first run](evals/results/2026-12-05-bm25-full-n8.json)). Rewording questions the way a
+patient or front-desk staffer would ask them drops recall to 0.76. BM25 misses 6 of the 25:
 
-```
-"Will Medicare pay for a breathing machine for snoring at night?"
-  -> top 3: islet cell transplant, dialysis water purification, ultrasonic surgery   (CPAP NCD 240.4 not found)
-```
+| Question | Wanted | BM25 returned instead |
+|---|---|---|
+| "I stop breathing when I sleep ... breathing machine?" | CPAP (240.4) | sleep testing, home ventilation, oxygen |
+| "...my doctor to check if I'm depressed?" | depression screening (210.9) | digoxin assay, clinical trials |
+| "I used drugs with needles ... hepatitis C?" | HCV screening (210.13) | gastric freezing, hepatitis panel |
+| "...the pill that prevents HIV?" | PrEP (210.15) | HIV screening, mobility equipment |
+| "...classes to manage my diabetes?" | DSMT redirect (40.1) | pancreas transplant, speech therapy |
+| "...breathing exercise program for my COPD?" | pulmonary rehab redirect (240.8) | home ventilation, PAD exercise |
 
-Closing that gap is the point of the hybrid-retrieval step. It only counts once a larger eval set measures it.
+The vocabulary gap ("pill" vs. "pre-exposure prophylaxis", "breathing machine" vs. "CPAP") is
+what hybrid retrieval is supposed to close. The **redirect** policies are short notes that point
+to a manual, a federal regulation or a regional policy, so they contain almost no matching words.
+They need a separate fix, not just embeddings.
 
 ## Quickstart
 
@@ -49,9 +62,17 @@ uv run python evals/run_retrieval_eval.py                  # retrieval eval on t
 uv run python evals/run_retrieval_eval.py --fixture --no-save   # what CI runs (6 committed NCDs, no network)
 ```
 
-Eval questions are in [`evals/questions.jsonl`](evals/questions.jsonl). Categories: `answerable`,
-`conditions`, `multi_ncd`, `unanswerable`. Unanswerable questions are skipped by the retrieval
-eval; the refusal eval will score them.
+Eval questions are in [`evals/questions.jsonl`](evals/questions.jsonl): 40 questions, 30 of them in plain wording.
+
+- `category`:
+  - `answerable`, `conditions`, `multi_ncd`
+  - `redirect`: the NCD exists but defers to a manual, a federal regulation or an LCD. The right answer cites the redirect and doesn't invent criteria.
+  - `unanswerable`: several are deliberate traps, such as hearing aids pulling in the cochlear-implant policy, or dental cleanings pulling in the dental exam before kidney transplant.
+- `phrasing`: `policy` (uses the NCD's own terms) or `plain` (how a patient or staffer would ask).
+
+Every label was checked against the NCD text, and `gold_answer_notes` cites the section.
+Unanswerable questions are skipped by the retrieval eval; the refusal eval will score them.
+With `--fixture`, the eval only scores questions whose gold policies are among the 6 fixture NCDs.
 
 ## Layout
 
@@ -72,7 +93,8 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] Ingest the 345 NCDs, chunk by section
 - [x] BM25 baseline and retrieval eval (Recall@k, MRR)
 - [x] Citation validator: each quote must appear verbatim in a retrieved chunk
-- [ ] Grow the eval set to 60–100 questions, with about 30% in plain, non-policy wording and about 20% unanswerable
+- [x] Add 30 plain-language questions (25 answerable or redirect, 5 unanswerable traps). The BM25 baseline drops to recall@5 0.76.
+- [ ] Grow the eval set to 60–100 questions
 - [ ] Answering step: structured output, prompt versioning, JSONL request log (latency, tokens, cost)
 - [ ] Refusal eval: precision and recall on the unanswerable questions
 - [ ] Hybrid retrieval (BM25 + embeddings, combined with reciprocal rank fusion), kept only if the eval improves

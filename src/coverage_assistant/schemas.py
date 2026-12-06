@@ -35,6 +35,9 @@ class Answer(BaseModel):
 class EvalQuestion(BaseModel):
     id: str
     question: str
-    category: str  # answerable | conditions | multi_ncd | unanswerable
+    # answerable | conditions | multi_ncd | redirect (NCD exists but defers to a manual/CFR/LCD) | unanswerable
+    category: str
+    # policy = uses the NCD's own terms; plain = how a patient or front-desk staffer would ask it
+    phrasing: str = "policy"
     gold_ncd_ids: list[str] = Field(default_factory=list)  # empty for unanswerable
     gold_answer_notes: str = ""
