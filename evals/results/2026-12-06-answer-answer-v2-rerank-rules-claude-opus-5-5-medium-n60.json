@@ -1,0 +1,3422 @@
+{
+  "n": 60,
+  "answered_when_answerable": 0.98,
+  "refused_when_unanswerable": 1.0,
+  "wrongly_answered_unanswerable": [],
+  "wrongly_refused_answerable": [
+    "q045"
+  ],
+  "citation_valid_supported": 1.0,
+  "cites_gold_ncd": 0.98,
+  "retry_rate": 0.0,
+  "downgrade_rate": 0.0,
+  "model_refusals": 0,
+  "latency_ms_p50": 7664.5,
+  "latency_ms_p95": 15805,
+  "total_cost_usd": 2.0991,
+  "cost_per_question_usd": 0.035,
+  "config": {
+    "retriever": "rerank",
+    "k": 5,
+    "context": "rules",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "prompt_version": "answer-v2",
+    "ids": null,
+    "questions": "questions.jsonl",
+    "max_entries": 1,
+    "n_chunks": 1171
+  },
+  "per_question": [
+    {
+      "id": "q001",
+      "category": "answerable",
+      "phrasing": "policy",
+      "gold": [
+        "30.3.3",
+        "30.3"
+      ],
+      "supported": true,
+      "answer": "Medicare covers up to 12 acupuncture visits in 90 days for chronic low back pain, for services on or after January 21, 2020. Patients who show improvement can get 8 more sessions, but no more than 20 treatments a year, and treatment must stop if the patient is not improving or is getting worse.",
+      "conditions": [
+        "The back pain must have lasted 12 weeks or longer.",
+        "The back pain must be nonspecific, with no identifiable systemic cause such as metastatic, inflammatory, or infectious disease.",
+        "The back pain must not be associated with surgery.",
+        "The back pain must not be associated with pregnancy.",
+        "An additional 8 sessions are covered only for patients demonstrating an improvement.",
+        "No more than 20 acupuncture treatments may be given per year.",
+        "Treatment must be discontinued if the patient is not improving or is regressing.",
+        "Acupuncture for any condition other than chronic low back pain is not covered."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Up to 12 visits in 90 days are covered for Medicare beneficiaries under the following circumstance:"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Effective for services performed on or after January 21, 2020, CMS will cover acupuncture for Medicare patients with chronic Lower Back Pain (cLBP)."
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Lasting 12 weeks or longer;"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "nonspecific, in that it has no identifiable systemic cause (i.e., not associated with metastatic, inflammatory, infectious, etc.disease);"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "not associated with surgery; and,"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "not associated with pregnancy."
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "An additional 8 sessions will be covered for those patients demonstrating an improvement."
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "No more than 20 acupuncture treatments may be administered annually"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Treatment must be discontinued if the patient is not improving or is regressing."
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-1",
+          "quote": "All types of acupuncture including dry needling for any condition other than cLBP are non-covered by Medicare."
+        }
+      ],
+      "context_chunks": [
+        "NCD-30.3.3#indications_limitations-0",
+        "NCD-30.3#indications_limitations-0",
+        "NCD-30.3.3#indications_limitations-1",
+        "NCD-30.3.3#item_service_description-0",
+        "NCD-160.27#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "30.3.3"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 10528,
+      "cost_usd": 0.032404,
+      "served_by": "claude-opus-5-5",
+      "request_id": "0f5439e1885e"
+    },
+    {
+      "id": "q002",
+      "category": "conditions",
+      "phrasing": "policy",
+      "gold": [
+        "30.3.3"
+      ],
+      "supported": true,
+      "answer": "For Medicare to cover acupuncture, chronic low back pain must have lasted 12 weeks or longer. The pain must also be nonspecific, with no identifiable systemic cause, and not linked to surgery or pregnancy. This coverage applies to services on or after January 21, 2020.",
+      "conditions": [
+        "Low back pain must have lasted 12 weeks or longer.",
+        "Pain must be nonspecific, with no identifiable systemic cause such as metastatic, inflammatory or infectious disease.",
+        "Pain must not be associated with surgery.",
+        "Pain must not be associated with pregnancy.",
+        "Up to 12 visits in 90 days are covered.",
+        "An additional 8 sessions are covered for patients showing improvement.",
+        "No more than 20 acupuncture treatments may be given per year.",
+        "Treatment must stop if the patient is not improving or is regressing.",
+        "Acupuncture for any condition other than chronic low back pain, including dry needling, is not covered."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Lasting 12 weeks or longer;"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "nonspecific, in that it has no identifiable systemic cause (i.e., not associated with metastatic, inflammatory, infectious, etc.disease);"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "not associated with surgery; and,"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "not associated with pregnancy."
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Effective for services performed on or after January 21, 2020, CMS will cover acupuncture for Medicare patients with chronic Lower Back Pain (cLBP)."
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Up to 12 visits in 90 days are covered for Medicare beneficiaries under the following circumstance:"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "An additional 8 sessions will be covered for those patients demonstrating an improvement."
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "No more than 20 acupuncture treatments may be administered annually"
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-0",
+          "quote": "Treatment must be discontinued if the patient is not improving or is regressing."
+        },
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-1",
+          "quote": "All types of acupuncture including dry needling for any condition other than cLBP are non-covered by Medicare."
+        }
+      ],
+      "context_chunks": [
+        "NCD-30.3.3#indications_limitations-0",
+        "NCD-30.3#indications_limitations-0",
+        "NCD-160.27#indications_limitations-0",
+        "NCD-30.3.3#indications_limitations-1",
+        "NCD-30.3.3#item_service_description-0"
+      ],
+      "cited_ncds": [
+        "30.3.3"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 7146,
+      "cost_usd": 0.032588,
+      "served_by": "claude-opus-5-5",
+      "request_id": "260f830da241"
+    },
+    {
+      "id": "q003",
+      "category": "answerable",
+      "phrasing": "policy",
+      "gold": [
+        "30.3.3",
+        "30.3"
+      ],
+      "supported": true,
+      "answer": "No. Under the national coverage determination for acupuncture, all types of acupuncture, including dry needling, are not covered by Medicare for any condition other than chronic lower back pain. Neck pain is not a covered indication, so dry needling for neck pain is nationally non-covered.",
+      "conditions": [
+        "Acupuncture, including dry needling, is covered only for chronic lower back pain, effective for services on or after January 21, 2020.",
+        "All acupuncture indications outside the chronic lower back pain policy (NCD 30.3.3) remain non-covered."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-30.3.3#indications_limitations-1",
+          "quote": "All types of acupuncture including dry needling for any condition other than cLBP are non-covered by Medicare."
+        },
+        {
+          "chunk_id": "NCD-30.3#indications_limitations-0",
+          "quote": "Effective for claims with dates of service on and after January 21, 2020, acupuncture is only covered for chronic low back pain under section 1862(a)(1)(A) of the Social Security Act (the Act)."
+        },
+        {
+          "chunk_id": "NCD-30.3#indications_limitations-0",
+          "quote": "All indications for acupuncture outside of NCD section 30.3.3 remain non-covered."
+        }
+      ],
+      "context_chunks": [
+        "NCD-30.3.3#indications_limitations-1",
+        "NCD-30.3.3#indications_limitations-0",
+        "NCD-10.2#indications_limitations-0",
+        "NCD-10.4#indications_limitations-0",
+        "NCD-30.3#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "30.3",
+        "30.3.3"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 6136,
+      "cost_usd": 0.022744,
+      "served_by": "claude-opus-5-5",
+      "request_id": "548ffd8a8836"
+    },
+    {
+      "id": "q004",
+      "category": "conditions",
+      "phrasing": "policy",
+      "gold": [
+        "240.4"
+      ],
+      "supported": true,
+      "answer": "Medicare covers an initial 12-week period of CPAP for adults with OSA when the AHI or RDI is 15 or more events per hour. It is also covered at 5 to 14 events per hour if certain symptoms or conditions are documented. This applies to claims with dates of service on and after March 13, 2008.",
+      "conditions": [
+        "AHI or RDI of 15 or more events per hour qualifies on its own.",
+        "AHI or RDI of 5 to 14 events per hour qualifies only with documented excessive daytime sleepiness, impaired cognition, mood disorders or insomnia, or documented hypertension, ischemic heart disease, or history of stroke.",
+        "AHI or RDI is the average number of events per hour; if based on less than 2 hours of continuous recorded sleep, the total recorded events must be at least the number that would have been required in a 2-hour period.",
+        "OSA diagnosis requires a clinical evaluation plus a positive attended PSG in a sleep lab, or an unattended Type II, Type III, or Type IV (at least 3 channels) home sleep test.",
+        "The sleep test must be ordered by the treating physician and furnished under appropriate physician supervision.",
+        "Initial coverage is limited to 12 weeks; CPAP continues to be covered only for beneficiaries who benefit from it during that period.",
+        "The CPAP provider must educate the beneficiary on proper use of the device before use."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "An initial 12-week period of CPAP is covered in adult patients with OSA if either of the following criterion using the AHI or RDI are met:"
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "AHI or RDI greater than or equal to 15 events per hour, or"
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour with documented symptoms of excessive daytime sleepiness, impaired cognition, mood disorders or insomnia, or documented hypertension, ischemic heart disease, or history of stroke."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep, the total number of recorded events to calculate the AHI or RDI during sleep testing must be at a minimum the number of events that would have been required in a 2-hour period."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive:"
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "CPAP is subsequently covered only for those beneficiaries diagnosed with OSA who benefit from CPAP during this 12-week period."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device to ensure that the beneficiary has been educated in the proper use of the device."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "Effective for claims with dates of service on and after March 13, 2008,"
+        }
+      ],
+      "context_chunks": [
+        "NCD-240.4#indications_limitations-1",
+        "NCD-240.4#item_service_description-0",
+        "NCD-240.4#indications_limitations-2",
+        "NCD-240.4#indications_limitations-0",
+        "NCD-240.4#indications_limitations-4"
+      ],
+      "cited_ncds": [
+        "240.4"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 9556,
+      "cost_usd": 0.040444,
+      "served_by": "claude-opus-5-5",
+      "request_id": "2c1d818656fc"
+    },
+    {
+      "id": "q005",
+      "category": "conditions",
+      "phrasing": "policy",
+      "gold": [
+        "240.4"
+      ],
+      "supported": true,
+      "answer": "Medicare covers an initial 12-week trial of CPAP for adults with obstructive sleep apnea. After those 12 weeks, CPAP stays covered only for patients who benefit from it during the trial. This policy applies to claims with dates of service on and after March 13, 2008.",
+      "conditions": [
+        "The patient must be an adult diagnosed with obstructive sleep apnea.",
+        "Diagnosis requires a clinical evaluation plus a positive sleep test: an attended sleep study in a sleep lab, or a home sleep test with a Type II, Type III, or Type IV device (Type IV must measure at least 3 channels).",
+        "The sleep test must have been ordered by the treating physician and done under appropriate physician supervision.",
+        "AHI or RDI of 15 or more events per hour, or 5 to 14 events per hour with documented symptoms (excessive daytime sleepiness, impaired cognition, mood disorders, insomnia) or documented hypertension, ischemic heart disease, or history of stroke.",
+        "The CPAP provider must teach the patient how to use the device properly before use."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "Coverage of CPAP is initially limited to a 12-week period to identify beneficiaries diagnosed with OSA as subsequently described who benefit from CPAP."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "CPAP is subsequently covered only for those beneficiaries diagnosed with OSA who benefit from CPAP during this 12-week period."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "Effective for claims with dates of service on and after March 13, 2008"
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive:"
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "unattended HST with a Type IV home sleep monitoring device that measures at least 3 channels."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "AHI or RDI greater than or equal to 15 events per hour, or"
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour with documented symptoms of excessive daytime sleepiness, impaired cognition, mood disorders or insomnia, or documented hypertension, ischemic heart disease, or history of stroke."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device to ensure that the beneficiary has been educated in the proper use of the device."
+        }
+      ],
+      "context_chunks": [
+        "NCD-240.4#indications_limitations-1",
+        "NCD-240.4#indications_limitations-0",
+        "NCD-240.4#indications_limitations-4",
+        "NCD-240.9#indications_limitations-5",
+        "NCD-20.35#indications_limitations-1",
+        "NCD-240.9#indications_limitations-0",
+        "NCD-20.35#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "240.4"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 8680,
+      "cost_usd": 0.041772,
+      "served_by": "claude-opus-5-5",
+      "request_id": "95003ea5b973"
+    },
+    {
+      "id": "q006",
+      "category": "multi_ncd",
+      "phrasing": "policy",
+      "gold": [
+        "240.4",
+        "240.4.1"
+      ],
+      "supported": true,
+      "answer": "For CPAP coverage, a diagnosis of obstructive sleep apnea needs a clinical evaluation plus a positive sleep test. Accepted tests are Type I attended polysomnography in a sleep lab, Type II or Type III devices, Type IV devices with at least three channels including airflow, and devices with three or more channels that include actigraphy, oximetry and peripheral arterial tone. Since March 3, 2009, other diagnostic sleep tests are not enough for CPAP coverage.",
+      "conditions": [
+        "The OSA diagnosis must include a clinical evaluation along with the positive sleep test.",
+        "The patient must have clinical signs and symptoms indicative of OSA.",
+        "Type I polysomnography counts only if performed attended in a sleep lab facility.",
+        "Type II or Type III devices may be used unattended in or out of a sleep lab, or attended in a sleep lab.",
+        "Type IV devices must measure three or more channels, one of which is airflow.",
+        "Devices measuring three or more channels that include actigraphy, oximetry and peripheral arterial tone are also accepted.",
+        "The sleep test must be ordered by the treating physician and furnished under appropriate physician supervision.",
+        "Effective March 3, 2009, any other diagnostic sleep test is not sufficient for CPAP coverage and is not covered."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive:"
+        },
+        {
+          "chunk_id": "NCD-240.4.1#indications_limitations-0",
+          "quote": "1. Type I PSG is covered when used to aid the diagnosis of OSA in beneficiaries who have clinical signs and symptoms indicative of OSA if performed attended in a sleep lab facility."
+        },
+        {
+          "chunk_id": "NCD-240.4.1#indications_limitations-0",
+          "quote": "2. Type II or Type III sleep testing devices are covered when used to aid the diagnosis of OSA in beneficiaries who have clinical signs and symptoms indicative of OSA if performed unattended in or out of a sleep lab facility or attended in a sleep lab facility."
+        },
+        {
+          "chunk_id": "NCD-240.4.1#indications_limitations-0",
+          "quote": "3. Type IV sleep testing devices measuring three or more channels, one of which is airflow, are covered when used to aid the diagnosis of OSA in beneficiaries who have signs and symptoms indicative of OSA if performed unattended in or out of a sleep lab facility or attended in a sleep lab facility."
+        },
+        {
+          "chunk_id": "NCD-240.4.1#indications_limitations-1",
+          "quote": "4. Sleep testing devices measuring three or more channels that include actigraphy, oximetry, and peripheral arterial tone, are covered when used to aid the diagnosis of OSA in beneficiaries who have signs and symptoms indicative of OSA if performed unattended in or out of a sleep lab facility or attended in a sleep lab facility."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-1",
+          "quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision."
+        },
+        {
+          "chunk_id": "NCD-240.4.1#indications_limitations-1",
+          "quote": "Effective for claims with dates of services on and after March 3, 2009, other diagnostic sleep tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP and are not covered."
+        }
+      ],
+      "context_chunks": [
+        "NCD-240.4.1#indications_limitations-1",
+        "NCD-240.4.1#indications_limitations-0",
+        "NCD-240.4.1#item_service_description-0",
+        "NCD-240.4#indications_limitations-1",
+        "NCD-240.4#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "240.4",
+        "240.4.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 14389,
+      "cost_usd": 0.044652,
+      "served_by": "claude-opus-5-5",
+      "request_id": "4f086d39fb8f"
+    },
+    {
+      "id": "q007",
+      "category": "conditions",
+      "phrasing": "policy",
+      "gold": [
+        "50.3"
+      ],
+      "supported": true,
+      "answer": "Yes, for services on or after September 26, 2022, Medicare may cover cochlear implantation for bilateral moderate-to-profound sensorineural hearing loss in people who get limited benefit from hearing aids. The patient must meet all of the listed criteria; patients who don't may still be covered only within certain FDA-approved clinical trials.",
+      "conditions": [
+        "Hearing loss must be bilateral, pre- or post-linguistic, sensorineural, and moderate-to-profound.",
+        "Limited benefit from amplification means scoring 60% or less correct in the best-aided listening condition on recorded open-set sentence recognition tests.",
+        "Patient must have the cognitive ability to use auditory clues and be willing to undergo an extended rehabilitation program.",
+        "Patient must be free of middle ear infection, have an accessible cochlear lumen structurally suited to implantation, and be free of lesions in the auditory nerve and acoustic areas of the central nervous system.",
+        "There must be no contraindications to surgery.",
+        "The device must be used according to FDA-approved labeling.",
+        "Patients not meeting all criteria may be covered only in FDA-approved category B investigational device exemption clinical trials or as a routine cost in clinical trials under NCD 310.1."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-50.3#indications_limitations-0",
+          "quote": "Effective for services performed on or after September 26, 2022, cochlear implantation may be covered for treatment of bilateral pre- or post-linguistic, sensorineural, moderate-to-profound hearing loss in individuals who demonstrate limited benefit from amplification."
+        },
+        {
+          "chunk_id": "NCD-50.3#indications_limitations-0",
+          "quote": "Limited benefit from amplification is defined by test scores of less than or equal to 60% correct in the best-aided listening condition on recorded tests of open-set sentence recognition."
+        },
+        {
+          "chunk_id": "NCD-50.3#indications_limitations-0",
+          "quote": "Patients must meet all of the following criteria."
+        },
+        {
+          "chunk_id": "NCD-50.3#indications_limitations-0",
+          "quote": "Cognitive ability to use auditory clues and a willingness to undergo an extended program of rehabilitation;"
+        },
+        {
+          "chunk_id": "NCD-50.3#indications_limitations-0",
+          "quote": "Freedom from middle ear infection, an accessible cochlear lumen that is structurally suited to implantation, and freedom from lesions in the auditory nerve and acoustic areas of the central nervous system;"
+        },
+        {
+          "chunk_id": "NCD-50.3#indications_limitations-0",
+          "quote": "No contraindications to surgery; and"
+        },
+        {
+          "chunk_id": "NCD-50.3#indications_limitations-0",
+          "quote": "The device must be used in accordance with Food and Drug Administration (FDA)-approved labeling."
+        },
+        {
+          "chunk_id": "NCD-50.3#indications_limitations-1",
+          "quote": "CMS may provide coverage of cochlear implants for beneficiaries not meeting the coverage criteria listed in Section B when performed in the context of FDA-approved category B investigational device exemption clinical trials as defined at 42 CFR 405.201 or as a routine cost in clinical trials under section 310.1 of the National Coverage Determinations Manual titled Routine Costs in Clinical Trials."
+        }
+      ],
+      "context_chunks": [
+        "NCD-50.3#indications_limitations-0",
+        "NCD-50.3#item_service_description-0",
+        "NCD-50.3#indications_limitations-1",
+        "NCD-80.8#indications_limitations-0",
+        "NCD-160.7#indications_limitations-1",
+        "NCD-160.7#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "50.3"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 8568,
+      "cost_usd": 0.038312,
+      "served_by": "claude-opus-5-5",
+      "request_id": "04302995d8ce"
+    },
+    {
+      "id": "q008",
+      "category": "conditions",
+      "phrasing": "policy",
+      "gold": [
+        "160.27"
+      ],
+      "supported": true,
+      "answer": "Generally no: the national policy says TENS is not reasonable and necessary for treating chronic low back pain. The only exception was coverage, starting June 8, 2012, for patients enrolled in an approved clinical study, and that coverage was set to expire three years after the decision was published. When covered, payment falls under the durable medical equipment benefit.",
+      "conditions": [
+        "Outside an approved clinical study, TENS for chronic low back pain is not covered.",
+        "The study exception started June 8, 2012 and expires three years after the decision was published on the CMS website.",
+        "The patient must be enrolled in an approved randomized, controlled clinical study that meets all of the listed requirements.",
+        "Chronic low back pain means low back pain that has lasted three months or longer.",
+        "The pain must not be a symptom of a clearly defined underlying disease, such as cancer that has spread to the spine."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-160.27#indications_limitations-3",
+          "quote": "TENS is not reasonable and necessary for the treatment of CLBP under section 1862(a)(1)(A) of the Act."
+        },
+        {
+          "chunk_id": "NCD-160.27#indications_limitations-0",
+          "quote": "Coverage under this section expires three years after the publication of this decision on the CMS website."
+        },
+        {
+          "chunk_id": "NCD-160.27#indications_limitations-0",
+          "quote": "Effective June 8, 2012, the Centers for Medicare & Medicaid Services (CMS) will allow coverage for Transcutaneous Electrical Nerve Stimulation (TENS) for CLBP only when all of the following conditions are met."
+        },
+        {
+          "chunk_id": "NCD-160.27#indications_limitations-0",
+          "quote": "The beneficiary is enrolled in an approved clinical study meeting all of the requirements below."
+        },
+        {
+          "chunk_id": "NCD-160.27#item_service_description-0",
+          "quote": "Payment for TENS may be made under the durable medical equipment benefit."
+        },
+        {
+          "chunk_id": "NCD-160.27#item_service_description-0",
+          "quote": "an episode of low back pain that has persisted for three months or longer; and"
+        },
+        {
+          "chunk_id": "NCD-160.27#item_service_description-0",
+          "quote": "is not a manifestation of a clearly defined and generally recognizable primary disease entity."
+        }
+      ],
+      "context_chunks": [
+        "NCD-160.27#indications_limitations-0",
+        "NCD-160.27#item_service_description-0",
+        "NCD-160.27#indications_limitations-3",
+        "NCD-160.27#indications_limitations-1",
+        "NCD-10.2#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "160.27"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 8117,
+      "cost_usd": 0.033928,
+      "served_by": "claude-opus-5-5",
+      "request_id": "aabc468f26db"
+    },
+    {
+      "id": "q009",
+      "category": "unanswerable",
+      "phrasing": "policy",
+      "gold": [],
+      "supported": false,
+      "answer": "National coverage determinations don't address copays or Medicare Advantage plan cost-sharing, so these excerpts can't tell you what you would pay for a knee MRI. Please check your Aetna Medicare Advantage plan documents, such as the Evidence of Coverage, or call the plan directly for your copay amount.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-220.10#indications_limitations-0",
+        "NCD-150.9#indications_limitations-1",
+        "NCD-220.2#indications_limitations-6",
+        "NCD-150.9#indications_limitations-0",
+        "NCD-160.16#indications_limitations-0",
+        "NCD-220.2#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 2064,
+      "cost_usd": 0.01714,
+      "served_by": "claude-opus-5-5",
+      "request_id": "8d436582ccf8"
+    },
+    {
+      "id": "q010",
+      "category": "unanswerable",
+      "phrasing": "policy",
+      "gold": [],
+      "supported": false,
+      "answer": "National coverage determinations don't address UnitedHealthcare's prior authorization turnaround times for commercial members. The excerpts provided only cover Medicare national coverage policies. Please check UnitedHealthcare's own provider manual or plan documents for commercial prior authorization timelines.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-310.1#indications_limitations-7",
+        "NCD-280.1#indications_limitations-entry-25",
+        "NCD-240.9#indications_limitations-5",
+        "NCD-110.22#item_service_description-3",
+        "NCD-240.9#indications_limitations-1",
+        "NCD-310.1#indications_limitations-0",
+        "NCD-240.9#indications_limitations-0",
+        "NCD-110.22#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 1772,
+      "cost_usd": 0.023156,
+      "served_by": "claude-opus-5-5",
+      "request_id": "2f2ee3079b50"
+    },
+    {
+      "id": "q011",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "240.4"
+      ],
+      "supported": true,
+      "answer": "Medicare covers a CPAP breathing machine for adults with obstructive sleep apnea, but only after the sleep apnea is confirmed by a clinical evaluation and a positive sleep test. Coverage starts with a 12-week trial, and Medicare keeps paying only if the machine is helping you during that period.",
+      "conditions": [
+        "You must be an adult diagnosed with obstructive sleep apnea (OSA).",
+        "The diagnosis requires a clinical evaluation plus a positive sleep test: an attended sleep study in a sleep lab, or an unattended home sleep test with a Type II, Type III, or Type IV device (a Type IV device must measure at least 3 channels).",
+        "Coverage is first limited to a 12-week period.",
+        "After the 12 weeks, CPAP stays covered only if you benefited from it during that period.",
+        "The CPAP supplier must teach you how to use the device properly before you start using it. A caregiver, such as a family member, may make up for this if they are consistently available in your home and willing and able to safely operate the device.",
+        "Adults who do not meet the standard criteria may get limited coverage only as enrolled subjects in an approved clinical study (coverage with evidence development)."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "The use of CPAP is covered under Medicare when used in adult patients with OSA."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive:"
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "attended PSG performed in a sleep laboratory; or"
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "unattended HST with a Type IV home sleep monitoring device that measures at least 3 channels."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "Coverage of CPAP is initially limited to a 12-week period to identify beneficiaries diagnosed with OSA as subsequently described who benefit from CPAP."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "CPAP is subsequently covered only for those beneficiaries diagnosed with OSA who benefit from CPAP during this 12-week period."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device to ensure that the beneficiary has been educated in the proper use of the device."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-0",
+          "quote": "A caregiver, for example a family member, may be compensatory, if consistently available in the beneficiary's home and willing and able to safely operate the CPAP device."
+        },
+        {
+          "chunk_id": "NCD-240.4#indications_limitations-2",
+          "quote": "Medicare provides the following limited coverage for CPAP in adult beneficiaries who do not qualify for CPAP coverage based on criteria 1-7 above."
+        }
+      ],
+      "context_chunks": [
+        "NCD-280.1#indications_limitations-entry-62",
+        "NCD-240.9#indications_limitations-0",
+        "NCD-240.4#indications_limitations-2",
+        "NCD-160.16#indications_limitations-0",
+        "NCD-240.9#indications_limitations-3",
+        "NCD-240.4#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "240.4"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 10857,
+      "cost_usd": 0.04254,
+      "served_by": "claude-opus-5-5",
+      "request_id": "f2457362123f"
+    },
+    {
+      "id": "q012",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "240.2"
+      ],
+      "supported": true,
+      "answer": "Yes, Medicare covers oxygen therapy and oxygen equipment at home when you have hypoxemia (low blood oxygen), whether the condition is short- or long-term. Your low oxygen must be shown by a clinical test that your treating practitioner orders and reviews. The exact oxygen-level cutoffs are not in the excerpts provided, so the reviewer should check the full criteria in NCD 240.2 (effective 09/27/2021).",
+      "conditions": [
+        "You must have hypoxemia (low blood oxygen) as defined in the policy.",
+        "The first claim must be based on a clinical test ordered and evaluated by your treating practitioner.",
+        "The test is usually an arterial blood gas measurement, but a pulse or ear oximetry reading is also acceptable if the practitioner ordered and evaluated it and it was done under the practitioner's supervision or by a qualified lab provider.",
+        "The oxygen equipment (DME) supplier cannot be the one who performs the qualifying oxygen test.",
+        "If an arterial blood gas test and an oximetry test give conflicting results, the arterial blood gas result is preferred.",
+        "Oxygen is not covered for breathlessness without cor pulmonale or evidence of hypoxemia.",
+        "If you move around your home, your Medicare contractor may also cover a portable oxygen system, either by itself or in addition to a stationary system."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-240.2#indications_limitations-0",
+          "quote": "Oxygen therapy and oxygen equipment is covered in the home for acute or chronic conditions, short- or long- term, when the patient exhibits hypoxemia as defined below."
+        },
+        {
+          "chunk_id": "NCD-240.2#indications_limitations-0",
+          "quote": "Initial claims for oxygen therapy for hypoxemic patients must be based on the results of a clinical test that has been ordered and evaluated by the treating practitioner."
+        },
+        {
+          "chunk_id": "NCD-240.2#indications_limitations-0",
+          "quote": "Such a test is usually in the form of a measurement of the partial pressure of oxygen (PO2) in arterial blood."
+        },
+        {
+          "chunk_id": "NCD-240.2#indications_limitations-0",
+          "quote": "A measurement of arterial oxygen saturation obtained by ear or pulse oximetry, however, is also acceptable when ordered and evaluated by the treating practitioner and performed under his or her supervision or when performed by a qualified provider or supplier of laboratory services."
+        },
+        {
+          "chunk_id": "NCD-240.2#indications_limitations-0",
+          "quote": "A durable medical equipment (DME) supplier is not considered a qualified provider or supplier of laboratory services for purposes of this National Coverage Determination (NCD)."
+        },
+        {
+          "chunk_id": "NCD-240.2#indications_limitations-0",
+          "quote": "When the arterial blood gas and the oximetry studies are both used to document the need for home oxygen therapy and the results are conflicting, the arterial blood gas study is the preferred source of documenting medical need."
+        },
+        {
+          "chunk_id": "NCD-240.2#indications_limitations-3",
+          "quote": "Breathlessness without cor pulmonale or evidence of hypoxemia."
+        },
+        {
+          "chunk_id": "NCD-240.2#indications_limitations-4",
+          "quote": "MACs may also allow beneficiaries who are mobile in the home and would benefit from the use of a portable oxygen system in the home to qualify for coverage of a portable oxygen system either (1) by itself, or, (2) to use in addition to a stationary oxygen system."
+        }
+      ],
+      "context_chunks": [
+        "NCD-240.2.1#indications_limitations-0",
+        "NCD-240.2#indications_limitations-4",
+        "NCD-240.2.2#indications_limitations-0",
+        "NCD-240.2#indications_limitations-3",
+        "NCD-20.29#item_service_description-0",
+        "NCD-240.2#indications_limitations-0",
+        "NCD-20.29#indications_limitations-2",
+        "NCD-20.29#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "240.2"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 16442,
+      "cost_usd": 0.060744,
+      "served_by": "claude-opus-5-5",
+      "request_id": "969e51398813"
+    },
+    {
+      "id": "q013",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "280.7"
+      ],
+      "supported": true,
+      "answer": "Medicare covers a hospital bed at home when a physician's prescription and supporting records show it is medically necessary. That means your condition after back surgery must require body positioning not possible in an ordinary bed, or special attachments that cannot be used on an ordinary bed. Back surgery alone does not qualify; the prescription must describe your condition and why you need the bed.",
+      "conditions": [
+        "A physician's prescription must accompany the initial claim and establish that the hospital bed is medically necessary.",
+        "The Medicare contractor may ask for more documentation, such as medical records and physicians' reports.",
+        "Qualifying reason 1: your condition requires body positioning (for example, to relieve pain, promote good body alignment, prevent contractures or avoid respiratory infections) in ways not possible in an ordinary bed.",
+        "If positioning is the reason, the prescription or records must describe the medical condition and how severe and frequent the symptoms are.",
+        "Qualifying reason 2: your condition requires special attachments that cannot be fixed to and used on an ordinary bed. The prescription must describe your condition and name the attachments.",
+        "Electric head and foot adjustments may be covered if you need frequent or immediate position changes and can operate the controls yourself, with exceptions for spinal cord injury and brain-damaged patients.",
+        "Side rails can be covered if your condition requires them and they are part of, or an accessory to, the hospital bed."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-280.7#indications_limitations-0",
+          "quote": "A physician's prescription and such additional documentation as the Medicare Administrative Contractor (MAC) medical staff may consider necessary, including medical records and physicians' reports, must establish the medical necessity for a hospital bed due to one of the following reasons:"
+        },
+        {
+          "chunk_id": "NCD-280.7#indications_limitations-0",
+          "quote": "The patient's condition requires positioning of the body; e.g., to alleviate pain, promote good body alignment, prevent contractures, avoid respiratory infections, in ways not feasible in an ordinary bed; or"
+        },
+        {
+          "chunk_id": "NCD-280.7#indications_limitations-0",
+          "quote": "The patient's condition requires special attachments that cannot be fixed and used on an ordinary bed."
+        },
+        {
+          "chunk_id": "NCD-280.7#indications_limitations-0",
+          "quote": "The physician's prescription, which must accompany the initial claim, and supplementing documentation when required, must establish that a hospital bed is medically necessary."
+        },
+        {
+          "chunk_id": "NCD-280.7#indications_limitations-0",
+          "quote": "the prescription or other documentation must describe the medical condition, e.g., cardiac disease, chronic obstructive pulmonary disease, quadriplegia or paraplegia, and also the severity and frequency of the symptoms of the condition that necessitates a hospital bed for positioning."
+        },
+        {
+          "chunk_id": "NCD-280.7#indications_limitations-0",
+          "quote": "If the stated reason for requiring a hospital bed is the patient's condition requires special attachments, the prescription must describe the patient's condition and specify the attachments that require a hospital bed."
+        },
+        {
+          "chunk_id": "NCD-280.7#indications_limitations-2",
+          "quote": "Electric powered adjustments to lower and raise head and foot may be covered when the MAC medical staff determines that the patient's condition requires frequent change in body position and/or there may be an immediate need for a change in body position (i.e., no delay can be tolerated) and the patient can operate the controls and cause the adjustments."
+        },
+        {
+          "chunk_id": "NCD-280.7#indications_limitations-2",
+          "quote": "Exceptions may be made to this last requirement in cases of spinal cord injury and brain damaged patients."
+        },
+        {
+          "chunk_id": "NCD-280.7#indications_limitations-2",
+          "quote": "If the patient's condition requires bed side rails, they can be covered when an integral part of, or an accessory to, a hospital bed."
+        }
+      ],
+      "context_chunks": [
+        "NCD-280.8#indications_limitations-2",
+        "NCD-280.1#indications_limitations-entry-69",
+        "NCD-280.8#indications_limitations-0",
+        "NCD-280.7#indications_limitations-0",
+        "NCD-280.7#indications_limitations-2"
+      ],
+      "cited_ncds": [
+        "280.7"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 11810,
+      "cost_usd": 0.04328,
+      "served_by": "claude-opus-5-5",
+      "request_id": "46575e1b2271"
+    },
+    {
+      "id": "q014",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "280.4"
+      ],
+      "supported": true,
+      "answer": "Medicare can pay to rent or buy a medically necessary seat lift when a physician prescribes it for a patient with severe arthritis of the hip or knee who can benefit therapeutically from it. The record must show it is part of the physician's treatment, is likely to improve the condition or slow its decline, and that without it the patient would be confined to a chair or bed. If the chair also reclines, Medicare pays only the amount for a seat lift without the recliner feature.",
+      "conditions": [
+        "The seat lift must be prescribed by a physician for severe arthritis of the hip or knee (or muscular dystrophy or another neuromuscular disease).",
+        "It must be determined that the patient can benefit therapeutically from the device.",
+        "The evidence must show the seat lift is part of the physician's course of treatment.",
+        "The evidence must show it is likely to improve the condition or arrest or slow its deterioration.",
+        "The condition must be severe enough that the alternative would be chair or bed confinement.",
+        "Only lifts that operate smoothly, can be controlled by the patient, and help the patient stand up and sit down without other help are covered.",
+        "Spring-release lifts that jolt the patient up with a sudden, catapult-like motion are not covered.",
+        "For units with a recliner feature, payment is limited to the amount for a seat lift without that feature.",
+        "Seat lift requests are referred to the contractor's medical staff for the coverage determination."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-280.4#indications_limitations-0",
+          "quote": "Reimbursement may be made for the rental or purchase of a medically necessary seat lift when prescribed by a physician for a patient with severe arthritis of the hip or knee and patients with muscular dystrophy or other neuromuscular diseases when it has been determined the patient can benefit therapeutically from use of the device."
+        },
+        {
+          "chunk_id": "NCD-280.4#indications_limitations-0",
+          "quote": "In establishing medical necessity for the seat lift, the evidence must show that the item is included in the physician's course of treatment, that it is likely to effect improvement, or arrest or retard deterioration in the patient's condition, and that the severity of the condition is such that the alternative would be chair or bed confinement."
+        },
+        {
+          "chunk_id": "NCD-280.4#indications_limitations-0",
+          "quote": "Coverage of seat lifts is limited to those types which operate smoothly, can be controlled by the patient, and effectively assist a patient in standing up and sitting down without other assistance."
+        },
+        {
+          "chunk_id": "NCD-280.4#indications_limitations-0",
+          "quote": "Excluded from coverage is the type of lift which operates by a spring release mechanism with a sudden, catapult-like motion and jolts the patient from a seated to a standing position."
+        },
+        {
+          "chunk_id": "NCD-280.4#indications_limitations-0",
+          "quote": "Limit the payment for units which incorporate a recliner feature along with the seat lift to the amount payable for a seat lift without this feature."
+        },
+        {
+          "chunk_id": "NCD-280.1#indications_limitations-8",
+          "quote": "Covered under the conditions specified in §280.4 of this manual. Refer all to medical staff for this determination."
+        }
+      ],
+      "context_chunks": [
+        "NCD-280.4#indications_limitations-0",
+        "NCD-150.9#indications_limitations-1",
+        "NCD-280.1#indications_limitations-8",
+        "NCD-280.1#indications_limitations-entry-98",
+        "NCD-190.23#indications_limitations-2",
+        "NCD-150.9#indications_limitations-0",
+        "NCD-190.23#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "280.1",
+        "280.4"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 8478,
+      "cost_usd": 0.040208,
+      "served_by": "claude-opus-5-5",
+      "request_id": "8bf46f4c0d8c"
+    },
+    {
+      "id": "q015",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "280.16"
+      ],
+      "supported": true,
+      "answer": "Possibly, yes. Since May 16, 2023, Medicare covers a power seat elevator for people who use a complex rehabilitative power wheelchair, if certain conditions are met, and needing to reach from the chair for daily activities at home is one of the qualifying reasons. If your power wheelchair is not a complex rehabilitative model, the regional equipment contractor (DME MAC) decides coverage case by case.",
+      "conditions": [
+        "Coverage under this national policy applies to services on or after May 16, 2023.",
+        "The national coverage applies to people using complex rehabilitative power-driven wheelchairs, which are defined in a federal regulation (42 CFR §414.202).",
+        "You must have a specialty evaluation confirming you can safely operate the seat elevator in your home.",
+        "That evaluation must be done by a licensed or certified professional, such as a physical or occupational therapist, with specific training and experience in rehabilitation wheelchair evaluations.",
+        "At least one of these must apply: you reach from the wheelchair to do daily activities at home, like toileting, feeding, dressing, grooming or bathing; you do weight-bearing transfers to or from the wheelchair at home; or you need non-weight-bearing (dependent) transfers at home.",
+        "Caregiver help or assistive equipment for these activities or transfers does not disqualify you.",
+        "For power wheelchairs that are not complex rehabilitative models, the DME MAC decides whether the seat elevator is reasonable and necessary."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-280.16#indications_limitations-0",
+          "quote": "Effective for services performed on or after May 16, 2023, power seat elevation equipment is reasonable and necessary for individuals using complex rehabilitative power-driven wheelchairs, when the following conditions are met:"
+        },
+        {
+          "chunk_id": "NCD-280.16#item_service_description-0",
+          "quote": "Complex rehabilitative power-driven wheelchairs are defined in 42 CFR §414.202."
+        },
+        {
+          "chunk_id": "NCD-280.16#indications_limitations-0",
+          "quote": "The individual has undergone a specialty evaluation that confirms the individual’s ability to safely operate the seat elevation equipment in the home."
+        },
+        {
+          "chunk_id": "NCD-280.16#indications_limitations-0",
+          "quote": "This evaluation must be performed by a licensed/certified medical professional such as a physical therapist (PT), occupational therapist (OT), or other practitioner, who has specific training and experience in rehabilitation wheelchair evaluations; and,"
+        },
+        {
+          "chunk_id": "NCD-280.16#indications_limitations-0",
+          "quote": "At least one of the following apply:"
+        },
+        {
+          "chunk_id": "NCD-280.16#indications_limitations-1",
+          "quote": "The individual performs reaching from the power wheelchair to complete one or more mobility related activities of daily living (MRADLs) such as toileting, feeding, dressing, grooming and bathing in customary locations within the home."
+        },
+        {
+          "chunk_id": "NCD-280.16#indications_limitations-0",
+          "quote": "The individual performs weight bearing transfers to/from the power wheelchair while in the home"
+        },
+        {
+          "chunk_id": "NCD-280.16#indications_limitations-0",
+          "quote": "The individual requires a non-weight bearing transfer (e.g. a dependent transfer) to/from the power wheelchair while in the home."
+        },
+        {
+          "chunk_id": "NCD-280.16#indications_limitations-1",
+          "quote": "MRADLs may be accomplished with or without caregiver assistance and/or the use of assistive equipment."
+        },
+        {
+          "chunk_id": "NCD-280.16#indications_limitations-1",
+          "quote": "The Durable Medical Equipment Medicare Administrative Contractor (DME MAC) has discretion to determine reasonable and necessary coverage of power seat elevation equipment for individuals who use Medicare covered power wheelchairs other than complex rehabilitative power-driven wheelchairs."
+        }
+      ],
+      "context_chunks": [
+        "NCD-280.16#indications_limitations-1",
+        "NCD-280.1#indications_limitations-entry-101",
+        "NCD-280.3#indications_limitations-5",
+        "NCD-280.16#item_service_description-0",
+        "NCD-280.1#indications_limitations-8",
+        "NCD-280.16#indications_limitations-0",
+        "NCD-280.3#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "280.16"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 14921,
+      "cost_usd": 0.056812,
+      "served_by": "claude-opus-5-5",
+      "request_id": "c313be32d688"
+    },
+    {
+      "id": "q016",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "210.14"
+      ],
+      "supported": true,
+      "answer": "Based on what you describe, you appear to meet Medicare's age and smoking-history requirements for an annual low-dose CT (LDCT) lung cancer screening under Part B, covered for dates of service on or after February 10, 2022. You must have no signs or symptoms of lung cancer, get an order, and have a counseling and shared decision-making visit before your first scan. Part B coinsurance and deductible are waived for this screening.",
+      "conditions": [
+        "Age 50 to 77 (62 qualifies).",
+        "Smoking history of at least 20 pack-years (one pack a day for 25 years is 25 pack-years).",
+        "Current smoker, or quit within the last 15 years (quitting 5 years ago qualifies).",
+        "No signs or symptoms of lung cancer.",
+        "Must have an order for lung cancer screening with LDCT.",
+        "Before the first scan, a counseling and shared decision-making visit must be held and documented in the medical record.",
+        "Screening is annual.",
+        "The reading radiologist must be board certified or board eligible with the American Board of Radiology or equivalent.",
+        "The imaging facility must use a standardized lung nodule identification, classification, and reporting system.",
+        "Part B coinsurance and deductible are waived."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-210.14#indications_limitations-0",
+          "quote": "Effective for claims with dates of service on or after February 10, 2022, CMS has determined that the evidence is sufficient to cover, under Medicare Part B, a lung cancer screening counseling and shared decision-making visit, and for appropriate beneficiaries, annual screening for lung cancer with LDCT"
+        },
+        {
+          "chunk_id": "NCD-210.14#indications_limitations-0",
+          "quote": "Age 50 - 77 years;"
+        },
+        {
+          "chunk_id": "NCD-210.14#indications_limitations-0",
+          "quote": "Tobacco smoking history of at least 20 pack-years"
+        },
+        {
+          "chunk_id": "NCD-210.14#indications_limitations-0",
+          "quote": "Current smoker or one who has quit smoking within the last 15 years; and,"
+        },
+        {
+          "chunk_id": "NCD-210.14#indications_limitations-0",
+          "quote": "Asymptomatic (no signs or symptoms of lung cancer);"
+        },
+        {
+          "chunk_id": "NCD-210.14#indications_limitations-0",
+          "quote": "Receive an order for lung cancer screening with LDCT."
+        },
+        {
+          "chunk_id": "NCD-210.14#indications_limitations-0",
+          "quote": "Before the beneficiary's first lung cancer LDCT screening, the beneficiary must receive a counseling and shared decision-making visit"
+        },
+        {
+          "chunk_id": "NCD-210.14#indications_limitations-1",
+          "quote": "The reading radiologist must have board certification or board eligibility with the American Board of Radiology or equivalent organization."
+        },
+        {
+          "chunk_id": "NCD-210.14#indications_limitations-1",
+          "quote": "Lung cancer screening with LDCT must be furnished in a radiology imaging facility that utilizes a standardized lung nodule identification, classification, and reporting system."
+        },
+        {
+          "chunk_id": "NCD-210.14#indications_limitations-1",
+          "quote": "Medicare Part B coinsurance and deductible are waived for this preventive service."
+        }
+      ],
+      "context_chunks": [
+        "NCD-210.14#indications_limitations-0",
+        "NCD-210.14#indications_limitations-1",
+        "NCD-210.4.1#item_service_description-0",
+        "NCD-210.14#item_service_description-0",
+        "NCD-220.6.2#item_service_description-0",
+        "NCD-210.4.1#indications_limitations-1",
+        "NCD-210.4.1#indications_limitations-0",
+        "NCD-220.6.2#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "210.14"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 11573,
+      "cost_usd": 0.047824,
+      "served_by": "claude-opus-5-5",
+      "request_id": "28ba7f4439ee"
+    },
+    {
+      "id": "q017",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "210.1"
+      ],
+      "supported": true,
+      "answer": "Medicare covers the screening PSA blood test for prostate cancer once every 12 months for men who have reached age 50. At least 11 months must have passed after the month of your last Medicare-covered screening PSA test. The test must be ordered by your physician or another qualified practitioner who knows your medical condition.",
+      "conditions": [
+        "You must be a man who has reached age 50.",
+        "Limited to once every 12 months: at least 11 months must have passed following the month of the last Medicare-covered screening PSA test.",
+        "Must be ordered by your physician, physician assistant, nurse practitioner, clinical nurse specialist, or certified nurse midwife.",
+        "The ordering practitioner must be fully knowledgeable about your medical condition and responsible for using the results in managing your care."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-210.1#indications_limitations-2",
+          "quote": "Screening prostate specific antigen tests are covered at a frequency of once every 12 months for men who have attained age 50 (at least 11 months have passed following the month in which the last Medicare-covered screening prostate specific antigen test was performed)."
+        },
+        {
+          "chunk_id": "NCD-210.1#indications_limitations-2",
+          "quote": "This screening must be ordered by the beneficiary's physician or by the beneficiary's physician assistant, nurse practitioner, clinical nurse specialist, or certified nurse midwife"
+        },
+        {
+          "chunk_id": "NCD-210.1#indications_limitations-2",
+          "quote": "who is fully knowledgeable about the beneficiary's medical condition, and who would be responsible for using the results of any examination (test) performed in the overall management of the beneficiary's specific medical problem."
+        },
+        {
+          "chunk_id": "NCD-210.1#indications_limitations-0",
+          "quote": "Screening prostate specific antigen blood test"
+        }
+      ],
+      "context_chunks": [
+        "NCD-210.1#indications_limitations-2",
+        "NCD-210.1#indications_limitations-1",
+        "NCD-190.26#indications_limitations-1",
+        "NCD-210.1#indications_limitations-0",
+        "NCD-210.3#indications_limitations-2",
+        "NCD-190.26#indications_limitations-0",
+        "NCD-210.3#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "210.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 5130,
+      "cost_usd": 0.030044,
+      "served_by": "claude-opus-5-5",
+      "request_id": "166353c49b69"
+    },
+    {
+      "id": "q018",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "210.9"
+      ],
+      "supported": true,
+      "answer": "Yes. Medicare covers one depression screening a year, up to 15 minutes, in a primary care setting that has staff-assisted depression care supports in place, effective October 14, 2011. The coinsurance and Part B deductible are waived for this screening, but the coverage is for the screening only and not for depression treatment.",
+      "conditions": [
+        "Covered once a year; screening done more than one time in a 12-month period is not covered.",
+        "The screening can last up to 15 minutes.",
+        "The primary care setting must have staff-assisted depression care supports in place, meaning at a minimum clinical staff such as a nurse or physician assistant who can advise the physician of results and coordinate referrals to mental health treatment.",
+        "Coverage is limited to the screening and does not include treatment for depression, such as medications or counseling.",
+        "Self-help materials, telephone calls, and web-based counseling are not separately paid for under this policy.",
+        "Medicare coinsurance and the Part B deductible are waived for this screening."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-210.9#indications_limitations-0",
+          "quote": "Effective for claims with dates of service on or after October 14, 2011, CMS will cover annual screening up to 15 minutes for Medicare beneficiaries when staff-assisted depression care supports are in place to assure accurate diagnosis, effective treatment, and follow-up."
+        },
+        {
+          "chunk_id": "NCD-210.9#item_service_description-1",
+          "quote": "Therefore, effective October 14, 2011, CMS will cover annual screening for depression for Medicare beneficiaries in primary care settings that have staff-assisted depression care supports in place to assure accurate diagnosis, effective treatment, and follow-up."
+        },
+        {
+          "chunk_id": "NCD-210.9#indications_limitations-0",
+          "quote": "Screening for depression is non-covered when performed more than one time in a 12-month period."
+        },
+        {
+          "chunk_id": "NCD-210.9#indications_limitations-0",
+          "quote": "At a minimum level, staff-assisted supports consist of clinical staff (e.g., nurse, physician assistant) in\nthe primary care setting who can advise the physician of screening results and who can facilitate and coordinate referrals to mental health treatment."
+        },
+        {
+          "chunk_id": "NCD-210.9#item_service_description-1",
+          "quote": "Coverage is limited to screening services and does not include treatment options for depression or any diseases, complications, or chronic conditions resulting from depression, nor does it address therapeutic interventions such as pharmacotherapy, combination therapy (counseling and medications), or other interventions for depression."
+        },
+        {
+          "chunk_id": "NCD-210.9#indications_limitations-0",
+          "quote": "In addition, self-help materials, telephone calls, and web-based counseling are not separately reimbursable by Medicare and are not part of this NCD."
+        },
+        {
+          "chunk_id": "NCD-210.9#indications_limitations-0",
+          "quote": "Medicare coinsurance and Part B deductible are waived for this preventive service."
+        }
+      ],
+      "context_chunks": [
+        "NCD-210.9#item_service_description-1",
+        "NCD-210.9#indications_limitations-0",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-210.9#item_service_description-0",
+        "NCD-130.7#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "210.9"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 8016,
+      "cost_usd": 0.034696,
+      "served_by": "claude-opus-5-5",
+      "request_id": "99562660c48e"
+    },
+    {
+      "id": "q019",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "210.12"
+      ],
+      "supported": true,
+      "answer": "Yes. Since November 29, 2011, Medicare covers intensive behavioral therapy for obesity, meaning a body mass index (BMI) of 30 or more. It includes a BMI screening, a diet assessment, and intensive counseling on diet and exercise, delivered on a set visit schedule by a primary care practitioner.",
+      "conditions": [
+        "The patient must have obesity, defined as a BMI of 30 kg/m2 or higher.",
+        "The patient must be competent and alert when the counseling is given.",
+        "Counseling must be given by a qualified primary care physician or other primary care practitioner, in a primary care setting.",
+        "Month 1: one face-to-face visit per week.",
+        "Months 2-6: one face-to-face visit every other week.",
+        "Months 7-12: one face-to-face visit per month, only if the patient has met the 3 kg weight-loss requirement during the first six months.",
+        "Coverage applies to claims with dates of service on or after November 29, 2011."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-210.12#indications_limitations-0",
+          "quote": "Effective for claims with dates of service on or after November 29, 2011, CMS covers intensive behavioral therapy for obesity, defined as a body mass index (BMI) ≥ 30 kg/m2, for the prevention or early detection of illness or disability."
+        },
+        {
+          "chunk_id": "NCD-210.12#indications_limitations-0",
+          "quote": "- Dietary (nutritional) assessment; and"
+        },
+        {
+          "chunk_id": "NCD-210.12#indications_limitations-0",
+          "quote": "Intensive behavioral counseling and behavioral therapy to promote sustained weight loss through high intensity interventions on diet and exercise."
+        },
+        {
+          "chunk_id": "NCD-210.12#indications_limitations-0",
+          "quote": "Screening for obesity in adults using measurement of BMI"
+        },
+        {
+          "chunk_id": "NCD-210.12#indications_limitations-1",
+          "quote": "For Medicare beneficiaries with obesity, who are competent and alert at the time that counseling is provided and whose counseling is furnished by a qualified primary care physician or other primary care practitioner and in a primary care setting, CMS covers:"
+        },
+        {
+          "chunk_id": "NCD-210.12#indications_limitations-1",
+          "quote": "One face-to-face visit every week for the first month;"
+        },
+        {
+          "chunk_id": "NCD-210.12#indications_limitations-1",
+          "quote": "One face-to-face visit every other week for months 2-6;"
+        },
+        {
+          "chunk_id": "NCD-210.12#indications_limitations-1",
+          "quote": "One face-to-face visit every month for months 7-12, if the beneficiary meets the 3kg weight loss requirement during the first six months as discussed below."
+        }
+      ],
+      "context_chunks": [
+        "NCD-210.12#indications_limitations-1",
+        "NCD-210.12#item_service_description-0",
+        "NCD-100.1#indications_limitations-2",
+        "NCD-210.10#item_service_description-1",
+        "NCD-210.4.1#indications_limitations-0",
+        "NCD-210.12#indications_limitations-0",
+        "NCD-100.1#indications_limitations-0",
+        "NCD-210.10#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "210.12"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 9124,
+      "cost_usd": 0.044564,
+      "served_by": "claude-opus-5-5",
+      "request_id": "afa85a114a45"
+    },
+    {
+      "id": "q020",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "100.1"
+      ],
+      "supported": true,
+      "answer": "Medicare does not pay for surgery to treat obesity alone, and the classic stomach stapling procedure (vertical banded gastroplasty, open or laparoscopic) is not covered. Medicare does cover certain other weight-loss surgeries, such as gastric bypass, duodenal switch and laparoscopic adjustable gastric banding, when the patient meets specific criteria. For laparoscopic sleeve gastrectomy and other procedures the national policy does not name, the local Medicare contractor decides.",
+      "conditions": [
+        "Covered procedures are open or laparoscopic Roux-en-Y gastric bypass, open or laparoscopic biliopancreatic diversion with duodenal switch (or gastric reduction duodenal switch), and laparoscopic adjustable gastric banding, effective February 21, 2006.",
+        "The patient must have a body-mass index of 35 or higher.",
+        "The patient must have at least one health condition related to obesity. Type 2 diabetes counts as one, effective February 12, 2009.",
+        "The patient must have previously tried medical treatment for obesity without success.",
+        "Since September 24, 2013, the facility no longer needs to be certified.",
+        "Open and laparoscopic vertical banded gastroplasty is not covered for any Medicare beneficiary.",
+        "Since June 27, 2012, local Medicare contractors may decide coverage of stand-alone laparoscopic sleeve gastrectomy, using the same three criteria.",
+        "Coverage of bariatric procedures not named as covered or non-covered in a national policy is left to the local Medicare contractors."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-100.1#indications_limitations-1",
+          "quote": "Treatments for obesity alone remain non-covered."
+        },
+        {
+          "chunk_id": "NCD-100.1#indications_limitations-1",
+          "quote": "Open and laparoscopic vertical banded gastroplasty;"
+        },
+        {
+          "chunk_id": "NCD-100.1#indications_limitations-0",
+          "quote": "Effective for services performed on and after February 21, 2006, Open and laparoscopic Roux-en-Y gastric bypass (RYGBP), open and laparoscopic Biliopancreatic Diversion with Duodenal Switch (BPD/DS) or Gastric Reduction Duodenal Switch (BPD/GRDS), and laparoscopic adjustable gastric banding (LAGB) are covered"
+        },
+        {
+          "chunk_id": "NCD-100.1#indications_limitations-0",
+          "quote": "are covered for Medicare beneficiaries who have a body-mass index ≥ 35, have at least one co-morbidity related to obesity, and have been previously unsuccessful with medical treatment for obesity."
+        },
+        {
+          "chunk_id": "NCD-100.1#indications_limitations-0",
+          "quote": "Effective for services performed on and after February 12, 2009, the Centers for Medicare & Medicaid Services (CMS) determines that Type 2 diabetes mellitus is a co-morbidity for purposes of this NCD."
+        },
+        {
+          "chunk_id": "NCD-100.1#indications_limitations-0",
+          "quote": "Effective for dates of service on and after September 24, 2013, facilities are no longer required to be certified."
+        },
+        {
+          "chunk_id": "NCD-100.1#indications_limitations-1",
+          "quote": "Effective for services performed on and after June 27, 2012, Medicare Administrative Contractors (MACs) acting within their respective jurisdictions may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG) for the treatment of co-morbid conditions related to obesity in Medicare beneficiaries only when all of the following conditions a.-c. are satisfied."
+        },
+        {
+          "chunk_id": "NCD-100.1#indications_limitations-2",
+          "quote": "The determination of coverage for any bariatric surgery procedures that are not specifically identified in an NCD as covered or non-covered, for Medicare beneficiaries who have a body-mass index ≥ 35, have at least one co-morbidity related to obesity, and have been previously unsuccessful with medical treatment for obesity, is left to the local MACs."
+        }
+      ],
+      "context_chunks": [
+        "NCD-100.1#indications_limitations-2",
+        "NCD-100.1#indications_limitations-1",
+        "NCD-240.1#item_service_description-0",
+        "NCD-100.1#indications_limitations-0",
+        "NCD-100.1#item_service_description-2",
+        "NCD-240.1#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "100.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 15805,
+      "cost_usd": 0.062192,
+      "served_by": "claude-opus-5-5",
+      "request_id": "065e55a2e1d7"
+    },
+    {
+      "id": "q021",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "210.13"
+      ],
+      "supported": true,
+      "answer": "Yes. Medicare covers a hepatitis C screening test for adults at high risk, and a past history of injection drug use counts as high risk. The test must be ordered by your primary care doctor or practitioner in a primary care setting.",
+      "conditions": [
+        "You must be entitled to Medicare Part A or enrolled in Part B.",
+        "High risk includes anyone with a current or past history of illicit injection drug use.",
+        "The test must be ordered in a primary care setting and performed by an eligible Medicare provider.",
+        "The lab test must be FDA-approved or cleared.",
+        "A repeat screening is covered once a year only if you have continued illicit injection drug use since your last negative test.",
+        "This coverage applies to services on or after June 2, 2014."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-210.13#indications_limitations-0",
+          "quote": "appropriate for individuals entitled to benefits under Part A or enrolled under Part B"
+        },
+        {
+          "chunk_id": "NCD-210.13#indications_limitations-0",
+          "quote": "A screening test is covered for adults at high risk for HCV infection."
+        },
+        {
+          "chunk_id": "NCD-210.13#indications_limitations-0",
+          "quote": "persons with a current or past history of illicit injection drug use"
+        },
+        {
+          "chunk_id": "NCD-210.13#indications_limitations-0",
+          "quote": "within the context of a primary care setting, and performed by an eligible Medicare provider for these services"
+        },
+        {
+          "chunk_id": "NCD-210.13#indications_limitations-0",
+          "quote": "CMS will cover screening for HCV with the appropriate U.S. Food and Drug Administration (FDA)-approved/cleared laboratory tests"
+        },
+        {
+          "chunk_id": "NCD-210.13#indications_limitations-0",
+          "quote": "Repeat screening for high risk persons is covered annually only for persons who have had continued illicit injection drug use since the prior negative screening test."
+        },
+        {
+          "chunk_id": "NCD-210.13#indications_limitations-0",
+          "quote": "Effective for services performed on or after June 2, 2014, CMS has determined the following:"
+        }
+      ],
+      "context_chunks": [
+        "NCD-210.13#indications_limitations-0",
+        "NCD-210.6#indications_limitations-0",
+        "NCD-190.33#item_service_description-0",
+        "NCD-210.15#indications_limitations-0",
+        "NCD-210.13#item_service_description-0",
+        "NCD-190.33#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "210.13"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 11017,
+      "cost_usd": 0.045236,
+      "served_by": "claude-opus-5-5",
+      "request_id": "ca56d8870a94"
+    },
+    {
+      "id": "q022",
+      "category": "redirect",
+      "phrasing": "plain",
+      "gold": [
+        "150.3"
+      ],
+      "supported": true,
+      "answer": "The national coverage determination for bone density studies does not set its own coverage rules, including how often a scan is covered. It says the conditions for coverage of bone mass measurements are in chapter 15, section 80.5 of the Medicare Benefit Policy Manual (Pub. 100-02), so the frequency limits must be checked there. Claims processing instructions are in chapter 13, section 140 of the Medicare Claims Processing Manual (Pub. 100-04).",
+      "conditions": [
+        "Coverage conditions for bone mass measurements, including frequency, are in Pub. 100-02, Medicare Benefit Policy Manual, chapter 15, section 80.5.",
+        "Claims processing instructions are in Pub. 100-04, Medicare Claims Processing Manual, chapter 13, section 140."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-150.3#indications_limitations-0",
+          "quote": "Conditions for coverage of bone mass measurements are now contained in chapter 15, section 80.5 of Pub. 100-02, Medicare Benefit Policy Manual."
+        },
+        {
+          "chunk_id": "NCD-150.3#indications_limitations-0",
+          "quote": "Claims processing instructions can be found in chapter 13, section 140 of Pub. 100-04, Medicare Claims Processing Manual."
+        }
+      ],
+      "context_chunks": [
+        "NCD-150.3#indications_limitations-0",
+        "NCD-150.3#item_service_description-0",
+        "NCD-210.1#indications_limitations-1",
+        "NCD-190.19#indications_limitations-0",
+        "NCD-190.22#indications_limitations-1",
+        "NCD-210.1#indications_limitations-0",
+        "NCD-190.22#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "150.3"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 4372,
+      "cost_usd": 0.025012,
+      "served_by": "claude-opus-5-5",
+      "request_id": "9c234d53bd5e"
+    },
+    {
+      "id": "q023",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "80.7"
+      ],
+      "supported": true,
+      "answer": "No. Medicare's national policy treats eye surgery done to correct common refractive errors, so you don't need glasses or contacts, as a substitute for eyeglasses, and it is not covered. Surgery on the cornea to treat an actual eye abnormality, such as removing scar tissue, is a different case and may be covered.",
+      "conditions": [
+        "Radial keratotomy and keratoplasty used to correct refractive errors are excluded from coverage.",
+        "Keratoplasty that treats specific corneal lesions, such as phototherapeutic keratectomy to remove scar tissue from the visual field, may be covered.",
+        "Laser eye surgery to treat eye disease is covered only when performed by practitioners who have completed an approved training program in ophthalmologic surgery."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-80.7#indications_limitations-0",
+          "quote": "The use of radial keratotomy and/or keratoplasty for the purpose of refractive error compensation is considered a substitute or alternative to eye glasses or contact lenses, which are specifically excluded by §1862(a)(7) of the Act (except in certain cases in connection with cataract surgery)."
+        },
+        {
+          "chunk_id": "NCD-80.7#indications_limitations-0",
+          "quote": "Therefore, radial keratotomy and keratoplasty to treat refractive defects are not covered."
+        },
+        {
+          "chunk_id": "NCD-80.7#indications_limitations-0",
+          "quote": "Keratoplasty that treats specific lesions of the cornea, such as phototherapeutic keratectomy that removes scar tissue from the visual field, deals with an abnormality of the eye and is not cosmetic surgery."
+        },
+        {
+          "chunk_id": "NCD-80.7#indications_limitations-0",
+          "quote": "Such cases may be covered under §1862(a)(1)(A) of the Act."
+        },
+        {
+          "chunk_id": "NCD-80.7#indications_limitations-0",
+          "quote": "Coverage is restricted to practitioners who have completed an approved training program in ophthalmologic surgery."
+        }
+      ],
+      "context_chunks": [
+        "NCD-140.5#indications_limitations-0",
+        "NCD-80.4#indications_limitations-0",
+        "NCD-10.1#indications_limitations-0",
+        "NCD-80.7#indications_limitations-0",
+        "NCD-80.8#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "80.7"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 8735,
+      "cost_usd": 0.034776,
+      "served_by": "claude-opus-5-5",
+      "request_id": "3ba82cffc183"
+    },
+    {
+      "id": "q024",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "80.12"
+      ],
+      "supported": true,
+      "answer": "Yes, the artificial lens put in after cataract surgery (an intraocular lens) and the services to implant it may be covered by Medicare if they are reasonable and necessary for you. The implantation services can include hospital, surgical, and other medical services, including the pre-implantation A-scan eye measurement.",
+      "conditions": [
+        "The lens and implantation services must be reasonable and necessary for the individual patient.",
+        "Covered implantation services can include hospital, surgical, and other medical services, including a pre-implantation ultrasound (A-scan) measurement of one or both eyes."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-80.12#item_service_description-0",
+          "quote": "An intraocular lens, or pseudophakos, is an artificial lens which may be implanted to replace the natural lens after cataract surgery."
+        },
+        {
+          "chunk_id": "NCD-80.12#indications_limitations-0",
+          "quote": "Intraocular lens implantation services, as well as the lens itself, may be covered if reasonable and necessary for the individual."
+        },
+        {
+          "chunk_id": "NCD-80.12#indications_limitations-0",
+          "quote": "Implantation services may include hospital, surgical, and other medical services, including pre-implantation ultrasound (A-scan) eye measurement of one or both eyes."
+        }
+      ],
+      "context_chunks": [
+        "NCD-80.12#item_service_description-0",
+        "NCD-10.1#indications_limitations-0",
+        "NCD-80.8#indications_limitations-0",
+        "NCD-80.7#indications_limitations-0",
+        "NCD-80.12#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "80.12"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 3932,
+      "cost_usd": 0.021856,
+      "served_by": "claude-opus-5-5",
+      "request_id": "3cf0d7e69392"
+    },
+    {
+      "id": "q025",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "200.3"
+      ],
+      "supported": true,
+      "answer": "Yes, but only in limited circumstances. Since April 7, 2022, Medicare covers FDA-approved anti-amyloid antibody drugs for Alzheimer's disease only under coverage with evidence development, meaning the patient must be enrolled in a qualifying study. The patient must have mild cognitive impairment due to Alzheimer's or mild Alzheimer's dementia, with confirmed amyloid.",
+      "conditions": [
+        "The drug must be an FDA-approved monoclonal antibody directed against amyloid, and coverage applies only under coverage with evidence development (CED).",
+        "The patient must have a clinical diagnosis of mild cognitive impairment due to Alzheimer's disease or mild Alzheimer's dementia.",
+        "The presence of amyloid beta pathology consistent with Alzheimer's disease must be confirmed.",
+        "If FDA approval was based on a surrogate endpoint such as amyloid reduction, the drug may be covered only in a randomized controlled trial run under an investigational new drug (IND) application.",
+        "If FDA approval was based on a direct measure of clinical benefit, the drug may be covered in CMS-approved prospective comparative studies, and study data may be collected in a registry.",
+        "The protocol for a CMS-approved study must include a study population whose diversity reflects the national population with mild cognitive impairment due to Alzheimer's or mild Alzheimer's dementia."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-200.3#indications_limitations-0",
+          "quote": "Effective April 7, 2022, the Centers for Medicare & Medicaid Services (CMS) covers Food and Drug Administration (FDA) approved monoclonal antibodies directed against amyloid for the treatment of AD when furnished in accordance with Section B under coverage with evidence development (CED) for patients who have a clinical diagnosis of mild cognitive impairment (MCI) due to AD or mild AD dementia, both with confirmed presence of amyloid beta pathology consistent with AD."
+        },
+        {
+          "chunk_id": "NCD-200.3#indications_limitations-0",
+          "quote": "may be covered in a randomized controlled trial conducted under an investigational new drug (IND) application."
+        },
+        {
+          "chunk_id": "NCD-200.3#indications_limitations-0",
+          "quote": "may be covered in CMS-approved prospective comparative studies."
+        },
+        {
+          "chunk_id": "NCD-200.3#indications_limitations-0",
+          "quote": "Study data for CMS-approved prospective comparative studies may be collected in a registry."
+        },
+        {
+          "chunk_id": "NCD-200.3#indications_limitations-0",
+          "quote": "A study population whose diversity of patients are representative of the national population with MCI due to AD or mild AD dementia."
+        }
+      ],
+      "context_chunks": [
+        "NCD-200.3#indications_limitations-0",
+        "NCD-20.29#indications_limitations-2",
+        "NCD-220.6.13#item_service_description-0",
+        "NCD-260.3.1#indications_limitations-0",
+        "NCD-160.24#indications_limitations-0",
+        "NCD-20.29#indications_limitations-0",
+        "NCD-220.6.13#indications_limitations-2",
+        "NCD-220.6.13#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "200.3"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 12162,
+      "cost_usd": 0.05324,
+      "served_by": "claude-opus-5-5",
+      "request_id": "1edd7e40f55f"
+    },
+    {
+      "id": "q026",
+      "category": "redirect",
+      "phrasing": "plain",
+      "gold": [
+        "40.1"
+      ],
+      "supported": true,
+      "answer": "Medicare has a national coverage determination for diabetes outpatient self-management training (effective 02/27/2001), but it sets no coverage criteria of its own. It points to the federal regulations at 42 CFR 410.140 through 410.146 for the conditions that must be met. Check those regulations to confirm whether your classes qualify.",
+      "conditions": [
+        "The conditions for coverage are in 42 CFR 410.140 - 410.146, not in the NCD itself."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-40.1#indications_limitations-0",
+          "quote": "Please refer to 42 CFR 410.140 - 410.146 for conditions that must be met for Medicare coverage."
+        }
+      ],
+      "context_chunks": [
+        "NCD-40.1#indications_limitations-0",
+        "NCD-40.3#indications_limitations-0",
+        "NCD-260.3#indications_limitations-1",
+        "NCD-170.1#indications_limitations-0",
+        "NCD-280.14#indications_limitations-1",
+        "NCD-260.3#indications_limitations-0",
+        "NCD-280.14#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "40.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 3639,
+      "cost_usd": 0.02434,
+      "served_by": "claude-opus-5-5",
+      "request_id": "3ac1521fc0bb"
+    },
+    {
+      "id": "q027",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "20.29"
+      ],
+      "supported": true,
+      "answer": "Yes, Medicare covers hyperbaric oxygen therapy given in a chamber for diabetic wounds of the lower extremities, but only when the patient meets three criteria. It is an add-on treatment used together with standard wound care, after standard care alone has failed. Treatment must keep showing measurable healing to remain covered.",
+      "conditions": [
+        "Therapy must be given in a chamber, including a one-person unit.",
+        "The patient has type I or type II diabetes, and the lower extremity wound is due to diabetes.",
+        "The wound is classified as Wagner grade III or higher.",
+        "The patient has failed an adequate course of standard wound therapy, meaning no measurable signs of healing for at least 30 consecutive days.",
+        "Hyperbaric oxygen therapy must be used in addition to standard wound care, not in place of it.",
+        "The wound must be evaluated at least every 30 days during treatment.",
+        "Continued treatment is not covered if measurable healing is not shown within any 30-day period of treatment."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-20.29#indications_limitations-0",
+          "quote": "Diabetic wounds of the lower extremities in patients who meet the following three criteria:"
+        },
+        {
+          "chunk_id": "NCD-20.29#indications_limitations-0",
+          "quote": "Program reimbursement for HBO therapy will be limited to that which is administered in a chamber (including the one man unit)"
+        },
+        {
+          "chunk_id": "NCD-20.29#indications_limitations-0",
+          "quote": "Patient has type I or type II diabetes and has a lower extremity wound that is due to diabetes;"
+        },
+        {
+          "chunk_id": "NCD-20.29#indications_limitations-1",
+          "quote": "Patient has a wound classified as Wagner grade III or higher; and"
+        },
+        {
+          "chunk_id": "NCD-20.29#indications_limitations-1",
+          "quote": "Patient has failed an adequate course of standard wound therapy."
+        },
+        {
+          "chunk_id": "NCD-20.29#indications_limitations-1",
+          "quote": "Failure to respond to standard wound care occurs when there are no measurable signs of healing for at least 30 consecutive days."
+        },
+        {
+          "chunk_id": "NCD-20.29#indications_limitations-1",
+          "quote": "must be used in addition to standard wound care"
+        },
+        {
+          "chunk_id": "NCD-20.29#indications_limitations-1",
+          "quote": "Wounds must be evaluated at least every 30 days during administration of HBO therapy."
+        },
+        {
+          "chunk_id": "NCD-20.29#indications_limitations-1",
+          "quote": "Continued treatment with HBO therapy is not covered if measurable signs of healing have not been demonstrated within any 30-day period of treatment."
+        }
+      ],
+      "context_chunks": [
+        "NCD-20.29#indications_limitations-1",
+        "NCD-20.29#indications_limitations-0",
+        "NCD-270.3#indications_limitations-0",
+        "NCD-70.2.1#indications_limitations-1",
+        "NCD-270.4#indications_limitations-0",
+        "NCD-70.2.1#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "20.29"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 11881,
+      "cost_usd": 0.04656,
+      "served_by": "claude-opus-5-5",
+      "request_id": "260e9361c677"
+    },
+    {
+      "id": "q028",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "20.10.1"
+      ],
+      "supported": true,
+      "answer": "Yes, Medicare Part B can cover cardiac rehabilitation (a supervised heart exercise program) for people with stable, chronic heart failure, for dates of service on or after February 18, 2014. You must meet specific heart-function and stability criteria, listed below. Federal regulations also cap how many program sessions can be furnished.",
+      "conditions": [
+        "Your left ventricular ejection fraction (heart pumping strength) must be 35% or less.",
+        "You must have NYHA class II to IV heart failure symptoms even after at least six weeks of optimal heart failure therapy.",
+        "You must be stable: no major heart-related hospitalization or procedure in the past 6 weeks, and none planned in the next 6 months.",
+        "There is a maximum number of program sessions that can be furnished, set by federal regulations."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-20.10.1#item_service_description-0",
+          "quote": "items and services furnished under a Cardiac Rehabilitation (CR) program may be covered under Medicare Part B."
+        },
+        {
+          "chunk_id": "NCD-20.10.1#indications_limitations-0",
+          "quote": "Effective for dates of service on and after February 18, 2014, CMS has determined that the evidence is sufficient to expand coverage for cardiac rehabilitation services under 42 CFR §410.49(b)(1)(vii) to beneficiaries with stable, chronic heart failure"
+        },
+        {
+          "chunk_id": "NCD-20.10.1#indications_limitations-0",
+          "quote": "defined as patients with left ventricular ejection fraction of 35% or less and New York Heart Association (NYHA) class II to IV symptoms despite being on optimal heart failure therapy for at least six weeks"
+        },
+        {
+          "chunk_id": "NCD-20.10.1#indications_limitations-0",
+          "quote": "Stable patients are defined as patients who have not had recent (≤ 6 weeks) or planned (≤ 6 months) major cardiovascular hospitalizations or procedures."
+        },
+        {
+          "chunk_id": "NCD-20.10.1#item_service_description-0",
+          "quote": "limit the maximum number of program sessions that may be furnished"
+        }
+      ],
+      "context_chunks": [
+        "NCD-20.10.1#indications_limitations-0",
+        "NCD-20.10.1#item_service_description-0",
+        "NCD-20.36#indications_limitations-9",
+        "NCD-20.9.1#indications_limitations-0",
+        "NCD-20.31.2#indications_limitations-0",
+        "NCD-20.36#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "20.10.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 10293,
+      "cost_usd": 0.042084,
+      "served_by": "claude-opus-5-5",
+      "request_id": "fe4d95708e6f"
+    },
+    {
+      "id": "q029",
+      "category": "redirect",
+      "phrasing": "plain",
+      "gold": [
+        "240.8"
+      ],
+      "supported": true,
+      "answer": "A breathing exercise program for COPD falls under pulmonary rehabilitation, and Medicare has no national coverage rule for it. Instead, your local Medicare contractor decides coverage through its local coverage determination (LCD) or case by case. Check the LCD for your area or ask your local Medicare contractor.",
+      "conditions": [
+        "Coverage depends on your local Medicare Administrative Contractor's LCD or a case-by-case review, not a national rule.",
+        "Some individual services within a pulmonary rehabilitation program may be covered under other Medicare benefit categories."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-240.8#item_service_description-0",
+          "quote": "a multi-disciplinary program of care for patients with chronic respiratory impairment"
+        },
+        {
+          "chunk_id": "NCD-240.8#indications_limitations-0",
+          "quote": "The CMS has determined that a national coverage determination (NCD) for pulmonary rehabilitation is not appropriate at this time."
+        },
+        {
+          "chunk_id": "NCD-240.8#indications_limitations-0",
+          "quote": "Local Medicare Administrative Contractors should continue to make decisions under §1862(a)(1)(A) of the Act through their local coverage determination (LCD) process or by case-by-case adjudication."
+        },
+        {
+          "chunk_id": "NCD-240.8#indications_limitations-0",
+          "quote": "LCDs can be accessed from the CMS search engine located at: http://www.cms.gov/mcd/search.asp."
+        },
+        {
+          "chunk_id": "NCD-240.8#item_service_description-0",
+          "quote": "Although services that make up pulmonary rehabilitation individually may be covered under Medicare and fall into various applicable benefit categories"
+        }
+      ],
+      "context_chunks": [
+        "NCD-240.9#indications_limitations-0",
+        "NCD-20.35#indications_limitations-1",
+        "NCD-240.8#item_service_description-0",
+        "NCD-240.9#indications_limitations-5",
+        "NCD-20.35#indications_limitations-0",
+        "NCD-240.8#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "240.8"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 8585,
+      "cost_usd": 0.037316,
+      "served_by": "claude-opus-5-5",
+      "request_id": "2ca534e3df80"
+    },
+    {
+      "id": "q030",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "20.32"
+      ],
+      "supported": true,
+      "answer": "For the aortic valve, yes: Medicare nationally covers transcatheter aortic valve replacement (TAVR) for severe aortic stenosis, using an FDA-approved valve system, when patient, heart team, and hospital conditions are met. Patients without symptoms are covered only through an approved research study, and the TAVR policy excerpt shows an effective date of 09/10/2026. For a leaking mitral valve, the national policy covers a catheter-based repair (TEER), not a replacement, and also only through an evidence-development study with its own conditions.",
+      "conditions": [
+        "The patient must have severe aortic stenosis, and the procedure must use a complete valve and implantation system with FDA premarket approval for its approved indication.",
+        "Patients with symptomatic severe aortic stenosis are covered.",
+        "Patients with severe aortic stenosis but no symptoms are covered only within a CMS-approved coverage with evidence development (CED) study.",
+        "Before and after the procedure, the patient must be under the care of a heart team that includes at least one cardiac surgeon and one interventional cardiologist, each with privileges at the hospital doing the TAVR.",
+        "The hospital must have on-site structural heart interventional cardiology and cardiac surgery programs.",
+        "The hospital must have a post-procedure intensive care unit with staff experienced in open-heart valve patients.",
+        "Catheter-based repair of the mitral valve (TEER) is covered only under coverage with evidence development, with separate conditions."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-20.32#indications_limitations-0",
+          "quote": "The Centers for Medicare & Medicaid Services (CMS) covers transcatheter aortic valve replacement (TAVR) for severe aortic valve stenosis"
+        },
+        {
+          "chunk_id": "NCD-20.32#indications_limitations-0",
+          "quote": "Symptomatic severe AS under§ 1862(a)(l)(A) of the Social Security Act (the Act)."
+        },
+        {
+          "chunk_id": "NCD-20.32#indications_limitations-0",
+          "quote": "Asymptomatic severe AS under coverage with evidence development (CED), § 1862(a)(1)(E) of the Act."
+        },
+        {
+          "chunk_id": "NCD-20.32#indications_limitations-2",
+          "quote": "TAVR items and services are furnished for the treatment of asymptomatic severe AS with a complete aortic valve and implantation system that has received FDA PMA for that system’s FDA-approved indication in the context of a CMS-approved CED study."
+        },
+        {
+          "chunk_id": "NCD-20.32#indications_limitations-0",
+          "quote": "Must include at least one cardiac surgeon and one interventional cardiologist experienced in the care and treatment of AS and each with clinical privileges at the hospital where the TAVR will be furnished; and"
+        },
+        {
+          "chunk_id": "NCD-20.32#indications_limitations-2",
+          "quote": "On-site structural heart interventional cardiology and cardiac surgery programs."
+        },
+        {
+          "chunk_id": "NCD-20.32#indications_limitations-2",
+          "quote": "A post-procedure intensive care unit with personnel experienced in managing patients who have undergone open-heart valve procedures."
+        },
+        {
+          "chunk_id": "NCD-20.33#indications_limitations-0",
+          "quote": "The Centers for Medicare & Medicaid Services (CMS) covers TEER of the mitral valve under Coverage with Evidence Development (CED) with the following conditions:"
+        }
+      ],
+      "context_chunks": [
+        "NCD-20.32#indications_limitations-2",
+        "NCD-20.33#indications_limitations-3",
+        "NCD-20.9.1#indications_limitations-0",
+        "NCD-20.6#item_service_description-0",
+        "NCD-20.9#item_service_description-0",
+        "NCD-20.32#indications_limitations-0",
+        "NCD-20.33#indications_limitations-0",
+        "NCD-20.6#indications_limitations-0",
+        "NCD-20.9#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "20.32",
+        "20.33"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 16982,
+      "cost_usd": 0.063548,
+      "served_by": "claude-opus-5-5",
+      "request_id": "3a629a42d054"
+    },
+    {
+      "id": "q031",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "210.4.1"
+      ],
+      "supported": true,
+      "answer": "Yes. Medicare Part B covers tobacco cessation counseling for outpatient and hospitalized beneficiaries who use tobacco, for dates of service on or after August 25, 2010. Medicare allows 2 counseling attempts per 12-month period, up to 8 sessions total, and the coinsurance and Part B deductible are waived for this service starting January 1, 2011.",
+      "conditions": [
+        "The beneficiary must use tobacco; signs or symptoms of tobacco-related disease are not required.",
+        "The beneficiary must be competent and alert when the counseling is provided.",
+        "Counseling must be furnished by a qualified physician or other Medicare-recognized practitioner.",
+        "Limit of 2 individual counseling attempts per 12-month period.",
+        "Each attempt may include up to 4 intermediate or intensive sessions, for a maximum of 8 sessions per 12-month period.",
+        "Intermediate sessions run more than 3 but less than 10 minutes; intensive sessions run more than 10 minutes.",
+        "Not covered if tobacco cessation is the primary reason for the patient's hospital stay.",
+        "Coinsurance and Part B deductible are waived for this service effective on or after January 1, 2011."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-210.4.1#indications_limitations-0",
+          "quote": "Effective for claims with dates of service on or after August 25, 2010, CMS will cover tobacco cessation counseling for outpatient and hospitalized Medicare beneficiaries"
+        },
+        {
+          "chunk_id": "NCD-210.4.1#indications_limitations-0",
+          "quote": "Who use tobacco, regardless of whether they have signs or symptoms of tobacco-related disease;"
+        },
+        {
+          "chunk_id": "NCD-210.4.1#indications_limitations-0",
+          "quote": "Who are competent and alert at the time that counseling is provided; and,"
+        },
+        {
+          "chunk_id": "NCD-210.4.1#indications_limitations-0",
+          "quote": "Whose counseling is furnished by a qualified physician or other Medicare-recognized practitioner."
+        },
+        {
+          "chunk_id": "NCD-210.4.1#indications_limitations-0",
+          "quote": "CMS will allow 2 individual tobacco cessation counseling attempts per 12-month period."
+        },
+        {
+          "chunk_id": "NCD-210.4.1#indications_limitations-0",
+          "quote": "Each attempt may include a maximum of 4 intermediate OR intensive sessions, with a total benefit covering up to 8 sessions per 12-month period per Medicare beneficiary who uses tobacco."
+        },
+        {
+          "chunk_id": "NCD-210.4.1#indications_limitations-0",
+          "quote": "The practitioner and patient have the flexibility to choose between intermediate (more than 3 minutes but less than 10 minutes), or intensive (more than 10 minutes) cessation counseling sessions for each attempt."
+        },
+        {
+          "chunk_id": "NCD-210.4.1#indications_limitations-1",
+          "quote": "Therefore, we will not cover tobacco cessation services if tobacco cessation is the primary reason for the patient’s hospital stay."
+        },
+        {
+          "chunk_id": "NCD-210.4.1#indications_limitations-1",
+          "quote": "Section 4104 of the Affordable Care Act provided for a waiver of the Medicare coinsurance and Part B deductible requirements for this service effective on or after January 1, 2011."
+        }
+      ],
+      "context_chunks": [
+        "NCD-210.4.1#indications_limitations-0",
+        "NCD-210.14#indications_limitations-0",
+        "NCD-210.4.1#indications_limitations-1",
+        "NCD-130.7#indications_limitations-0",
+        "NCD-210.14#indications_limitations-1"
+      ],
+      "cited_ncds": [
+        "210.4.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 8543,
+      "cost_usd": 0.037008,
+      "served_by": "claude-opus-5-5",
+      "request_id": "ac049f292016"
+    },
+    {
+      "id": "q032",
+      "category": "multi_ncd",
+      "phrasing": "plain",
+      "gold": [
+        "30.3.2",
+        "30.3.3"
+      ],
+      "supported": true,
+      "answer": "No. Medicare's national policy says acupuncture is not considered reasonable and necessary for treating osteoarthritis, so it is not covered, and this non-coverage has applied to claims since April 16, 2004. The only condition Medicare covers acupuncture for is chronic low back pain.",
+      "conditions": [
+        "Acupuncture for osteoarthritis is nationally non-covered for claims with dates of service on and after April 16, 2004.",
+        "Since January 21, 2020, acupuncture is covered only for chronic low back pain; all other uses remain non-covered."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-30.3.2#indications_limitations-0",
+          "quote": "Accordingly, CMS determines that acupuncture is not considered reasonable and necessary for the treatment of osteoarthritis within the meaning of §1862(a)(1) of the Social Security Act, and the national non-coverage determination for acupuncture for osteoarthritis continues."
+        },
+        {
+          "chunk_id": "NCD-30.3.2#indications_limitations-0",
+          "quote": "Effective for claims with dates of service on and after April 16, 2004"
+        },
+        {
+          "chunk_id": "NCD-30.3#indications_limitations-0",
+          "quote": "Effective for claims with dates of service on and after January 21, 2020, acupuncture is only covered for chronic low back pain under section 1862(a)(1)(A) of the Social Security Act (the Act)."
+        },
+        {
+          "chunk_id": "NCD-30.3#indications_limitations-0",
+          "quote": "All indications for acupuncture outside of NCD section 30.3.3 remain non-covered."
+        }
+      ],
+      "context_chunks": [
+        "NCD-30.3.2#indications_limitations-0",
+        "NCD-30.3#indications_limitations-0",
+        "NCD-30.3.3#indications_limitations-0",
+        "NCD-30.3.1#indications_limitations-0",
+        "NCD-30.3.2#item_service_description-0"
+      ],
+      "cited_ncds": [
+        "30.3",
+        "30.3.2"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 4282,
+      "cost_usd": 0.0241,
+      "served_by": "claude-opus-5-5",
+      "request_id": "bec6e7955123"
+    },
+    {
+      "id": "q033",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "110.6"
+      ],
+      "supported": true,
+      "answer": "Medicare treats scalp cooling during chemotherapy, such as ice bags, bandages or cooling devices, as a supply that may be covered as part of the chemotherapy service. There is no separate charge or payment for the cold cap itself. A cold cap counts as one of these scalp-cooling devices.",
+      "conditions": [
+        "The scalp-cooling supplies are covered only as supplies commonly furnished without a separate charge; no separate charge for them is recognized."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-110.6#indications_limitations-0",
+          "quote": "While ice-filled bags or bandages or other devices used for scalp hypothermia during chemotherapy may be covered as supplies of the kind commonly furnished without a separate charge, no separate charge for them would be recognized."
+        },
+        {
+          "chunk_id": "NCD-110.6#item_service_description-0",
+          "quote": "The cooling may be done by packing the scalp with ice-filled bags or bandages, or by specially-designed devices filled with cold-producing chemicals activated during chemotherapy."
+        }
+      ],
+      "context_chunks": [
+        "NCD-110.6#item_service_description-0",
+        "NCD-110.6#indications_limitations-0",
+        "NCD-110.1#indications_limitations-0",
+        "NCD-110.18#indications_limitations-0",
+        "NCD-190.6#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "110.6"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 3582,
+      "cost_usd": 0.01886,
+      "served_by": "claude-opus-5-5",
+      "request_id": "4b8e37072e84"
+    },
+    {
+      "id": "q034",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "160.24"
+      ],
+      "supported": true,
+      "answer": "Medicare covers deep brain stimulation (DBS), a brain implant, to treat Parkinsonian tremor and Parkinson's disease for services on or after April 1, 2003. Coverage applies only when the patient meets specific medical criteria, the device is FDA-approved, and the surgical team and hospital meet set requirements. Certain conditions, such as dementia or Parkinson's Plus syndromes, rule out coverage.",
+      "conditions": [
+        "The device must be FDA-approved for DBS or used under an FDA-approved Category B investigational device trial protocol.",
+        "For thalamic (VIM) DBS for tremor: the patient must have idiopathic Parkinson's disease of a tremor-dominant form, with at least 2 cardinal features (tremor, rigidity or slowness).",
+        "For thalamic (VIM) DBS: the tremor must be marked and disabling (level 3 or 4 on the Fahn-Tolosa-Marin scale or equivalent) and significantly limit daily activities despite optimal medical therapy.",
+        "For subthalamic (STN) or globus pallidus (GPi) DBS: the patient must have advanced idiopathic Parkinson's disease, measured by Hoehn and Yahr stage or UPDRS part III.",
+        "For STN or GPi DBS: the patient must respond to L-dopa with clearly defined 'on' periods.",
+        "For STN or GPi DBS: the patient must have persistent disabling symptoms or drug side effects despite optimal medical therapy.",
+        "The patient must be willing and able to cooperate during the awake procedure and during follow-up adjustments of medications and stimulator settings.",
+        "Not covered for non-idiopathic Parkinson's disease or 'Parkinson's Plus' syndromes.",
+        "Not covered with cognitive impairment, dementia or depression that would be worsened by DBS or keep the patient from benefiting.",
+        "Not covered with current psychosis, alcohol abuse or other drug abuse.",
+        "Not covered when structural lesions such as stroke, tumor or vascular malformation cause the movement disorder.",
+        "Not covered after previous movement disorder surgery in the affected basal ganglion.",
+        "Not covered when significant medical, surgical, neurologic or orthopedic conditions rule out DBS.",
+        "The neurosurgeon, operative team and hospital must meet the NCD's training, experience and equipment requirements.",
+        "A movement disorder specialist must be involved in both patient selection and post-procedure care.",
+        "After implantation, patients should not have diathermy or any type of MRI."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-0",
+          "quote": "Effective for services furnished on or after April 1, 2003, Medicare will cover unilateral or bilateral thalamic ventralis intermedius nucleus (VIM) deep brain stimulation (DBS) for the treatment of essential tremor (ET) and/or Parkinsonian tremor"
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-0",
+          "quote": "Medicare will only consider DBS devices to be reasonable and necessary if they are Food and Drug Administration (FDA) approved devices for DBS or devices used in accordance with FDA approved protocols governing Category B Investigational Device Exemption (IDE) DBS clinical trials."
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-0",
+          "quote": "diagnosis of idiopathic PD (presence of at least 2 cardinal PD features (tremor, rigidity or bradykinesia)) which is of a tremor-dominant form."
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-0",
+          "quote": "Marked disabling tremor of at least level 3 or 4 on the Fahn-Tolosa-Marin Clinical Tremor Rating Scale (or equivalent scale) in the extremity intended for treatment, causing significant limitation in daily activities despite optimal medical therapy."
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-1",
+          "quote": "Advanced idiopathic PD as determined by the use of Hoehn and Yahr stage or Unified Parkinson's Disease Rating Scale (UPDRS) part III motor subscale."
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-1",
+          "quote": "L-dopa responsive with clearly defined \"on\" periods."
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-1",
+          "quote": "Persistent disabling Parkinson's symptoms or drug side effects (e.g., dyskinesias, motor fluctuations, or disabling \"off\" periods) despite optimal medical therapy."
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-1",
+          "quote": "Willingness and ability to cooperate during conscious operative procedure, as well as during post-surgical evaluations, adjustments of medications and stimulator settings."
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-1",
+          "quote": "Non-idiopathic Parkinson's disease or \"Parkinson's Plus\" syndromes."
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-1",
+          "quote": "Cognitive impairment, dementia or depression, which would be worsened by or would interfere with the patient's ability to benefit from DBS."
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-1",
+          "quote": "Current psychosis, alcohol abuse or other drug abuse."
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-1",
+          "quote": "Structural lesions such as basal ganglionic stroke, tumor or vascular malformation as etiology of the movement disorder."
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-1",
+          "quote": "Previous movement disorder surgery within the affected basal ganglion."
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-1",
+          "quote": "Significant medical, surgical, neurologic or orthopedic co-morbidities contraindicating DBS surgery or stimulation."
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-2",
+          "quote": "For DBS lead implantation to be considered reasonable and necessary, providers and facilities must meet all of the following criteria:"
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-2",
+          "quote": "Physicians specializing in movement disorders must be involved in both patient selection and post-procedure care."
+        },
+        {
+          "chunk_id": "NCD-160.24#indications_limitations-2",
+          "quote": "Patients who undergo DBS implantation should not be exposed to diathermy (deep heat treatment including shortwave diathermy, microwave diathermy and ultrasound diathermy) or any type of MRI, which may adversely affect the DBS system or adversely affect the brain around the implanted electrodes."
+        }
+      ],
+      "context_chunks": [
+        "NCD-160.24#indications_limitations-2",
+        "NCD-160.24#indications_limitations-3",
+        "NCD-160.2#indications_limitations-0",
+        "NCD-160.24#indications_limitations-0",
+        "NCD-160.24#indications_limitations-1"
+      ],
+      "cited_ncds": [
+        "160.24"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 25148,
+      "cost_usd": 0.08352,
+      "served_by": "claude-opus-5-5",
+      "request_id": "116a450a715f"
+    },
+    {
+      "id": "q035",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "210.15"
+      ],
+      "supported": true,
+      "answer": "Yes. For claims with dates of service on or after September 30, 2024, Medicare covers PrEP, meaning FDA-approved antiretroviral drugs used to prevent HIV, for people at increased risk of getting HIV. Coverage includes supplying or dispensing the drugs, and Part B coinsurance and deductible are waived for this preventive service.",
+      "conditions": [
+        "The drug must be an FDA-approved antiretroviral drug used to prevent HIV.",
+        "The person must be at increased risk of HIV, as determined by the physician or health care practitioner who reviews the person's history.",
+        "Coverage applies to claims with dates of service on or after September 30, 2024.",
+        "People being assessed for or using PrEP are also covered for up to eight individual counseling visits every 12 months, furnished by a physician or other health care practitioner.",
+        "People being assessed for or using PrEP are also covered for up to eight HIV screening tests every 12 months.",
+        "People being assessed for or using PrEP are also covered for a single hepatitis B screening."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-210.15#indications_limitations-0",
+          "quote": "Effective for claims with dates of service on or after September 30, 2024, CMS covers PrEP using antiretroviral drugs approved by the U.S. Food and Drug Administration (FDA) to prevent HIV in individuals at increased risk of HIV acquisition."
+        },
+        {
+          "chunk_id": "NCD-210.15#indications_limitations-0",
+          "quote": "CMS also covers furnishing HIV PrEP using antiretroviral drugs, including the supplying or dispensing of these drugs and the administration of injectable PrEP."
+        },
+        {
+          "chunk_id": "NCD-210.15#indications_limitations-1",
+          "quote": "Medicare Part B coinsurance and deductible are waived for this preventive service."
+        },
+        {
+          "chunk_id": "NCD-210.15#indications_limitations-0",
+          "quote": "The determination of whether an individual is at increased risk for HIV is made by the physician or health care practitioner who assesses the individual’s history."
+        },
+        {
+          "chunk_id": "NCD-210.15#indications_limitations-0",
+          "quote": "Counseling must be furnished by a physician or other health care practitioner."
+        },
+        {
+          "chunk_id": "NCD-210.15#indications_limitations-0",
+          "quote": "a) Up to eight individual counseling visits, every 12 months, that include HIV risk assessment (initial or continued assessment of risk), HIV risk reduction, and medication adherence."
+        },
+        {
+          "chunk_id": "NCD-210.15#indications_limitations-0",
+          "quote": "b) Up to eight HIV screening tests every 12 months."
+        },
+        {
+          "chunk_id": "NCD-210.15#indications_limitations-0",
+          "quote": "c) A single screening for hepatitis B virus (HBV)."
+        }
+      ],
+      "context_chunks": [
+        "NCD-210.15#indications_limitations-1",
+        "NCD-210.15#item_service_description-0",
+        "NCD-210.7#indications_limitations-2",
+        "NCD-210.7#item_service_description-0",
+        "NCD-210.15#indications_limitations-0",
+        "NCD-210.7#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "210.15"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 7477,
+      "cost_usd": 0.03556,
+      "served_by": "claude-opus-5-5",
+      "request_id": "da5aa02d5223"
+    },
+    {
+      "id": "q036",
+      "category": "unanswerable",
+      "phrasing": "plain",
+      "gold": [],
+      "supported": false,
+      "answer": "National coverage determinations don't address monthly Medicare Part B premiums, so these excerpts can't answer how much you will pay each month. For premium amounts, check official Medicare premium information or contact Medicare or Social Security directly.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-210.4.1#indications_limitations-0",
+        "NCD-210.13#item_service_description-1",
+        "NCD-210.10#item_service_description-1",
+        "NCD-130.7#indications_limitations-0",
+        "NCD-210.9#indications_limitations-0",
+        "NCD-210.13#indications_limitations-0",
+        "NCD-210.10#indications_limitations-4",
+        "NCD-210.10#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 1949,
+      "cost_usd": 0.023044,
+      "served_by": "claude-opus-5-5",
+      "request_id": "418c7b5f3777"
+    },
+    {
+      "id": "q037",
+      "category": "unanswerable",
+      "phrasing": "plain",
+      "gold": [],
+      "supported": false,
+      "answer": "The national coverage determination excerpts provided don't set Medicare coverage for hearing aids. Hearing aids are only mentioned in passing in policies about other services, such as cochlear implants and clinical trials, and those mentions are not a coverage policy for hearing aids. Please check Medicare's own benefit information or your plan's documents for hearing aid coverage.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-50.3#indications_limitations-0",
+        "NCD-230.15#indications_limitations-0",
+        "NCD-310.1#indications_limitations-2",
+        "NCD-170.3#indications_limitations-0",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-310.1#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 2771,
+      "cost_usd": 0.02034,
+      "served_by": "claude-opus-5-5",
+      "request_id": "b220e926a4cb"
+    },
+    {
+      "id": "q038",
+      "category": "unanswerable",
+      "phrasing": "plain",
+      "gold": [],
+      "supported": false,
+      "answer": "The national coverage determinations provided don't address routine dental cleanings. The only dental excerpt covers an oral exam done in the hospital before kidney transplant surgery, which is a different service. For routine dental care, check the Medicare Benefit Policy Manual, Chapter 16 (General Exclusions from Coverage), or the patient's own plan documents if they have a Medicare Advantage or other plan.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-260.6#indications_limitations-0",
+        "NCD-110.9#indications_limitations-0",
+        "NCD-160.16#indications_limitations-0",
+        "NCD-230.15#indications_limitations-0",
+        "NCD-250.4#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 5163,
+      "cost_usd": 0.020212,
+      "served_by": "claude-opus-5-5",
+      "request_id": "7db0317f742e"
+    },
+    {
+      "id": "q039",
+      "category": "unanswerable",
+      "phrasing": "plain",
+      "gold": [],
+      "supported": false,
+      "answer": "The national coverage determination excerpts provided do not address gym memberships, so they can't answer this question. If you have a Medicare Advantage or other plan, check that plan's own benefit documents or contact the plan directly.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-230.15#indications_limitations-0",
+        "NCD-30.1#indications_limitations-0",
+        "NCD-280.1#indications_limitations-8",
+        "NCD-280.1#indications_limitations-entry-43",
+        "NCD-280.3#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 2001,
+      "cost_usd": 0.01502,
+      "served_by": "claude-opus-5-5",
+      "request_id": "afb4e1952162"
+    },
+    {
+      "id": "q040",
+      "category": "unanswerable",
+      "phrasing": "plain",
+      "gold": [],
+      "supported": false,
+      "answer": "National coverage determinations don't address how to appeal a denied Medicare claim, and none of the provided excerpts cover the appeals process. Please check the appeal instructions on the denial notice or Medicare Summary Notice you received, or contact Medicare or the plan directly for appeal steps.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-230.3#indications_limitations-0",
+        "NCD-280.1#indications_limitations-entry-22",
+        "NCD-280.1#indications_limitations-8",
+        "NCD-220.1#indications_limitations-4",
+        "NCD-280.1#indications_limitations-9",
+        "NCD-220.1#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 1973,
+      "cost_usd": 0.018564,
+      "served_by": "claude-opus-5-5",
+      "request_id": "066fc7a6344f"
+    },
+    {
+      "id": "q041",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "280.1"
+      ],
+      "supported": true,
+      "answer": "Yes, Medicare covers a continuous passive motion (CPM) device for patients who have had a total knee replacement. You must start using it within 2 days after surgery, and coverage only applies to home use during the first 3 weeks after surgery. Medicare does not cover it for longer than that.",
+      "conditions": [
+        "The patient must have received a total knee replacement.",
+        "Use of the device must start within 2 days after surgery.",
+        "Coverage is limited to the part of the 3-week period after surgery when the device is used in the patient's home.",
+        "Use for longer periods or for other conditions is not covered."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-280.1#indications_limitations-entry-25",
+          "quote": "Continuous passive motion devices are devices Covered for patients who have received a total knee replacement."
+        },
+        {
+          "chunk_id": "NCD-280.1#indications_limitations-entry-25",
+          "quote": "To qualify for coverage, use of the device must commence within 2 days following surgery."
+        },
+        {
+          "chunk_id": "NCD-280.1#indications_limitations-entry-25",
+          "quote": "In addition, coverage is limited to that portion of the 3-week period following surgery during which the device is used in the patient’s home."
+        },
+        {
+          "chunk_id": "NCD-280.1#indications_limitations-entry-25",
+          "quote": "There is insufficient evidence to justify coverage of these devices for longer periods of time or for other applications."
+        }
+      ],
+      "context_chunks": [
+        "NCD-280.1#indications_limitations-entry-25",
+        "NCD-280.1#indications_limitations-2",
+        "NCD-150.9#indications_limitations-1",
+        "NCD-150.5#indications_limitations-0",
+        "NCD-150.9#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "280.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 4483,
+      "cost_usd": 0.023612,
+      "served_by": "claude-opus-5-5",
+      "request_id": "8f2d686bbe12"
+    },
+    {
+      "id": "q042",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "280.1"
+      ],
+      "supported": true,
+      "answer": "No. The national Durable Medical Equipment Reference List says grab bars are denied because they are a self-help device and not primarily medical in nature.",
+      "conditions": [],
+      "citations": [
+        {
+          "chunk_id": "NCD-280.1#indications_limitations-entry-49",
+          "quote": "Deny - self-help device; not primarily medical in nature (§1861(n) of the Act)."
+        }
+      ],
+      "context_chunks": [
+        "NCD-280.1#indications_limitations-entry-49",
+        "NCD-280.1#indications_limitations-3",
+        "NCD-280.1#indications_limitations-1",
+        "NCD-110.7#indications_limitations-1",
+        "NCD-100.10#indications_limitations-0",
+        "NCD-110.7#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "280.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 2290,
+      "cost_usd": 0.018756,
+      "served_by": "claude-opus-5-5",
+      "request_id": "3570a2e7ac50"
+    },
+    {
+      "id": "q043",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "280.1"
+      ],
+      "supported": true,
+      "answer": "No. Medicare's national equipment list says room or central heating system humidifiers are denied because they are considered environmental control equipment, not medical in nature. Humidifiers used with oxygen equipment are listed separately under Oxygen Humidifiers, which these excerpts do not describe.",
+      "conditions": [
+        "Room-type and central heating system humidifiers are not covered, even when recommended by a doctor, because they are classed as environmental control equipment.",
+        "Oxygen humidifiers are a separate entry (see Oxygen Humidifiers); their coverage is not stated in the excerpts provided."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-280.1#indications_limitations-4",
+          "quote": "Humidifiers (room or central heating system types)"
+        },
+        {
+          "chunk_id": "NCD-280.1#indications_limitations-4",
+          "quote": "Deny - environmental control equipment; not medical in nature (§1861(n) of the Act)."
+        },
+        {
+          "chunk_id": "NCD-280.1#indications_limitations-4",
+          "quote": "(See Oxygen Humidifiers.)"
+        }
+      ],
+      "context_chunks": [
+        "NCD-280.1#indications_limitations-entry-56",
+        "NCD-280.8#indications_limitations-0",
+        "NCD-280.1#indications_limitations-4",
+        "NCD-240.9#indications_limitations-0",
+        "NCD-160.16#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "280.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 6143,
+      "cost_usd": 0.025164,
+      "served_by": "claude-opus-5-5",
+      "request_id": "e58abb89191c"
+    },
+    {
+      "id": "q044",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "280.1"
+      ],
+      "supported": true,
+      "answer": "Yes, Medicare's national DME reference list covers percussors for loosening respiratory tract secretions in people with chronic obstructive lung disease, chronic bronchitis, or emphysema. Coverage depends on two conditions: the patient or person operating the powered percussor must be trained by a physician or therapist, and no one competent to give manual therapy is available.",
+      "conditions": [
+        "Patient must have chronic obstructive lung disease, chronic bronchitis, or emphysema, and the device is used to mobilize respiratory tract secretions.",
+        "The patient or operator of the powered percussor must receive appropriate training from a physician or therapist.",
+        "No one competent to administer manual therapy is available."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-280.1#indications_limitations-entry-85",
+          "quote": "Covered for mobilizing respiratory tract secretions in patients with chronic obstructive lung disease, chronic bronchitis, or emphysema"
+        },
+        {
+          "chunk_id": "NCD-280.1#indications_limitations-entry-85",
+          "quote": "when patient or operator of powered percussor receives appropriate training by a physician or therapist"
+        },
+        {
+          "chunk_id": "NCD-280.1#indications_limitations-entry-85",
+          "quote": "no one competent to administer manual therapy is available."
+        }
+      ],
+      "context_chunks": [
+        "NCD-280.1#indications_limitations-entry-85",
+        "NCD-240.9#indications_limitations-0",
+        "NCD-240.9#indications_limitations-5",
+        "NCD-230.13#indications_limitations-0",
+        "NCD-240.1#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "280.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 4628,
+      "cost_usd": 0.024264,
+      "served_by": "claude-opus-5-5",
+      "request_id": "de004fbca373"
+    },
+    {
+      "id": "q045",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "280.1"
+      ],
+      "supported": false,
+      "answer": "The coverage policies provided don't address a lift used to move a person from a bed to a chair. They cover different equipment, such as chair seat lifts that help someone stand up and bed elevators, so they can't answer this question. Please ask the billing team or the equipment supplier to check the Medicare coverage rules for patient transfer lifts specifically.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-280.4#indications_limitations-0",
+        "NCD-280.8#indications_limitations-0",
+        "NCD-280.1#indications_limitations-8",
+        "NCD-280.1#indications_limitations-entry-10",
+        "NCD-280.3#item_service_description-0",
+        "NCD-280.3#indications_limitations-2",
+        "NCD-280.3#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 3959,
+      "cost_usd": 0.025268,
+      "served_by": "claude-opus-5-5",
+      "request_id": "098a41f5cebf"
+    },
+    {
+      "id": "q046",
+      "category": "answerable",
+      "phrasing": "policy",
+      "gold": [
+        "300.1"
+      ],
+      "supported": true,
+      "answer": "No. Medicare's national policy on obsolete or unreliable tests says not to pay for phonocardiography tests because they are outmoded and of little clinical value. This applies to every listed phonocardiogram variation, including tracing only and interpretation and report only.",
+      "conditions": [
+        "Applies to phonocardiograms with or without an ECG lead, including versions with carotid artery, jugular vein, or apex cardiogram tracings.",
+        "Applies whether billed as the full service, tracing only, or interpretation and report only.",
+        "Intracardiac phonocardiography is also on the non-payable list."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-300.1#indications_limitations-1",
+          "quote": "Do not pay for the following phonocardiography and vectorcardiography diagnostic tests because they have been determined to be outmoded and of little clinical value."
+        },
+        {
+          "chunk_id": "NCD-300.1#indications_limitations-1",
+          "quote": "Phonocardiogram with ECG lead, with indirect carotid artery and/or jugular vein tracing, and/or apex cardiogram; with interpretation and report,"
+        },
+        {
+          "chunk_id": "NCD-300.1#indications_limitations-1",
+          "quote": "Phonocardiogram; tracing only, without interpretation and report (e.g., when equipment is supplied by the hospital, clinic),"
+        },
+        {
+          "chunk_id": "NCD-300.1#indications_limitations-1",
+          "quote": "Phonocardiogram; interpretation and report only,"
+        },
+        {
+          "chunk_id": "NCD-300.1#indications_limitations-1",
+          "quote": "Intracardiac,"
+        }
+      ],
+      "context_chunks": [
+        "NCD-300.1#indications_limitations-1",
+        "NCD-220.9#indications_limitations-0",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-220.2#indications_limitations-6",
+        "NCD-110.7#indications_limitations-1",
+        "NCD-220.2#indications_limitations-0",
+        "NCD-110.7#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "300.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 4774,
+      "cost_usd": 0.02962,
+      "served_by": "claude-opus-5-5",
+      "request_id": "1f47e6cbdf1e"
+    },
+    {
+      "id": "q047",
+      "category": "conditions",
+      "phrasing": "policy",
+      "gold": [
+        "300.1"
+      ],
+      "supported": true,
+      "answer": "Medicare does not routinely pay for a thymol turbidity blood test, because national policy lists it as an obsolete test replaced by more advanced procedures. It can be paid only if the physician who performs it satisfactorily justifies the medical need.",
+      "conditions": [
+        "The performing physician must satisfactorily justify the medical need for the test.",
+        "If the service is subject to Quality Improvement Organization (QIO) review, the QIO decides whether the justification is satisfactory.",
+        "If the service is not subject to QIO review, the A/B Medicare Administrative Contractor decides whether the justification is satisfactory."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-300.1#indications_limitations-0",
+          "quote": "Do not routinely pay for the following diagnostic tests because they are obsolete and have been replaced by more advanced procedures."
+        },
+        {
+          "chunk_id": "NCD-300.1#indications_limitations-0",
+          "quote": "Thymol turbidity, blood,"
+        },
+        {
+          "chunk_id": "NCD-300.1#indications_limitations-0",
+          "quote": "The listed tests may be paid for only if the medical need for the procedure is satisfactorily justified by the physician who performs it."
+        },
+        {
+          "chunk_id": "NCD-300.1#indications_limitations-0",
+          "quote": "When the services are subject to the Quality Improvement Organization (QIO) Review, the QIO is responsible for determining that satisfactory medical justification exists."
+        },
+        {
+          "chunk_id": "NCD-300.1#indications_limitations-0",
+          "quote": "When the services are not subject to QIO review, the A/B Medicare Administrative Contractor is responsible for determining that satisfactory medical justification exists."
+        }
+      ],
+      "context_chunks": [
+        "NCD-300.1#indications_limitations-0",
+        "NCD-110.7#indications_limitations-1",
+        "NCD-190.23#indications_limitations-2",
+        "NCD-210.1#indications_limitations-0",
+        "NCD-110.7#indications_limitations-0",
+        "NCD-190.23#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "300.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 7852,
+      "cost_usd": 0.03576,
+      "served_by": "claude-opus-5-5",
+      "request_id": "1f256ad36dd0"
+    },
+    {
+      "id": "q048",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "190.10"
+      ],
+      "supported": true,
+      "answer": "For dialysis patients, Medicare's routine lab coverage includes a complete blood count (CBC) once a month. Hematocrit or hemoglobin tests done along with each dialysis treatment are also covered. Routine tests done more often than this need a medical reason documented.",
+      "conditions": [
+        "A complete blood count (CBC) is covered as a routine test once a month.",
+        "Hematocrit or hemoglobin tests are covered with each dialysis treatment.",
+        "Routine tests done more often than the listed frequency must include medical justification."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-190.10#indications_limitations-0",
+          "quote": "The following list and frequencies of tests constitute the level and types of routine laboratory tests that are covered."
+        },
+        {
+          "chunk_id": "NCD-190.10#indications_limitations-0",
+          "quote": "CBC"
+        },
+        {
+          "chunk_id": "NCD-190.10#indications_limitations-0",
+          "quote": "All hematocrit or hemoglobin and clotting time tests furnished incident to dialysis treatments."
+        },
+        {
+          "chunk_id": "NCD-190.10#indications_limitations-0",
+          "quote": "Routine tests at greater frequencies must include medical justification."
+        }
+      ],
+      "context_chunks": [
+        "NCD-260.3.1#indications_limitations-0",
+        "NCD-230.19#indications_limitations-0",
+        "NCD-190.10#indications_limitations-0",
+        "NCD-110.7#indications_limitations-1",
+        "NCD-110.15#item_service_description-0",
+        "NCD-110.7#indications_limitations-0",
+        "NCD-110.15#indications_limitations-2",
+        "NCD-110.15#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "190.10"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 6703,
+      "cost_usd": 0.034168,
+      "served_by": "claude-opus-5-5",
+      "request_id": "33134fbba728"
+    },
+    {
+      "id": "q049",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "220.6.17"
+      ],
+      "supported": true,
+      "answer": "No, not for an FDG PET scan. Medicare's national policy does not cover FDG PET to stage or plan initial treatment for prostate cancer, though FDG PET can be covered later to guide treatment after initial therapy is finished. PET uses not addressed in a national coverage determination are decided by your local Medicare Administrative Contractor, so a reviewer should confirm which type of PET scan is ordered.",
+      "conditions": [
+        "FDG PET for initial treatment planning, which includes staging, is nationally non-covered for adenocarcinoma of the prostate.",
+        "FDG PET is covered for prostate cancer for subsequent treatment strategy, meaning after initial anti-cancer therapy is finished.",
+        "Up to three FDG PET scans are nationally covered to guide subsequent treatment after initial therapy. Coverage of more than three is decided by the local Medicare Administrative Contractor.",
+        "This FDG PET coverage applies to claims with dates of service on or after June 11, 2013.",
+        "Coverage for PET uses that are not included in an NCD under section 220.6 is decided by the Medicare Administrative Contractors."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-220.6.17#indications_limitations-0",
+          "quote": "CMS continues to nationally non-cover initial anti-tumor treatment strategy in Medicare beneficiaries who have adenocarcinoma of the prostate."
+        },
+        {
+          "chunk_id": "NCD-220.6.17#indications_limitations-1",
+          "quote": "Three FDG PET scans are nationally covered when used to guide subsequent management of anti-tumor treatment strategy after completion of initial anti-cancer therapy."
+        },
+        {
+          "chunk_id": "NCD-220.6.17#indications_limitations-1",
+          "quote": "Coverage of more than three FDG PET scans to guide subsequent management of anti-tumor treatment strategy after completion of initial anti-cancer therapy shall be determined by the local Medicare Administrative Contractors."
+        },
+        {
+          "chunk_id": "NCD-220.6.17#indications_limitations-1",
+          "quote": "Effective for claims with dates of service on and after June 11, 2013, the chart below summarizes national FDG PET coverage for oncologic conditions:"
+        },
+        {
+          "chunk_id": "NCD-220.6#indications_limitations-0",
+          "quote": "In the absence of an NCD, coverage determinations for all oncologic and non-oncologic uses of PET that are not included in another NCD under section 220.6 will be made by the Medicare Administrative Contractors under section 1862(a)(1)(A) of the Social Security Act."
+        }
+      ],
+      "context_chunks": [
+        "NCD-220.6.17#indications_limitations-0",
+        "NCD-210.1#indications_limitations-0",
+        "NCD-220.6.17#indications_limitations-1",
+        "NCD-220.6#item_service_description-0",
+        "NCD-220.6.13#item_service_description-0",
+        "NCD-220.6#indications_limitations-0",
+        "NCD-220.6.13#indications_limitations-3",
+        "NCD-220.6.13#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "220.6",
+        "220.6.17"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 11716,
+      "cost_usd": 0.047444,
+      "served_by": "claude-opus-5-5",
+      "request_id": "644d70403cd5"
+    },
+    {
+      "id": "q050",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "220.6.17"
+      ],
+      "supported": true,
+      "answer": "After you finish your initial cancer treatment, Medicare nationally covers three FDG PET scans to guide your further treatment, and lymphoma is listed as covered for this follow-up use. If you need more than three of these scans, your local Medicare Administrative Contractor decides whether the extra scans are covered.",
+      "conditions": [
+        "Applies to FDG PET scans used to guide subsequent management of anti-tumor treatment after completion of initial anti-cancer therapy.",
+        "Three scans are nationally covered; coverage of more than three is decided by the local Medicare Administrative Contractor.",
+        "Lymphoma is marked as covered for subsequent treatment strategy for claims with dates of service on and after June 11, 2013."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-220.6.17#indications_limitations-1",
+          "quote": "Three FDG PET scans are nationally covered when used to guide subsequent management of anti-tumor treatment strategy after completion of initial anti-cancer therapy."
+        },
+        {
+          "chunk_id": "NCD-220.6.17#indications_limitations-1",
+          "quote": "Coverage of more than three FDG PET scans to guide subsequent management of anti-tumor treatment strategy after completion of initial anti-cancer therapy shall be determined by the local Medicare Administrative Contractors."
+        },
+        {
+          "chunk_id": "NCD-220.6.17#indications_limitations-1",
+          "quote": "Effective for claims with dates of service on and after June 11, 2013, the chart below summarizes national FDG PET coverage for oncologic conditions:"
+        },
+        {
+          "chunk_id": "NCD-220.6.17#indications_limitations-1",
+          "quote": "Lymphoma\nCover\nCover"
+        }
+      ],
+      "context_chunks": [
+        "NCD-220.6.17#indications_limitations-1",
+        "NCD-220.6.8#indications_limitations-0",
+        "NCD-220.6#item_service_description-0",
+        "NCD-210.3#indications_limitations-1",
+        "NCD-220.6.17#indications_limitations-0",
+        "NCD-220.6#indications_limitations-0",
+        "NCD-210.3#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "220.6.17"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 5282,
+      "cost_usd": 0.031044,
+      "served_by": "claude-opus-5-5",
+      "request_id": "75f4447db6ae"
+    },
+    {
+      "id": "q051",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "190.21"
+      ],
+      "supported": true,
+      "answer": "For a patient whose diabetes is controlled, Medicare's national policy does not consider glycated hemoglobin (A1c) testing reasonable and necessary more often than every three months. More frequent testing can be appropriate in certain situations, such as when the diabetes regimen has been changed or control has worsened, but medical necessity documentation must support it.",
+      "conditions": [
+        "For a controlled diabetic patient, A1c testing is limited to no more often than every three months.",
+        "Testing every 1-2 months may be appropriate if the diabetes regimen was changed to improve control, or if events like major surgery or glucocorticoid therapy may have disrupted previously good control.",
+        "Testing more often than the guidelines allow must be supported by medical necessity documentation."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-190.21#indications_limitations-0",
+          "quote": "It is not considered reasonable and necessary to perform glycated hemoglobin tests more often than every three months on a controlled diabetic patient to determine whether the patient's metabolic control has been on average within the target range."
+        },
+        {
+          "chunk_id": "NCD-190.21#item_service_description-1",
+          "quote": "More frequent assessments, every 1-2 months, may be appropriate in the patient whose diabetes regimen has been altered to improve control or in whom evidence is present that intercurrent events may have altered a previously satisfactory level of control (for example, post-major surgery or as a result of glucocorticoid therapy)."
+        },
+        {
+          "chunk_id": "NCD-190.21#indications_limitations-0",
+          "quote": "The above Description Section provides the clinical basis for those situations in which testing more frequently than four times per annum is indicated, and medical necessity documentation must support such testing in excess of the above guidelines."
+        }
+      ],
+      "context_chunks": [
+        "NCD-190.20#indications_limitations-1",
+        "NCD-190.21#indications_limitations-0",
+        "NCD-190.21#item_service_description-1",
+        "NCD-280.14#indications_limitations-1",
+        "NCD-70.2.1#indications_limitations-1",
+        "NCD-190.20#indications_limitations-0",
+        "NCD-280.14#indications_limitations-0",
+        "NCD-70.2.1#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "190.21"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 5494,
+      "cost_usd": 0.032796,
+      "served_by": "claude-opus-5-5",
+      "request_id": "962eea0fa919"
+    },
+    {
+      "id": "q052",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "190.23"
+      ],
+      "supported": true,
+      "answer": "For someone on cholesterol-lowering medication, Medicare's lipid testing policy says a full lipid panel once a year is usually adequate. During the first year of drug therapy, any one part of the panel or a measured LDL may be covered up to six times, and once treatment goals are reached, LDL or total cholesterol may be measured three times a year. More frequent testing may be justified if levels are markedly high or the medication is changed because it isn't working well enough.",
+      "conditions": [
+        "A full lipid panel once a year is usually adequate when monitoring long-term drug therapy.",
+        "Between yearly panels, a total cholesterol or measured LDL test should be enough for interim visits if the patient does not have high triglycerides.",
+        "In the first year of therapy, any one component of the panel or a measured LDL may be covered up to six times.",
+        "After treatment goals are achieved, LDL or total cholesterol may be measured three times a year.",
+        "More frequent testing may be indicated for marked elevations or when therapy is changed due to inadequate response.",
+        "Triglycerides may be tested if they are also elevated or if the patient takes drugs that can raise triglyceride levels."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-190.23#indications_limitations-1",
+          "quote": "A lipid panel at a yearly interval will usually be adequate while measurement of the serum total cholesterol or a measured LDL should suffice for interim visits if the patient does not have hypertriglyceridemia."
+        },
+        {
+          "chunk_id": "NCD-190.23#indications_limitations-1",
+          "quote": "Any one component of the panel or a measured LDL may be reasonable and necessary up to six times the first year for monitoring dietary or pharmacologic therapy."
+        },
+        {
+          "chunk_id": "NCD-190.23#indications_limitations-1",
+          "quote": "The LDL cholesterol or total cholesterol may be measured three times yearly after treatment goals have been achieved."
+        },
+        {
+          "chunk_id": "NCD-190.23#indications_limitations-1",
+          "quote": "More frequent total cholesterol HDL cholesterol, LDL cholesterol and triglyceride testing may be indicated for marked elevations or for changes to anti-lipid therapy due to inadequate initial patient response to dietary or pharmacologic therapy."
+        },
+        {
+          "chunk_id": "NCD-190.23#indications_limitations-0",
+          "quote": "Triglycerides may be obtained if this lipid fraction is also elevated or if the patient is put on drugs (for example, thiazide diuretics, beta blockers, estrogens, glucocorticoids, and tamoxifen) which may raise the triglyceride level."
+        }
+      ],
+      "context_chunks": [
+        "NCD-190.20#indications_limitations-1",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-190.23#indications_limitations-3",
+        "NCD-190.23#indications_limitations-1",
+        "NCD-210.2.1#item_service_description-0",
+        "NCD-190.20#indications_limitations-0",
+        "NCD-190.23#indications_limitations-0",
+        "NCD-210.2.1#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "190.23"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 7939,
+      "cost_usd": 0.038416,
+      "served_by": "claude-opus-5-5",
+      "request_id": "54638e675336"
+    },
+    {
+      "id": "q053",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "190.22"
+      ],
+      "supported": true,
+      "answer": "For patients whose thyroid condition is clinically stable, Medicare's national policy says thyroid testing may be covered up to two times a year. More frequent testing may be reasonable if your thyroid therapy is changed or if you show signs or symptoms of an overactive or underactive thyroid. Follow-up testing can be medically necessary for patients on long-term thyroid drug therapy.",
+      "conditions": [
+        "Up to two thyroid tests per year for clinically stable patients.",
+        "More frequent testing may be covered if thyroid therapy has been altered.",
+        "More frequent testing may be covered if signs or symptoms of hyperthyroidism or hypothyroidism are noted.",
+        "Follow-up thyroid testing may be medically necessary for patients on long-term thyroid drug therapy."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-190.22#indications_limitations-1",
+          "quote": "Testing may be covered up to two times a year in clinically stable patients"
+        },
+        {
+          "chunk_id": "NCD-190.22#indications_limitations-1",
+          "quote": "more frequent testing may be reasonable and necessary for patients whose thyroid therapy has been altered or in whom symptoms or signs of hyperthyroidism or hypothyroidism are noted."
+        },
+        {
+          "chunk_id": "NCD-190.22#indications_limitations-0",
+          "quote": "It may be medically necessary to do follow-up thyroid testing in patients with a personal history of malignant neoplasm of the endocrine system and in patients on long-term thyroid drug therapy."
+        }
+      ],
+      "context_chunks": [
+        "NCD-190.22#indications_limitations-1",
+        "NCD-190.17#indications_limitations-2",
+        "NCD-190.20#indications_limitations-1",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-190.22#indications_limitations-0",
+        "NCD-190.17#indications_limitations-0",
+        "NCD-190.20#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "190.22"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 4743,
+      "cost_usd": 0.028684,
+      "served_by": "claude-opus-5-5",
+      "request_id": "6893640463ea"
+    },
+    {
+      "id": "q054",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "190.31"
+      ],
+      "supported": true,
+      "answer": "The provided Medicare policy covers a screening PSA blood test once every 12 months for men age 50 and older, when ordered by your doctor or another qualified practitioner who knows your condition. These excerpts address only screening PSA tests. They don't say how a PSA ordered because of symptoms like getting up at night to urinate is handled, so a reviewer should confirm that separately.",
+      "conditions": [
+        "Screening PSA is covered for men who have reached age 50.",
+        "Covered once every 12 months: at least 11 months must have passed after the month of the last Medicare-covered screening PSA.",
+        "Must be ordered by the beneficiary's physician, physician assistant, nurse practitioner, clinical nurse specialist, or certified nurse midwife.",
+        "The ordering practitioner must be fully knowledgeable about the beneficiary's medical condition and responsible for using the results in managing the beneficiary's care."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-210.1#indications_limitations-0",
+          "quote": "Screening prostate specific antigen blood test"
+        },
+        {
+          "chunk_id": "NCD-210.1#indications_limitations-2",
+          "quote": "Screening prostate specific antigen tests are covered at a frequency of once every 12 months for men who have attained age 50 (at least 11 months have passed following the month in which the last Medicare-covered screening prostate specific antigen test was performed)."
+        },
+        {
+          "chunk_id": "NCD-210.1#indications_limitations-2",
+          "quote": "This screening must be ordered by the beneficiary's physician or by the beneficiary's physician assistant, nurse practitioner, clinical nurse specialist, or certified nurse midwife"
+        },
+        {
+          "chunk_id": "NCD-210.1#indications_limitations-2",
+          "quote": "who is fully knowledgeable about the beneficiary's medical condition, and who would be responsible for using the results of any examination (test) performed in the overall management of the beneficiary's specific medical problem."
+        }
+      ],
+      "context_chunks": [
+        "NCD-210.1#indications_limitations-2",
+        "NCD-210.3#indications_limitations-1",
+        "NCD-240.4.1#indications_limitations-0",
+        "NCD-190.23#indications_limitations-2",
+        "NCD-190.12#indications_limitations-2",
+        "NCD-210.1#indications_limitations-0",
+        "NCD-210.3#indications_limitations-0",
+        "NCD-190.23#indications_limitations-0",
+        "NCD-190.12#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "210.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 10801,
+      "cost_usd": 0.0476,
+      "served_by": "claude-opus-5-5",
+      "request_id": "a938b420959f"
+    },
+    {
+      "id": "q055",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "190.26"
+      ],
+      "supported": true,
+      "answer": "Under the national policy, CEA blood tests after surgery for colorectal cancer are generally not indicated more often than once every two months. More frequent testing may be appropriate when there is a significant change from a prior CEA level or a significant change in the patient's status that could mean the cancer is progressing or coming back. CEA follow-up is considered medically necessary at treatment decision-making points.",
+      "conditions": [
+        "Generally no more than once every two months after surgical treatment for colorectal cancer.",
+        "More frequent testing may be proper if there has been a significant change from a prior CEA level.",
+        "More frequent testing may be proper if a significant change in the patient's status could reflect disease progression or recurrence.",
+        "CEA for colorectal cancer follow-up is medically necessary only at treatment decision-making points.",
+        "In general, a single tumor marker should be enough for follow-up."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-190.26#indications_limitations-1",
+          "quote": "Serum CEA determinations are generally not indicated more frequently than once per chemotherapy treatment cycle for patients with metastatic solid tumors which express CEA or every two months post-surgical treatment for patients who have had colorectal carcinoma."
+        },
+        {
+          "chunk_id": "NCD-190.26#indications_limitations-1",
+          "quote": "However, it may be proper to order the test more frequently in certain situations, for example, when there has been a significant change from prior CEA level or a significant change in patient status which could reflect disease progression or recurrence."
+        },
+        {
+          "chunk_id": "NCD-190.26#indications_limitations-0",
+          "quote": "It would however only be medically necessary at treatment decision-making points."
+        },
+        {
+          "chunk_id": "NCD-190.26#indications_limitations-0",
+          "quote": "In general, a single tumor marker will suffice in following patients with colorectal carcinoma or other malignancies that express such tumor markers."
+        }
+      ],
+      "context_chunks": [
+        "NCD-190.26#indications_limitations-1",
+        "NCD-210.3#indications_limitations-1",
+        "NCD-210.1#indications_limitations-2",
+        "NCD-210.2.1#item_service_description-0",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-190.26#indications_limitations-0",
+        "NCD-210.3#indications_limitations-0",
+        "NCD-210.1#indications_limitations-0",
+        "NCD-210.2.1#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "190.26"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 5891,
+      "cost_usd": 0.033792,
+      "served_by": "claude-opus-5-5",
+      "request_id": "f04fda3365dc"
+    },
+    {
+      "id": "q056",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "190.6"
+      ],
+      "supported": true,
+      "answer": "No. Medicare does not cover hair analysis to detect mineral traces as an aid in diagnosing disease. The policy says hair analysis cannot be correlated to the chemical state of the whole body, so it is not considered reasonable and necessary.",
+      "conditions": [
+        "Hair analysis for mineral traces is not covered for diagnosing human disease; this national policy has been in effect since 08/01/1978."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-190.6#indications_limitations-0",
+          "quote": "Hair analysis to detect mineral traces as an aid in diagnosing human disease is not a covered service under Medicare."
+        },
+        {
+          "chunk_id": "NCD-190.6#indications_limitations-0",
+          "quote": "The correlation of hair analysis to the chemical state of the whole body is not possible at this time, and therefore this diagnostic procedure cannot be considered to be reasonable and necessary under §1862(a)(1) of the Act."
+        }
+      ],
+      "context_chunks": [
+        "NCD-190.6#indications_limitations-0",
+        "NCD-150.3#indications_limitations-0",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-150.3#item_service_description-0",
+        "NCD-190.23#indications_limitations-2",
+        "NCD-190.23#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "190.6"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 3840,
+      "cost_usd": 0.021716,
+      "served_by": "claude-opus-5-5",
+      "request_id": "8d97b3ff7f25"
+    },
+    {
+      "id": "q057",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "190.34"
+      ],
+      "supported": true,
+      "answer": "For people who take non-steroidal anti-inflammatory drugs (NSAIDs) such as ibuprofen and have a history of stomach or intestinal bleeding but no current symptoms, Medicare's policy says a stool blood test is generally appropriate no more than once every three months. Separately, if the test is purely for colorectal cancer screening, Medicare covers one screening stool blood test every 12 months for people 45 and older, with a written order from the attending physician.",
+      "conditions": [
+        "Applies to patients taking non-steroidal anti-inflammatory drugs who have a history of gastrointestinal bleeding and no other signs, symptoms, or complaints of gastrointestinal blood loss.",
+        "For these patients, testing is generally appropriate no more than once every three months.",
+        "One test is reported for up to three separate stool specimens.",
+        "A colorectal cancer screening stool blood test is covered once every 12 months, meaning at least 11 months must pass after the month of the last covered screening test.",
+        "Screening stool blood tests are for beneficiaries aged 45 and older.",
+        "Screening stool blood tests require a written order from the beneficiary's attending physician."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-190.34#indications_limitations-0",
+          "quote": "In patients who are taking non-steroidal anti-inflammatory drugs and have a history of gastrointestinal bleeding but no other signs, symptoms, or complaints associated with gastrointestinal blood loss, testing for occult blood may generally be appropriate no more than once every three months."
+        },
+        {
+          "chunk_id": "NCD-190.34#indications_limitations-0",
+          "quote": "The FOBT is reported once for the testing of up to three separate specimens (comprising either one or two tests per specimen)."
+        },
+        {
+          "chunk_id": "NCD-210.3#indications_limitations-1",
+          "quote": "Medicare covers one screening FOBT per annum for the early detection of colorectal cancer."
+        },
+        {
+          "chunk_id": "NCD-210.3#indications_limitations-1",
+          "quote": "at least 11 months have passed following the month in which the last covered screening FOBT was performed, for beneficiaries aged 45 years and older"
+        },
+        {
+          "chunk_id": "NCD-210.3#indications_limitations-1",
+          "quote": "This screening requires a written order from the beneficiary’s attending physician"
+        }
+      ],
+      "context_chunks": [
+        "NCD-210.3#indications_limitations-1",
+        "NCD-100.10#indications_limitations-0",
+        "NCD-190.34#indications_limitations-0",
+        "NCD-100.3#indications_limitations-0",
+        "NCD-190.20#indications_limitations-1",
+        "NCD-210.3#indications_limitations-0",
+        "NCD-190.20#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "190.34",
+        "210.3"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 10147,
+      "cost_usd": 0.041016,
+      "served_by": "claude-opus-5-5",
+      "request_id": "f8102018d57c"
+    },
+    {
+      "id": "q058",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "190.18"
+      ],
+      "supported": true,
+      "answer": "Medicare's national policy on serum iron studies lists a low mean corpuscular volume (MCV), meaning small red blood cells, on a blood count as an example that may support iron testing for iron deficiency. The tests named are ferritin, iron, and either iron binding capacity or transferrin. The policy says these findings 'may support' the tests, so coverage is not automatic and a reviewer still checks medical need.",
+      "conditions": [
+        "The iron tests named are ferritin, iron, and either iron binding capacity or transferrin, used to help diagnose iron deficiency, anemia, or iron overload.",
+        "A decreased MCV (small red cells) on a blood count is listed as an example finding that may support iron studies for evaluating iron deficiency.",
+        "Low or normal MCV together with low hemoglobin/hematocrit or a high red cell distribution width (RDW) are also listed as supporting findings.",
+        "The listed findings are examples that 'may support' testing; they do not guarantee coverage."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-190.18#indications_limitations-0",
+          "quote": "Ferritin, iron and either iron binding capacity or transferrin are useful in the differential diagnosis of iron deficiency, anemia, and for iron overload conditions."
+        },
+        {
+          "chunk_id": "NCD-190.18#indications_limitations-0",
+          "quote": "The following presentations are examples that may support the use of these studies for evaluating iron deficiency:"
+        },
+        {
+          "chunk_id": "NCD-190.18#indications_limitations-0",
+          "quote": "certain abnormal blood count values (i.e., decreased mean corpuscular volume (MCV), decreased hemoglobin/hematocrit when the MCV is low or normal, or increased red cell distribution width (RDW) and low or normal MCV)"
+        }
+      ],
+      "context_chunks": [
+        "NCD-300.1#indications_limitations-0",
+        "NCD-110.7#indications_limitations-1",
+        "NCD-190.18#indications_limitations-0",
+        "NCD-110.10#indications_limitations-0",
+        "NCD-190.15#indications_limitations-1",
+        "NCD-110.7#indications_limitations-0",
+        "NCD-190.15#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "190.18"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 8647,
+      "cost_usd": 0.037408,
+      "served_by": "claude-opus-5-5",
+      "request_id": "010dcac0a494"
+    },
+    {
+      "id": "q059",
+      "category": "unanswerable",
+      "phrasing": "plain",
+      "gold": [],
+      "supported": false,
+      "answer": "The national coverage determination excerpts provided don't address vitamin D blood testing, so they can't answer whether Medicare will pay for it. Check whether a local coverage determination from your Medicare Administrative Contractor applies, or ask a reviewer to locate the relevant policy.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-300.1#indications_limitations-0",
+        "NCD-110.7#indications_limitations-1",
+        "NCD-210.1#indications_limitations-0",
+        "NCD-160.16#indications_limitations-0",
+        "NCD-190.23#indications_limitations-2",
+        "NCD-110.7#indications_limitations-0",
+        "NCD-190.23#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 2227,
+      "cost_usd": 0.020836,
+      "served_by": "claude-opus-5-5",
+      "request_id": "0b532d3bc3f7"
+    },
+    {
+      "id": "q060",
+      "category": "unanswerable",
+      "phrasing": "plain",
+      "gold": [],
+      "supported": false,
+      "answer": "The national coverage determinations provided don't address ancestry DNA testing. The genetic testing excerpts cover only things like next generation sequencing for cancer patients and cytogenetic studies for specific medical conditions, not ancestry testing. Check with the Medicare Administrative Contractor or the beneficiary's plan documents for more information.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-300.1#indications_limitations-0",
+        "NCD-190.3#indications_limitations-0",
+        "NCD-90.2#indications_limitations-2",
+        "NCD-210.1#indications_limitations-0",
+        "NCD-210.3#indications_limitations-1",
+        "NCD-90.2#indications_limitations-0",
+        "NCD-210.3#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 2111,
+      "cost_usd": 0.02148,
+      "served_by": "claude-opus-5-5",
+      "request_id": "a2e19f4b59b1"
+    }
+  ]
+}

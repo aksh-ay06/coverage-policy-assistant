@@ -18,6 +18,8 @@ def main(argv: list[str] | None = None) -> None:
     ing.add_argument("--force", action="store_true")
     ch = sub.add_parser("chunk", help="build data/processed/chunks.jsonl")
     ch.add_argument("--max-chars", type=int, default=1500)
+    ch.add_argument("--entries", choices=["none", "reference", "bullets"], default="reference",
+                    help="extra chunks per list entry (see chunking.chunk_document)")
     s = sub.add_parser("search", help="search chunks (bm25, dense or hybrid)")
     s.add_argument("question")
     s.add_argument("-k", type=int, default=5)
@@ -42,7 +44,7 @@ def main(argv: list[str] | None = None) -> None:
         from .chunking import chunk_all, write_chunks
         from .ingest import load_raw
 
-        chunks = chunk_all(load_raw(RAW_DIR), args.max_chars)
+        chunks = chunk_all(load_raw(RAW_DIR), args.max_chars, args.entries)
         write_chunks(chunks, CHUNKS)
         print(f"wrote {len(chunks)} chunks to {CHUNKS}")
     elif args.cmd == "search":

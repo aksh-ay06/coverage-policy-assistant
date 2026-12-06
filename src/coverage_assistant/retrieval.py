@@ -18,8 +18,21 @@ _STOP = frozenset(
 )
 
 
-def tokenize(text: str) -> list[str]:
-    return [t for t in _TOKEN.findall(text.lower()) if t not in _STOP]
+def _stem(t: str) -> str:
+    """Plural stripping only: 'humidifiers' -> 'humidifier', 'lifts' -> 'lift', 'therapies' -> 'therapy'.
+    Leaves words ending in 'ss', short words and numbers alone. Crude ('glasses' -> 'glasse', so it
+    won't match 'glass'), but queries and documents are stemmed the same way. Without it BM25 could not
+    match 'humidifier' to the DME row 'Humidifiers' (q043) or 'lift' to 'Patient Lifts' (q045)."""
+    if len(t) > 3 and t.endswith("s") and not t.endswith("ss") and not t[0].isdigit():
+        if t.endswith("ies") and len(t) > 4:
+            return t[:-3] + "y"
+        return t[:-1]
+    return t
+
+
+def tokenize(text: str, stem: bool = True) -> list[str]:
+    toks = [t for t in _TOKEN.findall(text.lower()) if t not in _STOP]
+    return [_stem(t) for t in toks] if stem else toks
 
 
 @dataclass

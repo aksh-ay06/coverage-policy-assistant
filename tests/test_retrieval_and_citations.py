@@ -62,3 +62,12 @@ def test_supported_answer_without_citations_is_caught():
 
 def test_refusal_needs_no_citations():
     assert validate_citations(Answer(supported=False, answer="Not addressed by NCDs."), []) == []
+
+
+def test_tokenizer_strips_plurals_only():
+    from coverage_assistant.retrieval import tokenize
+
+    assert tokenize("Humidifiers and Patient Lifts") == ["humidifier", "patient", "lift"]
+    assert tokenize("therapies class 240.4") == ["therapy", "class", "240.4"]  # -ies -> -y; "ss" and numbers untouched
+    assert tokenize("glasses") == tokenize("Glasses")  # crude ("glasse"), but query and documents stem alike
+    assert tokenize("Lifts", stem=False) == ["lifts"]

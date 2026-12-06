@@ -33,6 +33,8 @@ lacks one (see [DECISIONS.md](DECISIONS.md)).
 | **Top 5 + rules expansion** | **0.939** | 1.00 | 1.00 | 1.00 | 0 | 7.4 s / 15.1 s | $0.034 |
 | Reranked top 5 + rules expansion | 0.970 | 0.857 | 1.00 | 1.00 | 0 | 8.3 s / 16.2 s | $0.035 |
 | **Reranked + opening rules chunk + prompt `answer-v2`** | **1.00** | **1.00** | 1.00 | 1.00 | 0 | 8.9 s / 14.7 s | $0.037 |
+| Same + DME-list row chunks, **60 questions** (adds list-style and lab questions) | 0.941 | 1.00 | 1.00 | 0.979 | 0 | 7.0 s / 15.1 s | $0.035 |
+| **+ list-row cap and BM25 plural stripping, 60 questions** | **0.980** | 1.00 | 1.00 | 0.98 | 0 | 7.7 s / 15.8 s | $0.035 |
 
 Result files: [top 5](evals/results/2026-12-05-answer-answer-v1-top-k-claude-opus-5-5-medium-n40.json),
 [rules expansion](evals/results/2026-12-05-answer-answer-v1-rules-claude-opus-5-5-medium-n40.json).
@@ -155,7 +157,9 @@ uv run python evals/run_answer_eval.py --context top-k    # paid: without rules 
 uv run python evals/run_answer_eval.py --questions heldout.jsonl   # paid: held-out set (run once, after label review)
 ```
 
-Eval questions are in [`evals/questions.jsonl`](evals/questions.jsonl): 40 questions, 30 of them in plain wording.
+Eval questions are in [`evals/questions.jsonl`](evals/questions.jsonl): 60 training questions, 48 of them in plain wording.
+q041–q060 target list-style NCDs (the DME reference list, obsolete tests, the PET oncology table) and
+lab tests, the two weaknesses the held-out run exposed. Answer-eval results above cover q001–q040.
 
 - `category`:
   - `answerable`, `conditions`, `multi_ncd`
@@ -172,7 +176,7 @@ With `--fixture`, the eval only scores questions whose gold policies are among t
 ```
 src/coverage_assistant/
   ingest.py      CMS API client, HTML cleaning (fields arrive double-escaped)
-  chunking.py    section-aware chunks with NCD ID, version, section, effective date
+  chunking.py    section-aware chunks with NCD ID, version, section, effective date, plus one chunk per DME-list row
   retrieval.py   BM25 (written from scratch), dense, RRF hybrid and cross-encoder reranking retrievers, all with the same search(query, k)
   context.py     context assembly: top-k chunks plus each retrieved NCD's opening and best-ranked rules chunks
   embeddings.py  local sentence-transformers embedder and an embedding cache keyed by the chunk texts
@@ -203,7 +207,12 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] Answer eval of both fixes with the reranker: 40/40 (training score)
 - [x] Held-out eval set drafted: [`evals/heldout.jsonl`](evals/heldout.jsonl), 36 questions from 30 NCDs sampled with a fixed seed, labels reviewed
 - [x] Held-out run: answered 0.931, refused 1.00, citations 1.00 (reranker slightly worse than hybrid on retrieval)
-- [ ] New training questions for list-shaped NCDs and lab tests; revisit the default retriever; fresh held-out set
+- [x] 20 training questions for list-style NCDs and lab tests (retrieval: lists R@5 0.80 for both retrievers; labs hybrid 1.00, rerank 0.875)
+- [x] One chunk per row of the DME reference list: list-style questions R@5 0.80 → 1.00 (both retrievers); retrieval-only
+- [x] Answer eval on all 60 training questions with the new chunks: answered 0.941 (48/51), refused 9/9; list rows still retrieved imprecisely, hospital-bed question crowded out
+- [x] Row-level gold labels for list questions, a cap of one list row per NCD in the top 5, and plural stripping in BM25: list rows in context 0.60 → 0.80; retrieval-only
+- [x] Answer eval with these changes: answered 0.980 (50/51), refused 9/9; open: patient lift (q045), PSA dropped by the reranker (q054)
+- [ ] Revisit the default retriever; fresh held-out set
 - [x] Default retriever: hybrid + cross-encoder rerank
 - [ ] Faithfulness judge (an LLM grading answers), checked against hand labels
 - [ ] FastAPI + Docker, and a demo GIF

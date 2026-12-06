@@ -64,3 +64,22 @@ def test_context_is_at_most_3k():
     r = ListRetriever([BG_A, BG_C, RULES_B0, RULES_A1, RULES_A0])
     ctx = build_context(r, "q", k=3, mode="rules", rules=rules_index(ALL))
     assert len(ctx) <= 9 and len({h.chunk.chunk_id for h in ctx}) == len(ctx)
+
+
+def _entry(ncd: str, i: int) -> Chunk:
+    return Chunk(chunk_id=f"NCD-{ncd}#indications_limitations-entry-{i}", ncd_id=ncd, document_id=1, document_version=1,
+                 title=f"NCD {ncd}", section="indications_limitations", effective_date=None, text=f"Row {i}\nDeny")
+
+
+def test_select_top_caps_list_rows_per_ncd():
+    from coverage_assistant.context import select_top
+
+    ranked = [Hit(_entry("L", 0), 1.0), Hit(_entry("L", 1), 0.9), Hit(_entry("L", 2), 0.8), Hit(BG_A, 0.7), Hit(RULES_B0, 0.6)]
+    assert ids(select_top(ranked, 3, max_entries_per_ncd=2)) == [_entry("L", 0).chunk_id, _entry("L", 1).chunk_id, BG_A.chunk_id]
+    assert ids(select_top(ranked, 3, max_entries_per_ncd=None)) == ids(ranked[:3])
+
+
+def test_list_ncd_gets_no_opening_chunk():
+    rows = rules_index(ALL + [_entry("A", 0)])
+    top = [Hit(_entry("A", 0), 1.0)]
+    assert ids(expand_with_rules(top, top, rows)) == [_entry("A", 0).chunk_id]  # A0 (first rows) not added

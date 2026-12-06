@@ -24,6 +24,31 @@ from .schemas import Chunk
 
 RULES_SECTION = "indications_limitations"
 MODES = ("top-k", "rules")
+# At most this many list-row chunks (chunk ids with "-entry-") per NCD in the top k. The DME
+# reference list has 131 rows; uncapped, its rows crowded other NCDs out (q013, hospital bed).
+# Sweep on 51 training questions: caps 3 and 2 fix q013 for hybrid only, 1 fixes it for both.
+DEFAULT_MAX_ENTRIES = 1
+
+
+def is_entry(c: Chunk) -> bool:
+    return "-entry-" in c.chunk_id
+
+
+def select_top(ranked: list[Hit], k: int, max_entries_per_ncd: int | None = DEFAULT_MAX_ENTRIES) -> list[Hit]:
+    """First k hits of a ranking, skipping list-row chunks beyond the per-NCD cap (None = no cap)."""
+    if max_entries_per_ncd is None:
+        return ranked[:k]
+    out: list[Hit] = []
+    rows: dict[str, int] = {}
+    for h in ranked:
+        if is_entry(h.chunk):
+            if rows.get(h.chunk.ncd_id, 0) >= max_entries_per_ncd:
+                continue
+            rows[h.chunk.ncd_id] = rows.get(h.chunk.ncd_id, 0) + 1
+        out.append(h)
+        if len(out) == k:
+            break
+    return out
 
 
 def rules_index(chunks: list[Chunk]) -> dict[str, list[Chunk]]:
@@ -46,9 +71,10 @@ def expand_with_rules(top: list[Hit], pool: list[Hit], rules: dict[str, list[Chu
             context.append(Hit(c, 0.0))
             have.add(c.chunk_id)
 
+    list_ncds = {h.chunk.ncd_id for h in top if is_entry(h.chunk)}
     for ncd in dict.fromkeys(h.chunk.ncd_id for h in top):  # rank order, de-duplicated
-        if ncd not in rules:
-            continue
+        if ncd not in rules or ncd in list_ncds:
+            continue  # a list NCD's opening chunk is just its first rows, not its criteria
         if ncd not in covered:
             ranked = next((h.chunk for h in pool if h.chunk.ncd_id == ncd and h.chunk.section == RULES_SECTION), None)
             if ranked is not None:
@@ -57,8 +83,17 @@ def expand_with_rules(top: list[Hit], pool: list[Hit], rules: dict[str, list[Chu
     return context
 
 
-def build_context(retriever, query: str, k: int, mode: str = "rules", rules: dict[str, list[Chunk]] | None = None, pool: int = 50) -> list[Hit]:
-    """The chunks the model sees. mode 'top-k' is the old behaviour; 'rules' adds rules sections."""
+def build_context(
+    retriever,
+    query: str,
+    k: int,
+    mode: str = "rules",
+    rules: dict[str, list[Chunk]] | None = None,
+    pool: int = 50,
+    max_entries_per_ncd: int | None = DEFAULT_MAX_ENTRIES,
+) -> list[Hit]:
+    """The chunks the model sees. mode 'top-k' is the old behaviour; 'rules' adds rules sections.
+    In 'rules' mode the top k is taken with the list-row cap (select_top)."""
     if mode == "top-k":
         return retriever.search(query, k)
     if mode != "rules":
@@ -66,4 +101,4 @@ def build_context(retriever, query: str, k: int, mode: str = "rules", rules: dic
     if rules is None:
         raise ValueError("rules mode needs rules_index(chunks)")
     ranked = retriever.search(query, max(pool, k))
-    return expand_with_rules(ranked[:k], ranked, rules)
+    return expand_with_rules(select_top(ranked, k, max_entries_per_ncd), ranked, rules)

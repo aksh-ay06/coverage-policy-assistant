@@ -41,3 +41,6 @@ class EvalQuestion(BaseModel):
     phrasing: str = "policy"
     gold_ncd_ids: list[str] = Field(default_factory=list)  # empty for unanswerable
     gold_answer_notes: str = ""
+    # For questions answered by one row of a reference list (the DME list, 280.1): the row's item
+    # name, exactly as it appears on the row's first line. Scored at row level, not NCD level.
+    gold_rows: list[str] = Field(default_factory=list)

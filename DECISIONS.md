@@ -278,6 +278,94 @@ yourself, and rewrite it in your own words when you do. Interviewers will ask wh
   need a chunking or retrieval change either way (for example, one chunk per list entry with the
   NCD title prepended).
 
+## 2026-12-06: One extra chunk per row of the DME reference list (proposed, retrieval-only evidence)
+
+- **Problem:** in the 16,000-character DME reference list (280.1), each item is two lines inside a
+  1,500-character chunk of 15–20 other items, so neither retriever finds it. Both missed q044
+  (percussor) and q045 (patient lift), and the held-out run missed the bedside commode the same way.
+- **Change:** `chunking.py` adds entry chunks after the normal section chunks. Three modes, set by
+  `coverage chunk --entries`:
+  - `reference` (**default**): one chunk per row of an Item/Coverage table. Only 280.1 has one:
+    131 extra chunks (1,040 → 1,171). Entry text is a verbatim span, so citations still validate.
+  - `bullets`: also one chunk per bullet in runs of 6+ short bullets, prefixed with the sentence
+    that introduces the list: 506 extra chunks across 31 NCDs.
+  - `none`: the old chunking.
+- **Evidence** (51 answerable training questions; R@5 / MRR / rules section in context):
+
+  | | Original 33 | List-style 10 | Lab tests 8 |
+  |---|---|---|---|
+  | Hybrid, no entries | 0.97 / 0.77 / 0.92 | 0.80 / 0.55 / 0.70 | 1.00 / 0.73 / 1.00 |
+  | Hybrid, reference | 0.94 / 0.76 / 0.89 | **1.00 / 0.76 / 1.00** | 1.00 / 0.73 / 1.00 |
+  | Rerank, no entries | 1.00 / 0.91 / 1.00 | 0.80 / 0.68 / 0.80 | 0.88 / 0.56 / 0.88 |
+  | Rerank, reference | 1.00 / 0.90 / 0.97 | **1.00 / 0.82 / 1.00** | 0.88 / 0.56 / 0.88 |
+  | Rerank, bullets | 1.00 / 0.90 / 0.94 | 1.00 / 0.82 / 1.00 | 0.88 / 0.58 / 0.88 |
+
+  - `reference` fixes every list-style question for both retrievers.
+  - Cost: the 131 small DME chunks now crowd some equipment questions. q013 (hospital bed, 280.7)
+    keeps its NCD in the ranking but loses its rules chunk from the top 5 for both retrievers, and
+    with hybrid q029 (pulmonary rehab) drops out of the top 5.
+  - `bullets` adds nothing on lists beyond `reference` and costs more on the original questions
+    (rules in context 0.94 vs. 0.97 with rerank; the opening rules chunk is in the top 5 for only
+    0.60 of questions vs. 0.71), so it stays off.
+- **Answer eval (60 training questions, default config + reference entries, $2.08,
+  [result](evals/results/2026-12-06-answer-answer-v2-rerank-rules-claude-opus-5-5-medium-n60.json)):**
+  answered-when-answerable 0.941 (48/51), refused-when-unanswerable 1.00 (9/9), citations 1.00 valid,
+  cites a gold NCD 0.979; p50 / p95 7.0 s / 15.1 s; $0.035 per question.
+  - **q013 (hospital bed) regressed:** 40/40 before, now refused. DME-list rows (mattresses, bed pans)
+    pushed the hospital-bed NCD (280.7) out, exactly the crowding the retrieval eval predicted.
+  - **q043 (room humidifier) and q045 (patient lift) refused:** the retrieval eval scored both as
+    hits because NCD 280.1 was in the context, but the rows retrieved were the wrong ones
+    (nebulizers, breathing assisters; bed lifters, cushion lift seats). For a 131-row list the NCD is
+    the wrong unit to score: each row is effectively its own policy.
+  - q044 (percussor) and the other list questions were answered from the right row.
+  - q054 (PSA for urinary symptoms) was answered from the screening-PSA NCD (210.1), and the model
+    said itself that the excerpts don't cover diagnostic PSA. Counted as answered, but it is not the
+    right answer: the reranker dropped 190.31 again.
+- **What this shows:** entry chunks help but aren't enough, and the NCD-level retrieval metric hides
+  row-level misses. **Next options:** label the gold row (chunk) for list questions and score at
+  that level; cap entry chunks per NCD in the top k to stop crowding; or prepend the item name to
+  queries' best-matching rows. Decide whether to keep `reference` as the default meanwhile.
+
+## 2026-12-06: Row-level labels, a cap of one list row per NCD, and plural stripping in BM25 (proposed)
+
+- **Row-level labels:** `gold_rows` on the 5 DME-list questions (q041–q045) names the exact row each
+  needs. The retrieval eval now reports `ctx_row`: the share of gold rows whose full text is in the
+  context. Before this change it was 0.60 (3/5) for every retriever, matching the answer eval
+  (q043 humidifier and q045 patient lift refused). The NCD-level score had said 1.00.
+- **Cap on list rows:** `context.select_top` keeps at most `DEFAULT_MAX_ENTRIES` row chunks per NCD
+  in the top k, and a list NCD no longer gets its "opening rules chunk" (that is just its first rows).
+  Sweep (rows in context unchanged at 0.60 for every cap):
+
+  | Cap | Hybrid: q013 rules in context | Rerank: q013 rules in context | Rerank: original 33 rules in context |
+  |---|---|---|---|
+  | none | no | no | 0.97 |
+  | 3 | yes | no | 0.97 |
+  | 2 | yes | no | 0.97 |
+  | **1** | yes | **yes** | **1.00** |
+
+  Default set to **1**. The cap fixes crowding, not row ranking.
+- **Plural stripping in the BM25 tokenizer (`retrieval._stem`):** the row misses were a tokenizer
+  bug. BM25 had no stemming, so "humidifier" never matched the row "Humidifiers", nor "lift" the
+  row "Patient Lifts". Plural stripping only (`-ies` → `-y`, else drop a final `s`, not `ss`).
+  Retrieval, cap 1, 51 answerable (before → after):
+  - Hybrid: MRR 0.754 → 0.782; rows in context 0.60 → 0.80; lab-test MRR 0.73 → 0.81.
+  - Rerank: MRR 0.832 → 0.842; rows in context 0.60 → 0.80; still misses PSA (q054).
+  - BM25 alone, original 33: R@5 0.82 (Dec 5, no stemming) → 0.85.
+- **Still missing:** q045 ("a lift to move my wife from her bed to a chair"). The query never says
+  "patient", and the "lift" rows for seat lifts and bed lifters rank above "Patient Lifts".
+- **Metric note:** `ctx_opening_*` now counts list questions as misses, because list NCDs skip
+  the opening chunk by design. Read it on non-list questions only.
+- **Answer eval (60 training questions, $2.10,
+  [result](evals/results/2026-12-06-answer-answer-v2-rerank-rules-claude-opus-5-5-medium-n60.json);
+  previous run kept as `...-n60-rowchunks-nocap.json`):** answered-when-answerable 0.941 → **0.980**
+  (50/51), refused-when-unanswerable 1.00 (9/9), citations 1.00 valid, cites a gold NCD 0.98;
+  p50 / p95 7.7 s / 15.8 s; $0.035 per question.
+  - Fixed: q013 (hospital bed, the crowding regression) and q043 (room humidifier, the tokenizer bug).
+  - Still refused: q045 (patient lift), as the retrieval eval predicted.
+  - Still wrong though counted as answered: q054 (PSA for urinary symptoms) is answered from the
+    screening-PSA NCD; the reranker drops the diagnostic PSA NCD (190.31). Substantively 49/51.
+  - No other question changed outcome; q014 and q015 changed which NCDs they cite.
+
 ## TODO: decisions you own next
 
 - [ ] Confirm the model after the first eval run, or try Sonnet 5.5 / Haiku 5.5 on the same questions

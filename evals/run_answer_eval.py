@@ -23,7 +23,7 @@ from pathlib import Path
 
 from coverage_assistant.answer import DEFAULT_MODEL, PRICES, PROMPT_VERSION, SYSTEM_PROMPT, answer_question, format_context
 from coverage_assistant.chunking import read_chunks
-from coverage_assistant.context import MODES, build_context, rules_index
+from coverage_assistant.context import DEFAULT_MAX_ENTRIES, MODES, build_context, rules_index
 from coverage_assistant.retrieval import RETRIEVERS, build_retriever
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,6 +68,7 @@ def main() -> None:
     p.add_argument("--model", default=DEFAULT_MODEL)
     p.add_argument("--effort", default="medium")
     p.add_argument("--context", choices=MODES, default="rules", help="top-k chunks only, or add each NCD's rules section")
+    p.add_argument("--max-entries", default=str(DEFAULT_MAX_ENTRIES), help="list-row chunks per NCD in the top k; 'none' = no cap")
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--questions", default="questions.jsonl", help="question file in evals/ (heldout.jsonl = held-out set)")
     p.add_argument("--ids", default=None, help="comma-separated question ids to run, e.g. q018,q021")
@@ -83,9 +84,10 @@ def main() -> None:
     chunks = read_chunks(ROOT / "data" / "processed" / "chunks.jsonl")
     retriever = build_retriever(args.retriever, chunks, cache_dir=ROOT / "data" / "processed")
     rules = rules_index(chunks)
+    max_entries = None if args.max_entries == "none" else int(args.max_entries)
 
     def context(question: str):
-        return build_context(retriever, question, args.k, args.context, rules)
+        return build_context(retriever, question, args.k, args.context, rules, max_entries_per_ncd=max_entries)
 
     if args.estimate:
         # ~4 characters per token for English. Output includes adaptive thinking, which varies a lot; 1,500 is a guess.
@@ -116,7 +118,7 @@ def main() -> None:
               f"attempts={r.attempts} {r.latency_ms}ms ${r.cost_usd:.4f}")
 
     summary = score(rows)
-    summary["config"] = {"retriever": args.retriever, "k": args.k, "context": args.context, "model": args.model, "effort": args.effort, "prompt_version": PROMPT_VERSION, "ids": args.ids, "questions": args.questions}
+    summary["config"] = {"retriever": args.retriever, "k": args.k, "context": args.context, "model": args.model, "effort": args.effort, "prompt_version": PROMPT_VERSION, "ids": args.ids, "questions": args.questions, "max_entries": max_entries, "n_chunks": len(chunks)}
     print(json.dumps({k: v for k, v in summary.items() if k != "config"}, indent=2))
     out = ROOT / "evals" / "results" / f"{date.today()}-{qset}answer-{PROMPT_VERSION}-{'' if args.retriever == 'hybrid' else args.retriever + '-'}{args.context}-{args.model}-{args.effort}-n{len(rows)}{'-subset' if args.ids else ''}.json"
     out.write_text(json.dumps({**summary, "per_question": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
