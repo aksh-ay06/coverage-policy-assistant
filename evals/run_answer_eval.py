@@ -9,7 +9,10 @@ Deterministic metrics (no LLM judge yet):
   - citation validity: share of supported answers whose quotes all appear verbatim (after one retry)
   - grounding: share of supported, answerable answers that cite at least one gold NCD
   - retries, downgrades, latency p50/p95, tokens and cost
-Faithfulness (does the answer say what the quotes say?) needs an LLM judge checked against hand labels: not built yet.
+  - faithfulness (on by default, --no-judge to skip): a second model (judge.py, Sonnet 5.5) splits each
+    supported answer into claims and checks each against the excerpts; the answer is faithful only if
+    every claim is supported. Checked against 30 hand labels: caught 10/10 unfaithful, 2/20 false
+    alarms on hedges (DECISIONS.md), so read flagged answers before trusting the count.
 """
 
 from __future__ import annotations
@@ -24,6 +27,7 @@ from pathlib import Path
 from coverage_assistant.answer import DEFAULT_MODEL, PRICES, PROMPT_VERSION, SYSTEM_PROMPT, answer_question, format_context
 from coverage_assistant.chunking import read_chunks
 from coverage_assistant.context import DEFAULT_MAX_ENTRIES, MODES, build_context, rules_index
+from coverage_assistant.judge import DEFAULT_JUDGE_EFFORT, DEFAULT_JUDGE_MODEL, JUDGE_PROMPT, JUDGE_PROMPT_VERSION, format_answer, judge_answer
 from coverage_assistant.retrieval import RETRIEVERS, build_retriever
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,7 +47,8 @@ def score(rows: list[dict]) -> dict:
     def share(xs, pred):
         return round(sum(1 for x in xs if pred(x)) / len(xs), 3) if xs else None
 
-    return {
+    judged = [r for r in supported if r.get("judge_faithful") is not None]
+    out = {
         "n": len(rows),
         "answered_when_answerable": share(answerable, lambda r: r["supported"]),
         "refused_when_unanswerable": share(unanswerable, lambda r: not r["supported"]),
@@ -59,6 +64,12 @@ def score(rows: list[dict]) -> dict:
         "total_cost_usd": round(sum(r["cost_usd"] for r in rows), 4),
         "cost_per_question_usd": round(sum(r["cost_usd"] for r in rows) / len(rows), 4) if rows else None,
     }
+    if any("judge_faithful" in r for r in rows):
+        out["faithful_supported"] = share(judged, lambda r: r["judge_faithful"])
+        out["judge_flagged"] = [r["id"] for r in judged if not r["judge_faithful"]]
+        out["judge_errors"] = [r["id"] for r in supported if r.get("judge_error")]
+        out["judge_cost_usd"] = round(sum(r.get("judge_cost_usd", 0.0) for r in rows), 4)
+    return out
 
 
 def main() -> None:
@@ -73,6 +84,8 @@ def main() -> None:
     p.add_argument("--questions", default="questions.jsonl", help="question file in evals/ (heldout.jsonl = held-out set)")
     p.add_argument("--ids", default=None, help="comma-separated question ids to run, e.g. q018,q021")
     p.add_argument("--estimate", action="store_true", help="print a token/cost estimate and exit (no API calls)")
+    p.add_argument("--no-judge", action="store_true", help="skip the faithfulness judge (saves about 30%% of the cost)")
+    p.add_argument("--judge-model", default=DEFAULT_JUDGE_MODEL)
     args = p.parse_args()
 
     questions = load_questions(ROOT / "evals" / args.questions)
@@ -96,6 +109,12 @@ def main() -> None:
         pin, pout = PRICES.get(args.model, (0, 0))
         print(f"{len(questions)} questions, ~{tin:,.0f} input + ~{tout:,.0f} output tokens "
               f"=> ~${(tin * pin + tout * pout) / 1e6:.2f} on {args.model} (before retries)")
+        if not args.no_judge:
+            # Upper bound: assumes every answer is supported and judged. ~600 characters of answer; ~1,200 output tokens (measured: the first judge run averaged about that).
+            jin = sum(len(JUDGE_PROMPT) + len(format_context(context(q["question"]))) + len(q["question"]) + 600 for q in questions) / 4
+            jout = 1200 * len(questions)
+            jpin, jpout = PRICES.get(args.judge_model, (0, 0))
+            print(f"judge: up to ~${(jin * jpin + jout * jpout) / 1e6:.2f} on {args.judge_model}")
         return
 
     rows = []
@@ -112,13 +131,22 @@ def main() -> None:
             "attempts": r.attempts, "problems": r.problems, "refused": r.refused, "downgraded": r.downgraded,
             "latency_ms": r.latency_ms, "cost_usd": r.cost_usd, "served_by": r.served_by, "request_id": r.request_id,
         }
+        if not args.no_judge and r.answer.supported:
+            j = judge_answer(q["question"], r.answer, hits, model=args.judge_model)
+            row.update({
+                "judge_faithful": j.faithful, "judge_error": j.error, "judge_cost_usd": j.cost_usd,
+                "judge_flagged_claims": [c.model_dump() for c in j.judgment.claims if c.verdict != "supported"] if j.judgment else [],
+            })
         rows.append(row)
         flag = "ok " if (row["supported"] == (q["category"] != "unanswerable")) else "XX "
         print(f"{flag}{q['id']} [{q['category']}] supported={row['supported']} cites={row['cited_ncds']} "
-              f"attempts={r.attempts} {r.latency_ms}ms ${r.cost_usd:.4f}")
+              f"attempts={r.attempts} {r.latency_ms}ms ${r.cost_usd:.4f}"
+              + ("" if "judge_faithful" not in row else f" faithful={row['judge_faithful']}"))
+        for c in row.get("judge_flagged_claims", []):
+            print(f"     [{c['verdict']}] {c['claim']}")
 
     summary = score(rows)
-    summary["config"] = {"retriever": args.retriever, "k": args.k, "context": args.context, "model": args.model, "effort": args.effort, "prompt_version": PROMPT_VERSION, "ids": args.ids, "questions": args.questions, "max_entries": max_entries, "n_chunks": len(chunks)}
+    summary["config"] = {"judge": None if args.no_judge else {"model": args.judge_model, "effort": DEFAULT_JUDGE_EFFORT, "prompt_version": JUDGE_PROMPT_VERSION}, "retriever": args.retriever, "k": args.k, "context": args.context, "model": args.model, "effort": args.effort, "prompt_version": PROMPT_VERSION, "ids": args.ids, "questions": args.questions, "max_entries": max_entries, "n_chunks": len(chunks)}
     print(json.dumps({k: v for k, v in summary.items() if k != "config"}, indent=2))
     out = ROOT / "evals" / "results" / f"{date.today()}-{qset}answer-{PROMPT_VERSION}-{'' if args.retriever == 'hybrid' else args.retriever + '-'}{args.context}-{args.model}-{args.effort}-n{len(rows)}{'-subset' if args.ids else ''}.json"
     out.write_text(json.dumps({**summary, "per_question": rows}, indent=2, ensure_ascii=False), encoding="utf-8")

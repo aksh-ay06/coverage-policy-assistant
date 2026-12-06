@@ -111,11 +111,13 @@ uv run python evals/run_retrieval_eval.py                  # BM25 on the full co
 uv run python evals/run_retrieval_eval.py --retriever hybrid --model BAAI/bge-small-en-v1.5
 uv run python evals/run_retrieval_eval.py --retriever rerank   # hybrid + cross-encoder over the top 20 (--rerank-pool)
 uv run python evals/run_retrieval_eval.py --fixture --no-save   # what CI runs (6 committed NCDs, no network)
-uv run python evals/run_answer_eval.py --estimate         # answer eval cost estimate, no API calls (~$1.40 for 40 questions on Opus 5.5)
+uv run python evals/run_answer_eval.py --estimate         # cost estimate, no API calls (~$2.43 answers + up to ~$1.01 judge, 60 questions)
 uv run python evals/run_answer_eval.py --limit 5          # paid: retrieve, answer and score
 uv run python evals/run_answer_eval.py --ids q029,q030    # paid: re-run specific questions
 uv run python evals/run_answer_eval.py --context top-k    # paid: without rules expansion, for comparison
 uv run python evals/run_answer_eval.py --questions heldout.jsonl   # paid: held-out set (run once, after label review)
+uv run python evals/run_answer_eval.py --no-judge         # paid: skip the faithfulness judge (it runs by default)
+uv run python evals/run_judge_eval.py                     # paid: check the judge against the hand labels in evals/judge/
 ```
 
 Eval questions are in [`evals/questions.jsonl`](evals/questions.jsonl): 60 training questions, 48 of them in plain wording.
@@ -178,7 +180,7 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] Default retriever back to hybrid (reranker kept as `--retriever rerank`): answered 0.961 (49/51), refused 9/9; PSA and patient lift fixed, pulmonary rehab and TAVR refused again
 - [x] Second held-out set (35 questions): answered 1.00, refused 0.714; both "wrong answers" are label errors
 - [x] Faithfulness judge (Sonnet 5.5 grading each claim), checked against 30 hand labels: caught 10/10 unfaithful answers, 2 false alarms on hedges (kappa 0.857)
-- [ ] Add the judge to the answer eval as a reported metric
+- [x] Judge added to the answer eval as a reported metric (`faithful_supported`, flagged answers listed); not yet run
 - [ ] FastAPI + Docker, and a demo GIF
 
 ## Limitations

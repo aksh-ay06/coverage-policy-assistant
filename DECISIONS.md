@@ -537,8 +537,10 @@ symptoms). Decisions below use training questions only.
   real answers unfaithful. So the judge is proven on planted errors, not on errors the answering
   model makes itself, and its false-alarm rate on real answers is 2/20. Tuning the prompt on these
   two items and re-scoring on the same labels would overfit; a prompt change needs a fresh label set.
-- **Proposed next:** use the judge as a reported metric in the answer eval, with flagged
-  answers read by hand, not as a gate that blocks answers.
+- **Built (2026-12-06): the answer eval runs the judge on every supported answer by default**
+  (`--no-judge` to skip) and reports `faithful_supported`, the flagged answers with their flagged
+  claims, and the judge's cost. It reports; it doesn't block or change answers. Flagged answers are
+  read by hand, because 2 of 20 faithful answers were flagged in the check.
 
 ## Next decisions
 
@@ -546,4 +548,5 @@ symptoms). Decisions below use training questions only.
 - [ ] Pulmonary rehab (q029) and TAVR (q030) are missed again with hybrid; LLM query rewriting (paid) is the untried option.
 - [ ] Run the chunk-size comparison (800 / 1500 / 3000 characters).
 - [ ] Compare Sonnet 5.5 and Haiku 5.5 against Opus 5.5 on the same questions.
-- [ ] Add the judge to the answer eval as a reported metric (paid per run); fix the hedge false alarms with a new label set.
+- [ ] Run the answer eval with the judge on (about $3.40 for 60 questions) and read every flagged answer.
+- [ ] Fix the judge's hedge false alarms, measured on a new label set.
