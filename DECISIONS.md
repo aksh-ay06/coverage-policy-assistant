@@ -156,8 +156,10 @@ yourself, and rewrite it in your own words when you do. Interviewers will ask wh
     example inside the clinical-trials policy isn't a coverage policy for hearing aids, so the
     assistant should not answer from it. This counts as a real failure: the fix belongs in the
     prompt (don't answer from a service named only in passing in another service's policy).
-- **Status:** opt-in. With both fixes below it scores 40/40, so it is the candidate default.
-  **Decide:** make `rerank` the default (+1.5 s per question), or wait for a held-out eval set.
+- **Decided (2026-12-06, by me): `rerank` is the default retriever** for `coverage ask` and the
+  answer eval, ahead of the held-out set. Accepted cost: +1.5 s p50 per question. `--retriever hybrid`
+  still works for comparison; the retrieval eval's default stays BM25, the baseline.
+  _Why (write in your own words):_
 
 ## 2026-12-06: Rules expansion always includes the opening rules chunk; prompt answer-v2 (proposed)
 

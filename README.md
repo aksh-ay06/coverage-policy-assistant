@@ -50,8 +50,7 @@ What the numbers say:
   raises that to 0.924 for about 0.25 extra chunks per question. The retrieval eval now reports both.
 - **Still failing:** pulmonary rehab (q029) and TAVR (q030). The right NCD never reaches the top-5
   chunks, so the model correctly refuses. This is a ranking problem (reranker or weighted RRF).
-- **The reranker fixes TAVR and pulmonary rehab but breaks two others**, so it isn't the default
-  yet. CPAP (q011) lost the chunk with the coverage criteria (rules expansion only fills an NCD
+- **The reranker fixes TAVR and pulmonary rehab but, on its own, broke two others.** CPAP (q011) lost the chunk with the coverage criteria (rules expansion only fills an NCD
   with *no* rules chunk). On hearing aids (q037) it surfaced a clinical-trials NCD that lists hearing
   aids as statutorily excluded, and the model answered "No" from that quote. The quote is real, but
   a passing example in another service's policy isn't a coverage policy, so q037 stays unanswerable
@@ -88,7 +87,7 @@ What the numbers say:
   hybrid top 20 by reading the question and each chunk together. Pulmonary rehab and TAVR, both at
   hybrid rank 7, move into the top 5, MRR rises from 0.77 to 0.91, and the right NCD's rules section
   reaches the model for all 33 questions (0.924 before). The cost is 1.8 s per query on a laptop
-  CPU. It stays opt-in (`--retriever rerank`): in the answer eval it fixed 2 questions and broke 2 (see above).
+  CPU. It is the default for `coverage ask` and the answer eval (`--retriever hybrid` to compare).
 - **Hybrid fixes all 6 of BM25's plain-language misses**: CPAP ("breathing machine"),
   depression screening, hepatitis C, PrEP ("the pill that prevents HIV") and both redirect cases.
 - **It breaks one question BM25 got right.** For "replace my heart valve through a tube instead
@@ -119,7 +118,7 @@ uv run coverage search "Will Medicare pay for a breathing machine?" --retriever 
 
 # answering needs the llm extra and Anthropic credentials (ant auth login, or set ANTHROPIC_API_KEY)
 uv sync --extra hybrid --extra llm
-uv run coverage ask "Will Medicare pay for a breathing machine?"
+uv run coverage ask "Will Medicare pay for a breathing machine?"   # hybrid + rerank (default), rules expansion, answer-v2
 ```
 
 ## Tests and evals
@@ -183,7 +182,7 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] Prompt `answer-v2`: don't answer from a service named only in passing in another policy (q037); built
 - [x] Answer eval of both fixes with the reranker: 40/40 (training score)
 - [ ] Held-out eval set written before running the system on it
-- [ ] Decide the default retriever (hybrid or rerank)
+- [x] Default retriever: hybrid + cross-encoder rerank
 - [ ] Faithfulness judge (an LLM grading answers), checked against hand labels
 - [ ] FastAPI + Docker, and a demo GIF
 
