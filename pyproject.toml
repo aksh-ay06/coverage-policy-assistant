@@ -10,8 +10,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Add these when you reach the answering and hybrid-retrieval steps.
-llm = ["anthropic>=0.40"]
+llm = ["anthropic>=2.17"]
 hybrid = [
     "sentence-transformers>=3.0",
 ]

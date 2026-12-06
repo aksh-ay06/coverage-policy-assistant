@@ -59,9 +59,34 @@ yourself, and rewrite it in your own words when you do. Interviewers will ask wh
   public leaderboard for embedding models). MiniLM indexes about 2x faster (85 s vs. 195 s for 1,040 chunks).
 - **Would change if:** a larger eval set separates them, or index time starts to matter.
 
+## 2026-12-05: Answering uses Claude Opus 5.5 with structured output, effort medium (proposed, no eval yet)
+
+- **Model:** `claude-opus-5-5` ($4 / $20 per 1M tokens). It can be overridden with
+  `ANSWER_MODEL`. Estimated cost is about $0.04 per question, or $1.50 for the 40-question eval.
+  Cheaper options to compare on the same eval: `claude-sonnet-5-5` ($2 / $10) and
+  `claude-haiku-5-5` ($0.10 / $0.50). Grounded Q&A over five short chunks may not need Opus;
+  the eval should decide, not the price list.
+- **Effort `medium`:** that's Opus 5.5's default. Thinking can't be turned off on this model; effort is the control.
+- **Structured output** (`messages.parse` with the `Answer` Pydantic model) instead of the API's
+  built-in document citations. The two can't be combined, and our own quote check also works
+  for any model and catches paraphrased "quotes".
+- **Server-side refusal fallback** (`fallbacks: "default"`): if the model declines, the API
+  retries on a fallback model in the same call. `served_by` is logged.
+
+## 2026-12-05: Refusal is model-reported, enforced by the citation check (proposed)
+
+- **Rule:** the model sets `supported`. A supported answer whose quotes don't appear verbatim
+  gets one retry, with the failures fed back. If it still fails, it is downgraded to
+  `supported=False`. An unverifiable answer is never shown as supported.
+- **Alternative rejected for now:** a retrieval-score threshold. RRF scores are rank-based and
+  not calibrated, so a threshold on them would be arbitrary. Revisit if the eval shows the model
+  answering unanswerable questions that retrieval scored low.
+- **Known gap:** the check proves a quote exists, not that the answer means what the quote
+  says. That needs the faithfulness judge.
+
 ## TODO: decisions you own next
 
-- [ ] LLM provider and model for answering (cost and latency per question vs. quality)
-- [ ] Refusal rule: retrieval score threshold vs. model-reported support vs. both
+- [ ] Confirm the model after the first eval run, or try Sonnet 5.5 / Haiku 5.5 on the same questions
+- [ ] Faithfulness judge: which model grades, and how many hand labels to check it against
 - [ ] Reranker or weighted RRF for the TAVR failure and the MRR drop
 - [ ] How the LLM judge is checked against your hand labels

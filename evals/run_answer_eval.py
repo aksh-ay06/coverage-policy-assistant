@@ -1,0 +1,112 @@
+"""End-to-end answer eval: retrieve -> answer -> score. Calls the Claude API, so it costs money.
+
+    uv run python evals/run_answer_eval.py --estimate        # token and cost estimate, no API calls
+    uv run python evals/run_answer_eval.py --limit 5         # small paid smoke run
+    uv run python evals/run_answer_eval.py                   # all 40 questions
+
+Deterministic metrics (no LLM judge yet):
+  - refusal behaviour: unanswerable questions must come back supported=False; all others supported=True
+  - citation validity: share of supported answers whose quotes all appear verbatim (after one retry)
+  - grounding: share of supported, answerable answers that cite at least one gold NCD
+  - retries, downgrades, latency p50/p95, tokens and cost
+Faithfulness (does the answer say what the quotes say?) needs an LLM judge checked against hand labels: not built yet.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import statistics
+from datetime import date
+from pathlib import Path
+
+from coverage_assistant.answer import DEFAULT_MODEL, PRICES, PROMPT_VERSION, SYSTEM_PROMPT, answer_question, format_context
+from coverage_assistant.chunking import read_chunks
+from coverage_assistant.retrieval import build_retriever
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_questions():
+    with (ROOT / "evals" / "questions.jsonl").open(encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def score(rows: list[dict]) -> dict:
+    answerable = [r for r in rows if r["category"] != "unanswerable"]
+    unanswerable = [r for r in rows if r["category"] == "unanswerable"]
+    supported = [r for r in rows if r["supported"]]
+    lat = sorted(r["latency_ms"] for r in rows)
+
+    def share(xs, pred):
+        return round(sum(1 for x in xs if pred(x)) / len(xs), 3) if xs else None
+
+    return {
+        "n": len(rows),
+        "answered_when_answerable": share(answerable, lambda r: r["supported"]),
+        "refused_when_unanswerable": share(unanswerable, lambda r: not r["supported"]),
+        "wrongly_answered_unanswerable": [r["id"] for r in unanswerable if r["supported"]],
+        "wrongly_refused_answerable": [r["id"] for r in answerable if not r["supported"]],
+        "citation_valid_supported": share(supported, lambda r: not r["problems"]),
+        "cites_gold_ncd": share([r for r in answerable if r["supported"]], lambda r: bool(set(r["cited_ncds"]) & set(r["gold"]))),
+        "retry_rate": share(rows, lambda r: r["attempts"] > 1),
+        "downgrade_rate": share(rows, lambda r: r["downgraded"]),
+        "model_refusals": sum(r["refused"] for r in rows),
+        "latency_ms_p50": statistics.median(lat) if lat else None,
+        "latency_ms_p95": lat[min(len(lat) - 1, math.ceil(0.95 * len(lat)) - 1)] if lat else None,  # nearest-rank
+        "total_cost_usd": round(sum(r["cost_usd"] for r in rows), 4),
+        "cost_per_question_usd": round(sum(r["cost_usd"] for r in rows) / len(rows), 4) if rows else None,
+    }
+
+
+def main() -> None:
+    p = argparse.ArgumentParser()
+    p.add_argument("--retriever", choices=["bm25", "dense", "hybrid"], default="hybrid")
+    p.add_argument("-k", type=int, default=5)
+    p.add_argument("--model", default=DEFAULT_MODEL)
+    p.add_argument("--effort", default="medium")
+    p.add_argument("--limit", type=int, default=None)
+    p.add_argument("--estimate", action="store_true", help="print a token/cost estimate and exit (no API calls)")
+    args = p.parse_args()
+
+    questions = load_questions()[: args.limit]
+    retriever = build_retriever(args.retriever, read_chunks(ROOT / "data" / "processed" / "chunks.jsonl"), cache_dir=ROOT / "data" / "processed")
+
+    if args.estimate:
+        # ~4 characters per token for English. Output includes adaptive thinking, which varies a lot; 1,500 is a guess.
+        chars = sum(len(SYSTEM_PROMPT) + len(format_context(retriever.search(q["question"], args.k))) + len(q["question"]) for q in questions)
+        tin, tout = chars / 4, 1500 * len(questions)
+        pin, pout = PRICES.get(args.model, (0, 0))
+        print(f"{len(questions)} questions, ~{tin:,.0f} input + ~{tout:,.0f} output tokens "
+              f"=> ~${(tin * pin + tout * pout) / 1e6:.2f} on {args.model} (before retries)")
+        return
+
+    rows = []
+    for q in questions:
+        hits = retriever.search(q["question"], args.k)
+        r = answer_question(q["question"], hits, model=args.model, effort=args.effort)
+        chunk_ncd = {h.chunk.chunk_id: h.chunk.ncd_id for h in hits}
+        row = {
+            "id": q["id"], "category": q["category"], "phrasing": q.get("phrasing", "policy"), "gold": q["gold_ncd_ids"],
+            "supported": r.answer.supported, "answer": r.answer.answer, "conditions": r.answer.conditions,
+            "citations": [c.model_dump() for c in r.answer.citations],
+            "cited_ncds": sorted({chunk_ncd.get(c.chunk_id) for c in r.answer.citations} - {None}),
+            "attempts": r.attempts, "problems": r.problems, "refused": r.refused, "downgraded": r.downgraded,
+            "latency_ms": r.latency_ms, "cost_usd": r.cost_usd, "served_by": r.served_by, "request_id": r.request_id,
+        }
+        rows.append(row)
+        flag = "ok " if (row["supported"] == (q["category"] != "unanswerable")) else "XX "
+        print(f"{flag}{q['id']} [{q['category']}] supported={row['supported']} cites={row['cited_ncds']} "
+              f"attempts={r.attempts} {r.latency_ms}ms ${r.cost_usd:.4f}")
+
+    summary = score(rows)
+    summary["config"] = {"retriever": args.retriever, "k": args.k, "model": args.model, "effort": args.effort, "prompt_version": PROMPT_VERSION}
+    print(json.dumps({k: v for k, v in summary.items() if k != "config"}, indent=2))
+    out = ROOT / "evals" / "results" / f"{date.today()}-answer-{PROMPT_VERSION}-{args.model}-{args.effort}-n{len(rows)}.json"
+    out.write_text(json.dumps({**summary, "per_question": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"saved {out.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

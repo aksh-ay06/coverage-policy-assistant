@@ -13,8 +13,8 @@ refusal instead.
 Why this project exists, with links to the payer job postings it targets: [PROJECT_PLAN.md](PROJECT_PLAN.md).
 Why it's built this way: [DECISIONS.md](DECISIONS.md).
 
-> Status: **v1 in progress.** Ingestion, chunking, BM25 / dense / hybrid retrieval, citation
-> validation and the retrieval eval work. The LLM answering step is next.
+> Status: **v1 in progress.** Retrieval (BM25 / dense / hybrid) and its eval work. The answering
+> step is built and unit-tested against a fake client; its first live eval run is pending.
 
 ## Results so far
 
@@ -62,6 +62,10 @@ uv run coverage ingest          # download all NCDs from api.coverage.cms.gov (~
 uv run coverage chunk           # build data/processed/chunks.jsonl
 uv run coverage search "What AHI is required for CPAP coverage?"
 uv run coverage search "Will Medicare pay for a breathing machine?" --retriever hybrid
+
+# answering needs the llm extra and Anthropic credentials (ant auth login, or set ANTHROPIC_API_KEY)
+uv sync --extra hybrid --extra llm
+uv run coverage ask "Will Medicare pay for a breathing machine?"
 ```
 
 ## Tests and evals
@@ -71,6 +75,8 @@ uv run pytest                                              # deterministic tests
 uv run python evals/run_retrieval_eval.py                  # BM25 on the full corpus; saves evals/results/<date>-bm25-full-n<N>.json
 uv run python evals/run_retrieval_eval.py --retriever hybrid --model BAAI/bge-small-en-v1.5
 uv run python evals/run_retrieval_eval.py --fixture --no-save   # what CI runs (6 committed NCDs, no network)
+uv run python evals/run_answer_eval.py --estimate         # answer eval cost estimate, no API calls (~$1.50 for 40 questions on Opus 5.5)
+uv run python evals/run_answer_eval.py --limit 5          # paid: retrieve, answer and score
 ```
 
 Eval questions are in [`evals/questions.jsonl`](evals/questions.jsonl): 40 questions, 30 of them in plain wording.
@@ -93,10 +99,11 @@ src/coverage_assistant/
   chunking.py    section-aware chunks with NCD ID, version, section, effective date
   retrieval.py   BM25 (written from scratch), dense, and RRF hybrid retrievers, all with the same search(query, k)
   embeddings.py  local sentence-transformers embedder and an embedding cache keyed by the chunk texts
-  answer.py      citation validation (done) and the answering step (TODO)
+  answer.py      answering step: Claude structured output, citation check, one retry, downgrade, JSONL log
   schemas.py     Chunk, Answer, Citation, EvalQuestion
   cli.py         `coverage ingest | chunk | search`
-evals/           question set, retrieval eval runner, dated results
+prompts/         versioned system prompts (answer_v1.md); PROMPT_VERSION is logged on every request
+evals/           question set, retrieval and answer eval runners, dated results
 tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI)
 ```
 
@@ -107,8 +114,9 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] Citation validator: each quote must appear verbatim in a retrieved chunk
 - [x] Add 30 plain-language questions (25 answerable or redirect, 5 unanswerable traps). The BM25 baseline drops to recall@5 0.76.
 - [ ] Grow the eval set to 60–100 questions
-- [ ] Answering step: structured output, prompt versioning, JSONL request log (latency, tokens, cost)
-- [ ] Refusal eval: precision and recall on the unanswerable questions
+- [x] Answering step: structured output, prompt versioning, citation retry/downgrade, JSONL request log (latency, tokens, cost)
+- [x] Answer eval runner: refusal behaviour, citation validity, cites-gold-NCD, retries, cost, latency
+- [ ] First live answer eval run
 - [x] Hybrid retrieval (BM25 + embeddings, RRF): plain-language recall@5 rises from 0.76 to 0.96
 - [ ] Fix the RRF failure on TAVR (weighted RRF or a reranker), and recover MRR
 - [ ] Faithfulness judge (an LLM grading answers), checked against hand labels

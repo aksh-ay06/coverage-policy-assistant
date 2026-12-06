@@ -23,6 +23,11 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("-k", type=int, default=5)
     s.add_argument("--retriever", choices=["bm25", "dense", "hybrid"], default="bm25")
     s.add_argument("--model", default="BAAI/bge-small-en-v1.5")
+    a = sub.add_parser("ask", help="answer a question with citations (needs Anthropic credentials)")
+    a.add_argument("question")
+    a.add_argument("-k", type=int, default=5)
+    a.add_argument("--retriever", choices=["bm25", "dense", "hybrid"], default="hybrid")
+    a.add_argument("--model", default=None, help="Claude model (default: ANSWER_MODEL or claude-opus-5-5)")
     args = p.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):  # Windows consoles default to cp1252 and mangle § and ’
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -47,6 +52,23 @@ def main(argv: list[str] | None = None) -> None:
         for h in retriever.search(args.question, args.k):
             preview = h.chunk.text[:160].replace("\n", " ")
             print(f"{h.score:7.3f}  {h.chunk.chunk_id}  [{h.chunk.title}]\n        {preview}...")
+
+    elif args.cmd == "ask":
+        from .answer import answer_question
+        from .chunking import read_chunks
+        from .retrieval import build_retriever
+
+        hits = build_retriever(args.retriever, read_chunks(CHUNKS), cache_dir=CHUNKS.parent).search(args.question, args.k)
+        r = answer_question(args.question, hits, model=args.model)
+        ans = r.answer
+        print(("SUPPORTED" if ans.supported else "NOT SUPPORTED") + f": {ans.answer}")
+        for cond in ans.conditions:
+            print(f"  - {cond}")
+        for cit in ans.citations:
+            print(f'  [{cit.chunk_id}] "{cit.quote}"')
+        print(f"
+({r.served_by or r.model}, {r.attempts} attempt(s), {r.latency_ms} ms, "
+              f"{r.input_tokens}+{r.output_tokens} tokens, ${r.cost_usd:.4f}, request {r.request_id})")
 
 
 if __name__ == "__main__":
