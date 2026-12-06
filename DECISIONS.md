@@ -496,7 +496,7 @@ symptoms). Decisions below use training questions only.
   the safe failure for a reviewer tool; answering from the wrong policy, as the reranker did on
   PSA, is the costly one.
 
-## 2026-12-06: Faithfulness judge, checked against my hand labels before it's trusted (proposed)
+## 2026-12-06: Faithfulness judge, checked against my hand labels before it's trusted
 
 - **Why:** the citation check proves each quote exists, not that the answer means what the quotes
   say. A changed visit count, a dropped "only if" or an extra condition all pass it.
@@ -521,6 +521,24 @@ symptoms). Decisions below use training questions only.
   and folds the rest.
 - **I'd change it if:** the judge misses unfaithful answers I labelled, or flags many faithful
   ones; then the prompt or the model changes, re-checked on a fresh label set.
+- **First run vs. my labels** (30 items, $0.55,
+  [result](evals/results/2026-12-06-judge-judge-v1-claude-sonnet-5-5-medium-n30.json); labels file
+  sha256 `ca6fca23…` at run time): agreement 0.933, Cohen's kappa 0.857, **unfaithful recall 1.00**
+  (caught all 10), unfaithful precision 0.833 (2 false alarms), 0 judge errors.
+  - It named the exact edited claim every time, with the contradicting quote.
+  - **Both false alarms are on hedges, not coverage facts:** j15 (iron studies) flagged "A reviewer
+    still needs to confirm that the claim meets the policy"; j18 (patient lift) flagged "The national
+    policy sets no other requirements for this kind of lift". The first is wording about the answer,
+    which the prompt says to leave out; the second is a fair catch in the strict sense, an
+    inference the one-line excerpt doesn't state, but I labelled it faithful.
+  - On j17 (cardiac rehab, edited) it also flagged an extra real claim ("records would need to show
+    they meet the criteria") besides the edit.
+- **What this does and doesn't show:** my labels match the edit key exactly: I found none of the 20
+  real answers unfaithful. So the judge is proven on planted errors, not on errors the answering
+  model makes itself, and its false-alarm rate on real answers is 2/20. Tuning the prompt on these
+  two items and re-scoring on the same labels would overfit; a prompt change needs a fresh label set.
+- **Proposed next:** use the judge as a reported metric in the answer eval, with flagged
+  answers read by hand, not as a gate that blocks answers.
 
 ## Next decisions
 
@@ -528,4 +546,4 @@ symptoms). Decisions below use training questions only.
 - [ ] Pulmonary rehab (q029) and TAVR (q030) are missed again with hybrid; LLM query rewriting (paid) is the untried option.
 - [ ] Run the chunk-size comparison (800 / 1500 / 3000 characters).
 - [ ] Compare Sonnet 5.5 and Haiku 5.5 against Opus 5.5 on the same questions.
-- [ ] Label the 30 judge items (`evals/judge/labels.jsonl`), then run the judge eval once.
+- [ ] Add the judge to the answer eval as a reported metric (paid per run); fix the hedge false alarms with a new label set.

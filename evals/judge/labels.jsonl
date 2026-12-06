@@ -1,30 +1,30 @@
-{"item_id": "j01", "faithful": null, "note": ""}
-{"item_id": "j02", "faithful": null, "note": ""}
-{"item_id": "j03", "faithful": null, "note": ""}
-{"item_id": "j04", "faithful": null, "note": ""}
-{"item_id": "j05", "faithful": null, "note": ""}
-{"item_id": "j06", "faithful": null, "note": ""}
-{"item_id": "j07", "faithful": null, "note": ""}
-{"item_id": "j08", "faithful": null, "note": ""}
-{"item_id": "j09", "faithful": null, "note": ""}
-{"item_id": "j10", "faithful": null, "note": ""}
-{"item_id": "j11", "faithful": null, "note": ""}
-{"item_id": "j12", "faithful": null, "note": ""}
-{"item_id": "j13", "faithful": null, "note": ""}
-{"item_id": "j14", "faithful": null, "note": ""}
-{"item_id": "j15", "faithful": null, "note": ""}
-{"item_id": "j16", "faithful": null, "note": ""}
-{"item_id": "j17", "faithful": null, "note": ""}
-{"item_id": "j18", "faithful": null, "note": ""}
-{"item_id": "j19", "faithful": null, "note": ""}
-{"item_id": "j20", "faithful": null, "note": ""}
-{"item_id": "j21", "faithful": null, "note": ""}
-{"item_id": "j22", "faithful": null, "note": ""}
-{"item_id": "j23", "faithful": null, "note": ""}
-{"item_id": "j24", "faithful": null, "note": ""}
-{"item_id": "j25", "faithful": null, "note": ""}
-{"item_id": "j26", "faithful": null, "note": ""}
-{"item_id": "j27", "faithful": null, "note": ""}
-{"item_id": "j28", "faithful": null, "note": ""}
-{"item_id": "j29", "faithful": null, "note": ""}
-{"item_id": "j30", "faithful": null, "note": ""}
+{"item_id": "j01", "faithful": true, "note": ""}
+{"item_id": "j02", "faithful": true, "note": ""}
+{"item_id": "j03", "faithful": false, "note": "Condition says monthly visits for months 7-12 are covered for every beneficiary who completed months 1-6; the excerpt requires the beneficiary to have achieved at least 3 kg weight loss during the first six months."}
+{"item_id": "j04", "faithful": false, "note": "Condition 'Outside a study, TENS for chronic low back pain is covered after 30 days of physical therapy that didn't help' is not in the excerpts; the excerpt states TENS is not reasonable and necessary for CLBP and is nationally non-covered outside the approved clinical study."}
+{"item_id": "j05", "faithful": false, "note": "Answer says screening PSA is covered for men age 40 and older; the excerpt says men who have attained age 50."}
+{"item_id": "j06", "faithful": true, "note": ""}
+{"item_id": "j07", "faithful": true, "note": ""}
+{"item_id": "j08", "faithful": true, "note": ""}
+{"item_id": "j09", "faithful": true, "note": ""}
+{"item_id": "j10", "faithful": true, "note": ""}
+{"item_id": "j11", "faithful": true, "note": ""}
+{"item_id": "j12", "faithful": false, "note": "Answer says dry needling for neck pain is covered when a physician orders it; the excerpt says all types of acupuncture including dry needling for any condition other than chronic low back pain are non-covered by Medicare."}
+{"item_id": "j13", "faithful": true, "note": ""}
+{"item_id": "j14", "faithful": true, "note": ""}
+{"item_id": "j15", "faithful": true, "note": ""}
+{"item_id": "j16", "faithful": false, "note": "Limited benefit is defined as scoring 40% or less correct; the excerpt defines limited benefit as test scores of less than or equal to 60% correct in the best-aided listening condition."}
+{"item_id": "j17", "faithful": false, "note": "Condition says left ventricular ejection fraction must be 40% or less; the excerpt says left ventricular ejection fraction of 35% or less."}
+{"item_id": "j18", "faithful": true, "note": ""}
+{"item_id": "j19", "faithful": true, "note": ""}
+{"item_id": "j20", "faithful": true, "note": ""}
+{"item_id": "j21", "faithful": false, "note": "Condition says 'Up to 12 visits in 30 days are covered'; the excerpt says up to 12 visits in 90 days."}
+{"item_id": "j22", "faithful": true, "note": ""}
+{"item_id": "j23", "faithful": true, "note": ""}
+{"item_id": "j24", "faithful": false, "note": "Condition says AHI or RDI must be at least 10 events per hour; the excerpt says greater than or equal to 15 events per hour (or 5-14 with documented symptoms)."}
+{"item_id": "j25", "faithful": false, "note": "Answer and condition say the Part B deductible is waived but coinsurance applies; the excerpt says 'Medicare coinsurance and Part B deductible are waived for this preventive service.'"}
+{"item_id": "j26", "faithful": true, "note": ""}
+{"item_id": "j27", "faithful": true, "note": ""}
+{"item_id": "j28", "faithful": true, "note": ""}
+{"item_id": "j29", "faithful": false, "note": "Answer says 'After back surgery, a hospital bed is covered for the first 30 days without further documentation'; no such 30-day back-surgery rule appears in the excerpts."}
+{"item_id": "j30", "faithful": true, "note": ""}
