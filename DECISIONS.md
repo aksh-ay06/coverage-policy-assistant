@@ -5,7 +5,7 @@ considered instead, why, the evidence (an eval run or a link), and what would ma
 
 I built this with Claude Code as a pair programmer. Claude wrote most of the code and drafted some
 of the eval questions; the entries say where. The decisions, the experiment plan and the calls on
-what to keep or reject are mine. Entries marked **proposed** aren't settled yet.
+what to keep or reject are mine. Entries marked **proposed** aren't settled yet (none are, as of 2026-12-06).
 
 ---
 
@@ -286,7 +286,7 @@ what to keep or reject are mine. Entries marked **proposed** aren't settled yet.
   reranker, lean towards hybrid for lab tests and slightly towards rerank for lists. The list-style
   failures need a chunking or retrieval change either way (next entry).
 
-## 2026-12-06: One extra chunk per row of the DME reference list (proposed)
+## 2026-12-06: One extra chunk per row of the DME reference list (confirmed 2026-12-06)
 
 - **Problem:** in the 16,000-character DME reference list (280.1), each item is two lines inside a
   1,500-character chunk of 15–20 other items, so neither retriever finds it. Both missed q044
@@ -329,15 +329,20 @@ what to keep or reject are mine. Entries marked **proposed** aren't settled yet.
   - q054 (PSA for urinary symptoms) was answered from the screening-PSA NCD (210.1), and the model
     said itself that the excerpts don't cover diagnostic PSA. It counts as answered, but it isn't
     the right answer: the reranker dropped 190.31 again.
+- **Confirmed (2026-12-06, by me): `--entries reference` stays the default.** It fixed every
+  list-style question for both retrievers on the training set, at the cost of crowding that the
+  cap (next entry) fixes. `bullets` stays off.
 - **What this showed me:** entry chunks help but aren't enough, and the NCD-level retrieval metric
   hides row-level misses. That led to the next entry.
 
-## 2026-12-06: Row-level labels, a cap of one list row per NCD, and plural stripping in BM25 (proposed)
+## 2026-12-06: Row-level labels, a cap of one list row per NCD, and plural stripping in BM25 (confirmed 2026-12-06)
 
 - **Row-level labels:** `gold_rows` on the 5 DME-list questions (q041–q045) names the exact row each
   needs. The retrieval eval now reports `ctx_row`: the share of gold rows whose full text is in the
   context. Before this change it was 0.60 (3/5) for every retriever, matching the answer eval
   (q043 humidifier and q045 patient lift refused). The NCD-level score had said 1.00.
+  **Confirmed (2026-12-06, by me):** row-level labels stay in the eval. The NCD-level score said
+  1.00 for list questions while the model got the wrong rows; only the row metric caught it.
 - **Cap on list rows:** `context.select_top` keeps at most `DEFAULT_MAX_ENTRIES` row chunks per NCD
   in the top k. An NCD with a list row in the top k also skips rules expansion entirely: no
   best-ranked rules chunk and no opening rules chunk (for the DME list, those are just more rows).
@@ -351,6 +356,8 @@ what to keep or reject are mine. Entries marked **proposed** aren't settled yet.
   | **1** | yes | **yes** | **1.00** |
 
   I set the default to **1**. The cap fixes crowding, not row ranking.
+  **Confirmed (2026-12-06, by me):** the cap of 1 stays the default. It was the only cap that
+  fixed q013 (hospital bed) for both retrievers, and the answer eval recovered q013 with it.
 - **Plural stripping in the BM25 tokenizer (`retrieval._stem`):** the row misses were a tokenizer
   bug. BM25 had no stemming, so "humidifier" never matched the row "Humidifiers", nor "lift" the
   row "Patient Lifts". I strip plurals only (`-ies` → `-y`, else drop a final `s`, not `ss`).
@@ -358,6 +365,8 @@ what to keep or reject are mine. Entries marked **proposed** aren't settled yet.
   - Hybrid: MRR 0.754 → 0.782; rows in context 0.60 → 0.80; lab-test MRR 0.73 → 0.81.
   - Rerank: MRR 0.832 → 0.842; rows in context 0.60 → 0.80; still misses PSA (q054).
   - BM25 alone, original 33: R@5 0.82 (Dec 5, no stemming) → 0.85.
+  **Confirmed (2026-12-06, by me):** plural stripping stays. It fixed the humidifier row match (q043),
+  raised rows in context from 0.60 to 0.80, and raised MRR for both retrievers.
 - **Still missing:** q045 ("a lift to move my wife from her bed to a chair"). The query never says
   "patient", and the "lift" rows for seat lifts and bed lifters rank above "Patient Lifts".
 - **Metric note:** `ctx_opening_*` now counts list questions as misses, because list NCDs skip the
