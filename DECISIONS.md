@@ -410,11 +410,46 @@ what to keep or reject are mine. Entries marked **proposed** aren't settled yet.
 - **Caveat:** this set is easier than set 1 on retrieval (recall@5 1.00 vs. 0.966 for hybrid), so
   part of the improvement may be the sample, not the system changes.
 
+## 2026-12-06: List pointer rows carry their target row; a larger reranker rejected
+
+Goal: fix the two remaining training misses, q045 (patient lift) and q054 (PSA for urinary
+symptoms). Decisions below use training questions only.
+
+- **Pointer rows (built):** 27 rows of the DME reference list are only pointers, e.g.
+  "Hydraulic Lifts / (See Patient Lifts.)". On its own such a row has no coverage text. For q045,
+  "Hydraulic Lifts" is the lift row that best matches the question within the list, but it can't
+  answer it. `chunking.resolve_pointers` appends the target row when the pointer names another row
+  of the same table (11 rows); pointers to other NCDs ("See §280.8") are unchanged. Both parts are
+  verbatim NCD text; a quote that spans the two parts would pass the citation check without being
+  one verbatim span of the NCD (a small known gap).
+  - Training retrieval (51 answerable,
+    [hybrid](evals/results/2026-12-06-hybrid-bge-small-en-v1.5-full-n51-pointers.json),
+    [rerank](evals/results/2026-12-06-rerank-bge-small-en-v1.5-ms-marco-MiniLM-L-6-v2-pool20-full-n51-pointers.json)):
+    list row in context with hybrid 0.80 → **1.00** (q045 fixed); with rerank unchanged at 0.80,
+    because the reranker still prefers "Bed Lifters". No other question changed for either retriever.
+- **Fusing reranker and hybrid ranks (tried, rejected):** RRF over the hybrid rank and the
+  reranker rank fixes q054 but loses q029 (pulmonary rehab); training gold-NCD-in-context stays 0.98.
+  A trade, not a fix.
+- **Larger reranker `ms-marco-MiniLM-L-12-v2` (tried, rejected,
+  [result](evals/results/2026-12-06-rerank-bge-small-en-v1.5-ms-marco-MiniLM-L-12-v2-pool20-full-n51.json)):**
+  gold NCD in context 0.98 → 0.941, MRR 0.842 → 0.869, p50 3.1 s → 4.2 s. Still misses q054 and the
+  q045 row, and newly drops q013 (hospital bed) and q048. The higher MRR comes from moving hits it
+  already had up, not from finding more.
+- **Where this leaves the two misses:** with hybrid, both are fixed (q054 at rank 2, q045's row in
+  context) but q029, q030 and q032 are missed. With the reranker (the default), q029, q030 and q032
+  work but q054 and q045 fail. Neither reranker separates screening PSA (210.1) from diagnostic PSA
+  (190.31). Fixing both is now the default-retriever decision, not a ranking tweak.
+- **Process slip:** the first comparison script also scored both held-out sets. Those numbers
+  weren't used for any choice here, and both sets have already been run once, but it shouldn't
+  happen: comparisons of candidate changes run on training questions only.
+- **Not tried:** LLM query rewriting (turning "a lift to move my wife from bed to chair" into
+  policy terms like "patient lift"). It adds an API call per question, so it needs a paid eval.
+
 ## Next decisions
 
 - [ ] Default retriever: hybrid or rerank. The held-out run and the lab-test questions lean hybrid.
 - [ ] Write a fresh held-out set myself, frozen before running it.
-- [ ] Fix q045 (patient lift) and q054 (PSA dropped by the reranker) with training-set changes only.
+- [ ] q045 (patient lift) and q054 (PSA) now hinge on the default retriever (see the pointer-rows entry); or try LLM query rewriting (paid).
 - [ ] Run the chunk-size comparison (800 / 1500 / 3000 characters).
 - [ ] Compare Sonnet 5.5 and Haiku 5.5 against Opus 5.5 on the same questions.
 - [ ] Faithfulness judge: which model grades, and how many hand labels I check it against.

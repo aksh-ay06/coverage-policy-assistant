@@ -171,6 +171,7 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] Row-level gold labels for list questions, a cap of one list row per NCD in the top 5, and plural stripping in BM25: list rows in context 0.60 → 0.80; retrieval-only
 - [x] Answer eval with these changes: answered 0.980 (50/51), refused 9/9; open: patient lift (q045), PSA dropped by the reranker (q054)
 - [x] Default retriever: hybrid + cross-encoder rerank
+- [x] List pointer rows ("See Patient Lifts") carry their target row: patient lift fixed with hybrid, not with rerank; a larger reranker was worse (retrieval-only)
 - [ ] Revisit the default retriever (the held-out run and the lab-test questions lean hybrid)
 - [x] Second held-out set (35 questions): answered 1.00, refused 0.714; both "wrong answers" are label errors
 - [ ] Faithfulness judge (an LLM grading answers), checked against hand labels

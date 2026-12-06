@@ -39,7 +39,7 @@ def test_chunk_ids_are_unique():
 
 # --- list entries -------------------------------------------------------------------------
 
-from coverage_assistant.chunking import bullet_entries, chunk_document, reference_entries  # noqa: E402
+from coverage_assistant.chunking import bullet_entries, chunk_document, reference_entries, resolve_pointers  # noqa: E402
 
 REFERENCE = (
     "Durable Medical Equipment Reference List\n\nItem\nCoverage\n\n"
@@ -88,3 +88,15 @@ def test_entry_chunks_follow_section_chunks_and_quotes_stay_verbatim():
 
 def test_entries_none_keeps_the_old_chunking():
     assert all("-entry-" not in c.chunk_id for c in chunk_document(_doc(REFERENCE), entries="none"))
+
+
+def test_pointer_rows_get_their_target_row():
+    rows = [
+        "Hydraulic Lifts\n(See Patient Lifts.)",
+        "Patient Lifts\nCovered if periodic movement is necessary.",
+        "Bead Beds\n(See §280.8.)",
+    ]
+    out = resolve_pointers(rows)
+    assert out[0] == "Hydraulic Lifts\n(See Patient Lifts.)\n\nPatient Lifts\nCovered if periodic movement is necessary."
+    assert out[1] == rows[1]
+    assert out[2] == rows[2]  # pointer to another NCD: unchanged

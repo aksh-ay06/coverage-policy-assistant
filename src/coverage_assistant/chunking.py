@@ -69,6 +69,24 @@ def reference_entries(text: str) -> list[str]:
     return [p for p in paras if "\n" in p]  # a name line plus at least one coverage line
 
 
+_POINTER = re.compile(r"\(See ([^,§.)]+)[.)]*")
+
+
+def resolve_pointers(entries: list[str]) -> list[str]:
+    """Append the target row to rows whose only coverage line is a pointer to another row of the
+    same table, e.g. 'Hydraulic Lifts / (See Patient Lifts.)'. On its own such a row has no
+    coverage text, so retrieving it (or citing it) can't answer the question. Pointers to other
+    NCDs ('See §280.8') are left as they are. Both parts stay verbatim NCD text."""
+    by_name = {e.split("\n", 1)[0].strip().lower(): e for e in entries}
+    out = []
+    for e in entries:
+        name, _, rest = e.partition("\n")
+        m = _POINTER.fullmatch(rest.strip())
+        target = by_name.get(m.group(1).strip().lower()) if m else None
+        out.append(f"{e}\n\n{target}" if target and target != e else e)
+    return out
+
+
 def bullet_entries(text: str, min_run: int = 6, max_len: int = 200) -> list[str]:
     """One entry per bullet in runs of at least `min_run` short bullets, each prefixed with the
     sentence that introduces the list and any short sub-heading just above the bullet."""
@@ -123,7 +141,7 @@ def chunk_document(doc: dict, max_chars: int = 1500, entries: str = "reference")
             chunks.append(make(f"NCD-{ncd_id}#{section}-{i}", section, piece))
         if section != "indications_limitations" or entries == "none":
             continue
-        found = reference_entries(text)
+        found = resolve_pointers(reference_entries(text))
         if not found and entries == "bullets":
             found = bullet_entries(text)
         for j, entry in enumerate(found):
