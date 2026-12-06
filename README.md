@@ -13,52 +13,63 @@ refusal instead.
 Why this project exists, with links to the payer job postings it targets: [PROJECT_PLAN.md](PROJECT_PLAN.md).
 Why it's built this way: [DECISIONS.md](DECISIONS.md).
 
-> Status: **v1 in progress.** Ingestion, chunking, the BM25 baseline, citation validation and
-> the retrieval eval work. The LLM answering step is next.
+> Status: **v1 in progress.** Ingestion, chunking, BM25 / dense / hybrid retrieval, citation
+> validation and the retrieval eval work. The LLM answering step is next.
 
 ## Results so far
 
-Retrieval, scored by NCD, over 345 NCDs (1,040 chunks). Unanswerable questions are excluded here.
+Retrieval, scored by NCD, over 345 NCDs (1,040 chunks), 33 answerable questions (25 in plain
+wording). Embeddings come from small local CPU models, with no API cost. Hybrid combines BM25
+and embedding results by rank, using reciprocal rank fusion (RRF, k=60).
 
-| Retriever | Question set | Recall@5 | MRR | n | Run |
-|---|---|---|---|---|---|
-| BM25 (baseline) | **plain wording** | **0.76** | **0.60** | 25 | [n33](evals/results/2026-12-05-bm25-full-n33.json) |
-| BM25 (baseline) | policy wording | 1.00 | 0.94 | 8 | [n33](evals/results/2026-12-05-bm25-full-n33.json) |
-| BM25 (baseline) | redirect cases | 0.33 | 0.33 | 3 | [n33](evals/results/2026-12-05-bm25-full-n33.json) |
-| BM25 (baseline) | all | 0.82 | 0.68 | 33 | [n33](evals/results/2026-12-05-bm25-full-n33.json) |
+| Retriever | Plain R@5 | Plain MRR | Policy R@5 | Redirect R@5 | All R@5 | All MRR | p50 query |
+|---|---|---|---|---|---|---|---|
+| BM25 (baseline) | 0.76 | 0.60 | 1.00 | 0.33 | 0.82 | 0.68 | 2 ms |
+| Dense, bge-small-en-v1.5 | 0.90 | **0.80** | 0.94 | 1.00 | 0.91 | **0.85** | |
+| Dense, all-MiniLM-L6-v2 | 0.92 | 0.78 | 1.00 | 1.00 | 0.94 | 0.82 | |
+| **Hybrid, BM25 + bge-small** | **0.96** | 0.72 | 1.00 | 1.00 | **0.97** | 0.77 | 37 ms |
+| Hybrid, BM25 + MiniLM | **0.96** | 0.73 | 1.00 | 1.00 | **0.97** | 0.78 | |
 
-The first 8 questions use the policies' own wording, and BM25 scored a perfect 1.00 on them
-([first run](evals/results/2026-12-05-bm25-full-n8.json)). Rewording questions the way a
-patient or front-desk staffer would ask them drops recall to 0.76. BM25 misses 6 of the 25:
+Result files: [`evals/results/`](evals/results/). R@5 = recall@5. Latency is per query on a
+laptop CPU, with the embedding index cached. p50 is measured for BM25 and hybrid bge-small only.
 
-| Question | Wanted | BM25 returned instead |
-|---|---|---|
-| "I stop breathing when I sleep ... breathing machine?" | CPAP (240.4) | sleep testing, home ventilation, oxygen |
-| "...my doctor to check if I'm depressed?" | depression screening (210.9) | digoxin assay, clinical trials |
-| "I used drugs with needles ... hepatitis C?" | HCV screening (210.13) | gastric freezing, hepatitis panel |
-| "...the pill that prevents HIV?" | PrEP (210.15) | HIV screening, mobility equipment |
-| "...classes to manage my diabetes?" | DSMT redirect (40.1) | pancreas transplant, speech therapy |
-| "...breathing exercise program for my COPD?" | pulmonary rehab redirect (240.8) | home ventilation, PAD exercise |
+What the numbers say:
 
-The vocabulary gap ("pill" vs. "pre-exposure prophylaxis", "breathing machine" vs. "CPAP") is
-what hybrid retrieval is supposed to close. The **redirect** policies are short notes that point
-to a manual, a federal regulation or a regional policy, so they contain almost no matching words.
-They need a separate fix, not just embeddings.
+- **Hybrid fixes all 6 of BM25's plain-language misses**: CPAP ("breathing machine"),
+  depression screening, hepatitis C, PrEP ("the pill that prevents HIV") and both redirect cases.
+- **It breaks one question BM25 got right.** For "replace my heart valve through a tube instead
+  of open-heart surgery", BM25 ranked TAVR first, but the embedding model didn't have it in its
+  top 50. RRF rewards chunks that both retrievers agree on, so a confident hit from one retriever
+  alone (1/61) loses to chunks both rank moderately. Weighted RRF or a reranker are the
+  candidate fixes; the eval decides.
+- **Hybrid has higher recall but lower MRR than dense alone.** Mixing in BM25 drops some
+  correct answers from rank 1 to rank 2–3. The answering step reads the top 5, so recall@5
+  matters more here, but a reranker could recover the ranking.
+- **The two embedding models tie.** They differ by one question out of 25 (4 points), which this
+  eval is too small to call. That's the next reason to grow the eval set.
+- **A prediction I got wrong:** I expected the redirect policies (short notes pointing to a
+  manual or regulation) to need a separate fix. Embeddings matched them on the title alone,
+  for example "diabetes classes" to "Diabetes Outpatient Self-Management Training".
+
+The first BM25 run on 8 policy-worded questions scored a perfect 1.00
+([n8](evals/results/2026-12-05-bm25-full-n8.json)), which is why the plain-language set exists.
 
 ## Quickstart
 
 ```bash
-uv sync
+uv sync --extra hybrid        # BM25 alone only needs `uv sync`
 uv run coverage ingest          # download all NCDs from api.coverage.cms.gov (~2 min, cached)
 uv run coverage chunk           # build data/processed/chunks.jsonl
 uv run coverage search "What AHI is required for CPAP coverage?"
+uv run coverage search "Will Medicare pay for a breathing machine?" --retriever hybrid
 ```
 
 ## Tests and evals
 
 ```bash
 uv run pytest                                              # deterministic tests: parsing, chunking, ranking, citation checks
-uv run python evals/run_retrieval_eval.py                  # retrieval eval on the full corpus; saves evals/results/<date>-bm25-full.json
+uv run python evals/run_retrieval_eval.py                  # BM25 on the full corpus; saves evals/results/<date>-bm25-full-n<N>.json
+uv run python evals/run_retrieval_eval.py --retriever hybrid --model BAAI/bge-small-en-v1.5
 uv run python evals/run_retrieval_eval.py --fixture --no-save   # what CI runs (6 committed NCDs, no network)
 ```
 
@@ -80,7 +91,8 @@ With `--fixture`, the eval only scores questions whose gold policies are among t
 src/coverage_assistant/
   ingest.py      CMS API client, HTML cleaning (fields arrive double-escaped)
   chunking.py    section-aware chunks with NCD ID, version, section, effective date
-  retrieval.py   BM25 baseline written from scratch; later retrievers share the same interface
+  retrieval.py   BM25 (written from scratch), dense, and RRF hybrid retrievers, all with the same search(query, k)
+  embeddings.py  local sentence-transformers embedder and an embedding cache keyed by the chunk texts
   answer.py      citation validation (done) and the answering step (TODO)
   schemas.py     Chunk, Answer, Citation, EvalQuestion
   cli.py         `coverage ingest | chunk | search`
@@ -97,7 +109,8 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [ ] Grow the eval set to 60–100 questions
 - [ ] Answering step: structured output, prompt versioning, JSONL request log (latency, tokens, cost)
 - [ ] Refusal eval: precision and recall on the unanswerable questions
-- [ ] Hybrid retrieval (BM25 + embeddings, combined with reciprocal rank fusion), kept only if the eval improves
+- [x] Hybrid retrieval (BM25 + embeddings, RRF): plain-language recall@5 rises from 0.76 to 0.96
+- [ ] Fix the RRF failure on TAVR (weighted RRF or a reranker), and recover MRR
 - [ ] Faithfulness judge (an LLM grading answers), checked against hand labels
 - [ ] FastAPI + Docker, and a demo GIF
 

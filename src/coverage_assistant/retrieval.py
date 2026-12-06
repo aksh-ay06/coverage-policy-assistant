@@ -1,4 +1,4 @@
-"""Retrieval. v1 is a from-scratch BM25 baseline; hybrid/rerank retrievers should share the same interface."""
+"""Retrieval: from-scratch BM25 baseline, dense embeddings, and RRF hybrid. All share `search(query, k)`."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import math
 import re
 from collections import Counter
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Protocol
 
 from .schemas import Chunk
@@ -60,3 +61,63 @@ class BM25Retriever:
         scored = ((self.score(q, i), i) for i in range(len(self.chunks)))
         top = sorted((x for x in scored if x[0] > 0), reverse=True)[:k]
         return [Hit(self.chunks[i], s) for s, i in top]
+
+
+def chunk_embedding_text(c: Chunk) -> str:
+    """What gets embedded: the NCD title carries the service name, which the section text often omits."""
+    return f"{c.title}\n{c.text}"
+
+
+class DenseRetriever:
+    """Cosine similarity over normalised embeddings (dot product)."""
+
+    def __init__(self, chunks: list[Chunk], embedder, cache_dir: Path | None = None) -> None:
+        from .embeddings import cached_document_embeddings
+
+        self.chunks = chunks
+        self.embedder = embedder
+        self.matrix = cached_document_embeddings(embedder, [chunk_embedding_text(c) for c in chunks], cache_dir)
+
+    def search(self, query: str, k: int = 5) -> list[Hit]:
+        import numpy as np
+
+        scores = self.matrix @ np.asarray(self.embedder.embed_query(query), dtype=np.float32)
+        top = np.argsort(-scores)[:k]
+        return [Hit(self.chunks[i], float(scores[i])) for i in top]
+
+
+class HybridRetriever:
+    """Reciprocal rank fusion: score(chunk) = sum over retrievers of 1 / (rrf_k + rank).
+
+    RRF uses ranks only, so BM25 scores (unbounded) and cosine scores (-1..1) never need calibrating
+    against each other. rrf_k=60 is the value from Cormack et al. (2009); it damps the top ranks.
+    """
+
+    def __init__(self, retrievers: list, rrf_k: int = 60, pool: int = 50) -> None:
+        self.retrievers = retrievers
+        self.rrf_k = rrf_k
+        self.pool = pool
+
+    def search(self, query: str, k: int = 5) -> list[Hit]:
+        fused: dict[str, float] = {}
+        by_id: dict[str, Chunk] = {}
+        for r in self.retrievers:
+            for rank, h in enumerate(r.search(query, k=self.pool), start=1):
+                fused[h.chunk.chunk_id] = fused.get(h.chunk.chunk_id, 0.0) + 1.0 / (self.rrf_k + rank)
+                by_id[h.chunk.chunk_id] = h.chunk
+        top = sorted(fused.items(), key=lambda kv: (-kv[1], kv[0]))[:k]
+        return [Hit(by_id[cid], s) for cid, s in top]
+
+
+def build_retriever(kind: str, chunks: list[Chunk], model: str = "BAAI/bge-small-en-v1.5", cache_dir: Path | None = None):
+    """Factory used by the CLI and the eval so both build retrievers the same way."""
+    if kind == "bm25":
+        return BM25Retriever(chunks)
+    from .embeddings import SentenceTransformerEmbedder
+
+    dense = DenseRetriever(chunks, SentenceTransformerEmbedder(model), cache_dir)
+    if kind == "dense":
+        return dense
+    if kind == "hybrid":
+        return HybridRetriever([BM25Retriever(chunks), dense])
+    raise ValueError(f"unknown retriever: {kind}")

@@ -18,9 +18,11 @@ def main(argv: list[str] | None = None) -> None:
     ing.add_argument("--force", action="store_true")
     ch = sub.add_parser("chunk", help="build data/processed/chunks.jsonl")
     ch.add_argument("--max-chars", type=int, default=1500)
-    s = sub.add_parser("search", help="BM25 search over chunks")
+    s = sub.add_parser("search", help="search chunks (bm25, dense or hybrid)")
     s.add_argument("question")
     s.add_argument("-k", type=int, default=5)
+    s.add_argument("--retriever", choices=["bm25", "dense", "hybrid"], default="bm25")
+    s.add_argument("--model", default="BAAI/bge-small-en-v1.5")
     args = p.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):  # Windows consoles default to cp1252 and mangle § and ’
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -39,11 +41,12 @@ def main(argv: list[str] | None = None) -> None:
         print(f"wrote {len(chunks)} chunks to {CHUNKS}")
     elif args.cmd == "search":
         from .chunking import read_chunks
-        from .retrieval import BM25Retriever
+        from .retrieval import build_retriever
 
-        for h in BM25Retriever(read_chunks(CHUNKS)).search(args.question, args.k):
+        retriever = build_retriever(args.retriever, read_chunks(CHUNKS), args.model, cache_dir=CHUNKS.parent)
+        for h in retriever.search(args.question, args.k):
             preview = h.chunk.text[:160].replace("\n", " ")
-            print(f"{h.score:6.2f}  {h.chunk.chunk_id}  [{h.chunk.title}]\n        {preview}...")
+            print(f"{h.score:7.3f}  {h.chunk.chunk_id}  [{h.chunk.title}]\n        {preview}...")
 
 
 if __name__ == "__main__":

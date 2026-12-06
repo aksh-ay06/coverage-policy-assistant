@@ -5,13 +5,16 @@ description = "Grounded Q&A over Medicare National Coverage Determinations, with
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "numpy>=2.4.6",
     "pydantic>=2.7",
 ]
 
 [project.optional-dependencies]
 # Add these when you reach the answering and hybrid-retrieval steps.
 llm = ["anthropic>=0.40"]
-hybrid = ["sentence-transformers>=3.0"]
+hybrid = [
+    "sentence-transformers>=3.0",
+]
 
 [project.scripts]
 coverage = "coverage_assistant.cli:main"

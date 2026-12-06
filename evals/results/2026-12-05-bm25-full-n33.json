@@ -605,6 +605,7 @@
   ],
   "config": {
     "retriever": "bm25",
+    "model": null,
     "k": 5,
     "max_chars": 1500,
     "corpus": "full",

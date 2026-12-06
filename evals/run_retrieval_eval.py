@@ -17,7 +17,7 @@ from pathlib import Path
 
 from coverage_assistant.chunking import chunk_all, read_chunks
 from coverage_assistant.ingest import load_raw
-from coverage_assistant.retrieval import BM25Retriever
+from coverage_assistant.retrieval import build_retriever
 from coverage_assistant.schemas import EvalQuestion
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,6 +70,8 @@ def _summary(rows: list[dict], k: int) -> dict:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("-k", type=int, default=5)
+    p.add_argument("--retriever", choices=["bm25", "dense", "hybrid"], default="bm25")
+    p.add_argument("--model", default="BAAI/bge-small-en-v1.5", help="embedding model for dense/hybrid")
     p.add_argument("--fixture", action="store_true", help="use tests/fixtures/ncd instead of the full corpus")
     p.add_argument("--max-chars", type=int, default=1500)
     p.add_argument("--min-recall", type=float, default=0.0, help="exit non-zero if recall@k falls below this")
@@ -87,8 +89,10 @@ def main() -> None:
     if args.fixture:  # only score questions whose gold NCDs exist in the small fixture corpus
         present = {c.ncd_id for c in chunks}
         questions = [q for q in questions if q.gold_ncd_ids and set(q.gold_ncd_ids) <= present]
-    result = evaluate(BM25Retriever(chunks), questions, args.k)
-    result["config"] = {"retriever": "bm25", "k": args.k, "max_chars": args.max_chars, "corpus": corpus, "n_chunks": len(chunks)}
+    retriever = build_retriever(args.retriever, chunks, args.model, cache_dir=ROOT / "data" / "processed")
+    result = evaluate(retriever, questions, args.k)
+    model = None if args.retriever == "bm25" else args.model
+    result["config"] = {"retriever": args.retriever, "model": model, "k": args.k, "max_chars": args.max_chars, "corpus": corpus, "n_chunks": len(chunks)}
 
     for r in result["per_question"]:
         flag = "ok  " if r["recall"] == 1 else "MISS"
@@ -99,7 +103,7 @@ def main() -> None:
             print(f"  {group[3:]}={name:<12} recall@{args.k}={s[f'recall@{args.k}']:.3f}  mrr={s['mrr']:.3f}  n={s['n_questions']}")
 
     if not args.no_save:
-        out = ROOT / "evals" / "results" / f"{date.today()}-bm25-{corpus}-n{result['n_questions']}.json"
+        out = ROOT / "evals" / "results" / f"{date.today()}-{args.retriever}{'-' + args.model.split('/')[-1] if model else ''}-{corpus}-n{result['n_questions']}.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(result, indent=2), encoding="utf-8")
         print(f"saved {out.relative_to(ROOT)}")
