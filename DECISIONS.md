@@ -160,8 +160,13 @@ what to keep or reject are mine. Entries marked **proposed** aren't settled yet.
 - **I made `rerank` the default retriever** for `coverage ask` and the answer eval, before the
   held-out set existed. I accepted +1.5 s p50 per question. `--retriever hybrid` still works for
   comparison, and the retrieval eval's default stays BM25, the baseline.
-  _Draft reasoning (check and rewrite):_ on the training set it had the best recall, MRR and
-  rules-in-context of anything I'd tried, and the 1.5 s it adds is small next to the 7–8 s LLM call.
+  **Why:** on the training set it was the best retriever I had on every measure that matters for
+  answering: recall@5 1.00, MRR 0.91, and the right NCD's rules section in the context for every
+  question. It fixed the two misses (pulmonary rehab, TAVR) that rules expansion couldn't. The
+  1.5 s it adds is small next to the 7–8 s LLM call, and a reviewer cares more about a right
+  answer than a fast one. I made it the default before the held-out set so that the held-out run
+  would measure the system I actually intended to ship, not a hedge. I knew the gain might be
+  overfitted; the held-out set was there to find out.
 - **Overfitting risk:** I chose the reranker after seeing 2 failures in a 33-question set, so the
   gain is optimistic. A larger, fresh question set is the real test.
 - **I'd change it if:** the answer eval regresses, or a medical-domain or larger reranker (for
@@ -470,7 +475,17 @@ symptoms). Decisions below use training questions only.
     it quotes the same rule from 30.3 and 30.3.2.
   - Compared with the reranker run (0.980, but q054 answered from the wrong NCD): substantively
     49/51 for both; the two setups miss different questions.
-- _Why (write in your own words):_
+- **Why:** the reranker's case rested on training questions it was chosen to fix, and it didn't
+  hold up anywhere else. On held-out set 1 it was slightly worse than hybrid on retrieval and its
+  MRR gain disappeared; on the 18 list and lab-test questions written after it was chosen, it
+  dropped lab tests hybrid found (PSA, like the held-out AFP miss); and on held-out set 2 the two
+  were level. Hybrid is the simpler system, its retrieval takes 63 ms instead of 3.1 s (median
+  answer time 6.8 s vs. 7.7 s in the evals), and it gives the same
+  number of correct answers on training (49/51 each, counting the reranker's PSA answer as
+  wrong). When two options tie on quality, I take the simpler, faster one and keep the other
+  behind a flag. The cost I accept: pulmonary rehab and TAVR are refused again. A refusal is
+  the safe failure for a reviewer tool; answering from the wrong policy, as the reranker did on
+  PSA, is the costly one.
 
 ## Next decisions
 
