@@ -16,7 +16,8 @@ Why it's built this way: [DECISIONS.md](DECISIONS.md).
 > Status: **v1 in progress.** Retrieval, answering and both evals work end to end. With the reranker
 > and prompt `answer-v2`, the assistant answers all 33 answerable questions, refuses all 7
 > unanswerable ones, and every quote appears word for word in the policy. Every fix was designed
-> on these same 40 questions, so this is a training score: a held-out set is next.
+> on these same 40 questions, so that is a training score. **On a 36-question held-out set, run
+> once: 27/29 answerable answered (0.931), 7/7 unanswerable refused, citations 1.00 valid.**
 
 ## Results so far
 
@@ -62,6 +63,24 @@ What the numbers say:
   these same questions. A fresh held-out set is the real test.
 - **Not yet measured:** whether answers *mean* what their quotes say. The citation check proves a
   quote exists, not that it supports the claim. That needs the faithfulness judge.
+
+### Held-out set (the honest number)
+
+36 questions from 30 NCDs sampled with a fixed seed, labels written from the NCD text and reviewed
+before the first run ([`evals/heldout.jsonl`](evals/heldout.jsonl)). Run once with the default
+config; nothing was changed because of it.
+
+| | Answered (answerable) | Refused (unanswerable) | Quotes verbatim | Cites a gold NCD | p50 / p95 | Cost per question |
+|---|---|---|---|---|---|---|
+| Training set (40) | 1.00 | 1.00 | 1.00 | 1.00 | 8.9 s / 14.7 s | $0.037 |
+| **Held-out set (36)** | **0.931** | **1.00** | 1.00 | 1.00 | 4.2 s / 15.6 s | $0.028 |
+
+- **Both misses are retrieval misses,** and the model correctly refused. The bedside-commode rule
+  is one line in a 16,000-character DME list that no retriever finds. The AFP-test NCD is in the
+  hybrid top 5, but the reranker pushes it out.
+- **The reranker didn't generalise.** Held-out retrieval: hybrid recall@5 0.966 / MRR 0.899,
+  hybrid + rerank 0.931 / 0.871. Its training-set gain (MRR 0.77 → 0.91) was mostly fitted to the
+  questions it was chosen to fix. Details and next steps in [DECISIONS.md](DECISIONS.md).
 
 ### Retrieval
 
@@ -183,7 +202,8 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] Prompt `answer-v2`: don't answer from a service named only in passing in another policy (q037); built
 - [x] Answer eval of both fixes with the reranker: 40/40 (training score)
 - [x] Held-out eval set drafted: [`evals/heldout.jsonl`](evals/heldout.jsonl), 36 questions from 30 NCDs sampled with a fixed seed, labels reviewed
-- [ ] Review held-out labels, then run once and report
+- [x] Held-out run: answered 0.931, refused 1.00, citations 1.00 (reranker slightly worse than hybrid on retrieval)
+- [ ] New training questions for list-shaped NCDs and lab tests; revisit the default retriever; fresh held-out set
 - [x] Default retriever: hybrid + cross-encoder rerank
 - [ ] Faithfulness judge (an LLM grading answers), checked against hand labels
 - [ ] FastAPI + Docker, and a demo GIF

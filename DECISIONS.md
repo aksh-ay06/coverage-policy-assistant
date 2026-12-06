@@ -218,6 +218,35 @@ yourself, and rewrite it in your own words when you do. Interviewers will ask wh
   default config and report the number as is. Don't change the system based on held-out failures;
   fix with new training questions instead, and write a new held-out set for the next measurement.
 
+## 2026-12-06: First held-out result (recorded as is; no system changes from it)
+
+- **Run:** default config (hybrid + rerank top 20, rules expansion with opening chunk, prompt
+  `answer-v2`, Opus 5.5 effort medium), once, after the set was committed (544bec0). $1.01.
+  [Result](evals/results/2026-12-06-heldout-answer-answer-v2-rerank-rules-claude-opus-5-5-medium-n36.json).
+- **Answer metrics:** answered-when-answerable 0.931 (27/29), refused-when-unanswerable 1.00 (7/7),
+  citations 1.00 valid, cites a gold NCD 1.00, 0 retries; p50 / p95 4.2 s / 15.6 s; $0.028 per question.
+  Training set for comparison: 1.00 / 1.00.
+- **Both misses are retrieval misses; the model refused correctly given its context:**
+  - h009 (bedside commode): the rule is one line in the 16,000-character DME reference list (280.1).
+    Neither hybrid nor rerank finds that chunk. List-shaped NCDs chunk badly.
+  - h019 (AFP test for cirrhosis): hybrid ranks 190.25 in the top 5; **the reranker drops it** in
+    favour of hepatitis C screening and liver transplant chunks.
+- **Retrieval on the held-out set (no API cost, 29 answerable):**
+
+  | | Recall@5 | MRR | Rules section in context |
+  |---|---|---|---|
+  | Hybrid | 0.966 | 0.899 | 0.948 |
+  | Hybrid + rerank (default) | 0.931 | 0.871 | 0.931 |
+
+  On the training set the reranker raised recall@5 from 0.97 to 1.00 and MRR from 0.77 to 0.91.
+  On held-out questions it is slightly worse than hybrid alone (one question at n=29, so within
+  noise), and the large MRR gain did not carry over. The training-set gain was at least partly
+  overfitting to the two questions it was chosen to fix.
+- **What this changes:** nothing yet, by protocol. Switching back to hybrid because of these numbers
+  would be tuning on the held-out set. **Decide:** whether the default should be revisited using new
+  training questions (for example list-shaped NCDs and lab-test questions like h009 and h019), and
+  write a fresh held-out set for the next measurement.
+
 ## TODO: decisions you own next
 
 - [ ] Confirm the model after the first eval run, or try Sonnet 5.5 / Haiku 5.5 on the same questions

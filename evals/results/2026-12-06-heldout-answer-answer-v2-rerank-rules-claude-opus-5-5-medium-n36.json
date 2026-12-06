@@ -1,0 +1,1838 @@
+{
+  "n": 36,
+  "answered_when_answerable": 0.931,
+  "refused_when_unanswerable": 1.0,
+  "wrongly_answered_unanswerable": [],
+  "wrongly_refused_answerable": [
+    "h009",
+    "h019"
+  ],
+  "citation_valid_supported": 1.0,
+  "cites_gold_ncd": 1.0,
+  "retry_rate": 0.0,
+  "downgrade_rate": 0.0,
+  "model_refusals": 0,
+  "latency_ms_p50": 4153.0,
+  "latency_ms_p95": 15561,
+  "total_cost_usd": 1.0088,
+  "cost_per_question_usd": 0.028,
+  "config": {
+    "retriever": "rerank",
+    "k": 5,
+    "context": "rules",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "prompt_version": "answer-v2",
+    "ids": null,
+    "questions": "heldout.jsonl"
+  },
+  "per_question": [
+    {
+      "id": "h001",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "110.9"
+      ],
+      "supported": true,
+      "answer": "No. Medicare does not cover allergy antigens given as drops under the tongue (sublingually) for antigens provided on or after November 17, 1996, because this therapy has not been proven safe and effective. Allergy antigens are covered only when they are given by injection.",
+      "conditions": [
+        "Antigens given under the tongue (sublingual drops) are not covered for antigens provided on or after November 17, 1996.",
+        "Antigens are covered only if they are administered by injection."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-110.9#indications_limitations-0",
+          "quote": "For antigens provided to patients on or after November 17, 1996, Medicare does not cover such antigens if they are to be administered sublingually, i.e., by placing drops under the patient's tongue."
+        },
+        {
+          "chunk_id": "NCD-110.9#indications_limitations-0",
+          "quote": "This kind of allergy therapy has not been proven to be safe and effective."
+        },
+        {
+          "chunk_id": "NCD-110.9#indications_limitations-0",
+          "quote": "Antigens are covered only if they are administered by injection."
+        }
+      ],
+      "context_chunks": [
+        "NCD-110.9#indications_limitations-0",
+        "NCD-110.11#indications_limitations-0",
+        "NCD-110.13#indications_limitations-0",
+        "NCD-100.10#indications_limitations-0",
+        "NCD-210.15#indications_limitations-1",
+        "NCD-210.15#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "110.9"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 4100,
+      "cost_usd": 0.019204,
+      "served_by": "claude-opus-5-5",
+      "request_id": "c804d723cf61"
+    },
+    {
+      "id": "h002",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "20.28"
+      ],
+      "supported": true,
+      "answer": "Yes. Renal embolization to treat renal adenocarcinoma (a kidney cancer) is covered as a type of therapeutic embolization, including to reduce the tumor's blood supply before surgery. It is also covered to reduce tumor bulk when the tumor can't be removed, or to relieve specific symptoms.",
+      "conditions": [
+        "The tumor must be renal adenocarcinoma.",
+        "Covered uses are reducing tumor vascularity before surgery, reducing tumor bulk in inoperable cases, or palliating specific symptoms.",
+        "Embolization must be reasonable and necessary for the individual patient."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-20.28#indications_limitations-0",
+          "quote": "Renal embolization for the treatment of renal adenocarcinoma continues to be covered, effective December 15, 1978, as one type of therapeutic embolization, to:"
+        },
+        {
+          "chunk_id": "NCD-20.28#indications_limitations-0",
+          "quote": "Reduce tumor vascularity preoperatively;"
+        },
+        {
+          "chunk_id": "NCD-20.28#indications_limitations-0",
+          "quote": "Reduce tumor bulk in inoperable cases; or"
+        },
+        {
+          "chunk_id": "NCD-20.28#indications_limitations-0",
+          "quote": "Palliate specific symptoms."
+        },
+        {
+          "chunk_id": "NCD-20.28#indications_limitations-0",
+          "quote": "when reasonable and necessary for the individual patient"
+        }
+      ],
+      "context_chunks": [
+        "NCD-20.28#indications_limitations-0",
+        "NCD-110.15#indications_limitations-0",
+        "NCD-20.3#indications_limitations-0",
+        "NCD-230.1#indications_limitations-0",
+        "NCD-260.6#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "20.28"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 4496,
+      "cost_usd": 0.023656,
+      "served_by": "claude-opus-5-5",
+      "request_id": "3fce7c806b96"
+    },
+    {
+      "id": "h003",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "20.9.1"
+      ],
+      "supported": true,
+      "answer": "Medicare covers left ventricular assist devices (LVADs) for heart failure patients when the device is FDA approved for short-term support (such as bridge-to-transplant) or long-term support (destination therapy) and the patient meets specific medical criteria. Your dad would need to have Class IV heart failure and a heart pumping function (ejection fraction) of 25% or less, plus additional criteria described below. His doctors would need to confirm he meets these requirements.",
+      "conditions": [
+        "The LVAD must be FDA approved for short-term (e.g., bridge-to-recovery or bridge-to-transplant) or long-term (e.g., destination therapy) mechanical circulatory support.",
+        "Patient must have New York Heart Association (NYHA) Class IV heart failure.",
+        "Patient must have a left ventricular ejection fraction (LVEF) of 25% or less.",
+        "Patient must be inotrope dependent, OR have a Cardiac Index below 2.2 L/min/m2 while not on inotropes.",
+        "Patient must also meet one of these: on optimal medical management per current heart failure guidelines for at least 45 of the last 60 days and failing to respond; or have advanced heart failure for at least 14 days and be dependent on an intra-aortic balloon pump or similar temporary mechanical circulatory support for at least 7 days."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-20.9.1#indications_limitations-0",
+          "quote": "Left ventricular assist devices (LVADs) are covered if they are FDA approved for short-term (e.g., bridge-to-recovery and bridge-to-transplant) or long-term (e.g., destination therapy) mechanical circulatory support for heart failure patients who meet the following criteria:"
+        },
+        {
+          "chunk_id": "NCD-20.9.1#indications_limitations-0",
+          "quote": "Have New York Heart Association (NYHA) Class IV heart failure; and"
+        },
+        {
+          "chunk_id": "NCD-20.9.1#indications_limitations-0",
+          "quote": "Have a left ventricular ejection fraction (LVEF) ≤ 25%; and"
+        },
+        {
+          "chunk_id": "NCD-20.9.1#indications_limitations-0",
+          "quote": "Are inotrope dependent"
+        },
+        {
+          "chunk_id": "NCD-20.9.1#indications_limitations-0",
+          "quote": "have a Cardiac Index (CI) < 2.2 L/min/m2, while not on inotropes, and also meet one of the following:"
+        },
+        {
+          "chunk_id": "NCD-20.9.1#indications_limitations-0",
+          "quote": "Are on optimal medical management (OMM), based on current heart failure practice guidelines for at least 45 out of the last 60 days and are failing to respond; or"
+        },
+        {
+          "chunk_id": "NCD-20.9.1#indications_limitations-0",
+          "quote": "Have advanced heart failure for at least 14 days and are dependent on an intra-aortic balloon pump (IABP) or similar temporary mechanical circulatory support for at least 7 days."
+        }
+      ],
+      "context_chunks": [
+        "NCD-20.9.1#indications_limitations-0",
+        "NCD-20.34#indications_limitations-0",
+        "NCD-20.10.1#item_service_description-0",
+        "NCD-20.36#indications_limitations-0",
+        "NCD-260.1#indications_limitations-0",
+        "NCD-20.10.1#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "20.9.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 8041,
+      "cost_usd": 0.03864,
+      "served_by": "claude-opus-5-5",
+      "request_id": "ac4c9b928077"
+    },
+    {
+      "id": "h004",
+      "category": "answerable",
+      "phrasing": "policy",
+      "gold": [
+        "80.3.1"
+      ],
+      "supported": true,
+      "answer": "No. Medicare's national coverage policy lists ocular photodynamic therapy with verteporfin for atrophic or \"dry\" age-related macular degeneration as non-covered. National coverage applies to certain forms of neovascular (wet) macular degeneration instead.",
+      "conditions": [
+        "Dry (atrophic) AMD is nationally non-covered for photodynamic therapy with verteporfin.",
+        "Covered AMD uses are limited to neovascular AMD with qualifying subfoveal choroidal neovascular lesions, as determined by a fluorescein angiogram at the initial visit.",
+        "Photodynamic therapy for the eye is covered only when used together with verteporfin."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-80.2.1#indications_limitations-1",
+          "quote": "Atrophic or “dry” AMD."
+        },
+        {
+          "chunk_id": "NCD-80.2#indications_limitations-0",
+          "quote": "Use of OPT with verteporfin for other types of AMD (e.g., patients with minimally classic CNV lesions, atrophic, or dry AMD) is non-covered."
+        },
+        {
+          "chunk_id": "NCD-80.3.1#indications_limitations-0",
+          "quote": "Effective April 1, 2004, OPT with verteporfin is covered for patients with a diagnosis of neovascular age-related macular degeneration (AMD) with:"
+        },
+        {
+          "chunk_id": "NCD-80.2.1#indications_limitations-0",
+          "quote": "Effective April 1, 2004, OPT with verteporfin continues to be approved for a diagnosis of neovascular AMD with predominately classic subfoveal CNV lesions (where the area of classic CNV occupies ≥ 50% of the area of the entire lesion) at the initial visit as determined by an FA."
+        },
+        {
+          "chunk_id": "NCD-80.2.1#item_service_description-0",
+          "quote": "OPT is only covered when used in conjunction with verteporfin."
+        }
+      ],
+      "context_chunks": [
+        "NCD-80.2#indications_limitations-0",
+        "NCD-80.3#item_service_description-1",
+        "NCD-80.2.1#item_service_description-0",
+        "NCD-80.2.1#indications_limitations-1",
+        "NCD-80.3.1#item_service_description-0",
+        "NCD-80.2.1#indications_limitations-0",
+        "NCD-80.3.1#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "80.2",
+        "80.2.1",
+        "80.3.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 5729,
+      "cost_usd": 0.03278,
+      "served_by": "claude-opus-5-5",
+      "request_id": "9ad4cc92d639"
+    },
+    {
+      "id": "h005",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "220.2"
+      ],
+      "supported": true,
+      "answer": "Yes. Medicare's national MRI policy says MRI may be covered to diagnose disc disease whether or not X-ray or other radiological imaging was tried first. The MRI still has to be reasonable and necessary for your situation and done on an FDA-approved machine.",
+      "conditions": [
+        "The MRI must be reasonable and necessary for diagnosing or treating the specific patient.",
+        "The MRI unit must have FDA premarket approval and be operated within the parameters of that approval.",
+        "MRI is not covered when certain contraindications are present, such as a viable pregnancy or metallic clips on vascular aneurysms."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-220.2#indications_limitations-1",
+          "quote": "MRI may also be covered to diagnose disc disease without regard to whether radiological imaging has been tried first to diagnose the problem."
+        },
+        {
+          "chunk_id": "NCD-220.2#indications_limitations-0",
+          "quote": "In addition, the services must be reasonable and necessary for the diagnosis or treatment of the specific patient involved."
+        },
+        {
+          "chunk_id": "NCD-220.2#indications_limitations-0",
+          "quote": "Coverage is limited to MRI units that have received FDA premarket approval, and such units must be operated within the parameters specified by the approval."
+        },
+        {
+          "chunk_id": "NCD-220.2#indications_limitations-8",
+          "quote": "- MRI during a viable pregnancy."
+        },
+        {
+          "chunk_id": "NCD-220.2#indications_limitations-8",
+          "quote": "MRI is not covered for patients with metallic clips on vascular aneurysms."
+        }
+      ],
+      "context_chunks": [
+        "NCD-220.2#indications_limitations-1",
+        "NCD-220.2#item_service_description-2",
+        "NCD-220.2#item_service_description-0",
+        "NCD-220.10#indications_limitations-0",
+        "NCD-220.2#indications_limitations-8",
+        "NCD-220.2#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "220.2"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 4967,
+      "cost_usd": 0.02608,
+      "served_by": "claude-opus-5-5",
+      "request_id": "56f7ea6a2948"
+    },
+    {
+      "id": "h006",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "230.2"
+      ],
+      "supported": true,
+      "answer": "Yes. Medicare covers uroflowmetric evaluations, also called urodynamic voiding or urodynamic flow studies, when they are used to diagnose urological problems, including a blocked bladder outlet. This national policy has been in effect since January 1, 1980.",
+      "conditions": [
+        "The test must be used to diagnose a urological dysfunction, such as a bladder outlet obstruction."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-230.2#indications_limitations-0",
+          "quote": "Uroflowmetric evaluations (also referred to as urodynamic voiding or urodynamic flow studies) are covered under Medicare for diagnosing various urological dysfunctions, including bladder outlet obstructions."
+        }
+      ],
+      "context_chunks": [
+        "NCD-230.2#indications_limitations-0",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-190.12#indications_limitations-2",
+        "NCD-190.23#indications_limitations-2",
+        "NCD-210.1#indications_limitations-0",
+        "NCD-190.12#indications_limitations-0",
+        "NCD-190.23#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "230.2"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 2498,
+      "cost_usd": 0.02376,
+      "served_by": "claude-opus-5-5",
+      "request_id": "6e07717bf9dc"
+    },
+    {
+      "id": "h007",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "20.15"
+      ],
+      "supported": true,
+      "answer": "Generally no. Medicare does not cover an EKG done as a screening test or as part of a routine exam when there are no signs or symptoms. The one exception in this policy is an EKG done as part of the one-time \"Welcome to Medicare\" preventive physical exam.",
+      "conditions": [
+        "EKGs are covered as diagnostic tests only when there are documented signs and symptoms or other clinical indications.",
+        "An EKG given as a screening test or as part of a routine exam is not covered.",
+        "Exception: an EKG done as part of the one-time \"Welcome to Medicare\" preventive physical exam can be covered."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-20.15#item_service_description-0",
+          "quote": "There is no coverage for EKG services when rendered as a screening test or as part of a routine examination unless performed as part of the one-time, “Welcome to Medicare” preventive physical examination under section 611 of the Medicare Prescription Drug, Improvement, and Modernization Act of 2003."
+        },
+        {
+          "chunk_id": "NCD-20.15#item_service_description-0",
+          "quote": "EKG services are covered diagnostic tests when there are documented signs and symptoms or other clinical indications for providing the service."
+        }
+      ],
+      "context_chunks": [
+        "NCD-20.15#item_service_description-0",
+        "NCD-20.15#item_service_description-1",
+        "NCD-20.13#indications_limitations-0",
+        "NCD-240.2#indications_limitations-3",
+        "NCD-190.23#indications_limitations-2",
+        "NCD-20.15#indications_limitations-1",
+        "NCD-20.15#indications_limitations-0",
+        "NCD-240.2#indications_limitations-0",
+        "NCD-190.23#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "20.15"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 4206,
+      "cost_usd": 0.031984,
+      "served_by": "claude-opus-5-5",
+      "request_id": "0ee074f9023a"
+    },
+    {
+      "id": "h008",
+      "category": "answerable",
+      "phrasing": "policy",
+      "gold": [
+        "100.4"
+      ],
+      "supported": true,
+      "answer": "Yes. Medicare covers esophageal manometry when it is reasonable and necessary for the individual patient. The test measures pressure inside the esophagus to help diagnose esophageal problems, and it is mostly used in difficult diagnostic cases alongside X-rays and endoscopy.",
+      "conditions": [
+        "Coverage depends on the test being reasonable and necessary for the individual patient.",
+        "The test is mostly used in difficult diagnostic cases, in addition to X-rays and endoscopy."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-100.4#indications_limitations-0",
+          "quote": "Esophageal manometry is covered under Medicare where it is determined to be reasonable and necessary for the individual patient."
+        },
+        {
+          "chunk_id": "NCD-100.4#item_service_description-0",
+          "quote": "The major use of esophageal manometry is to measure pressure within the esophagus to assist in the diagnosis of esophageal pathology"
+        },
+        {
+          "chunk_id": "NCD-100.4#item_service_description-0",
+          "quote": "Esophageal manometry is mostly used in difficult diagnostic cases and as an adjunct to X- rays and direct visualization of the esophagus (endoscopy) through the fiberscope."
+        }
+      ],
+      "context_chunks": [
+        "NCD-100.4#indications_limitations-0",
+        "NCD-100.4#item_service_description-0",
+        "NCD-100.3#indications_limitations-0",
+        "NCD-100.10#indications_limitations-0",
+        "NCD-230.14#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "100.4"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 3719,
+      "cost_usd": 0.018136,
+      "served_by": "claude-opus-5-5",
+      "request_id": "8ee3570c5aa7"
+    },
+    {
+      "id": "h009",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "280.1"
+      ],
+      "supported": false,
+      "answer": "The coverage excerpts provided don't address bedside commodes, so national coverage determinations here can't answer this question. Please check the Medicare durable medical equipment rules or ask your Medicare contractor or supplier about coverage for a bedside commode.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-130.2#indications_limitations-0",
+        "NCD-110.7#indications_limitations-1",
+        "NCD-220.10#indications_limitations-0",
+        "NCD-130.7#indications_limitations-0",
+        "NCD-160.16#indications_limitations-0",
+        "NCD-110.7#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 2241,
+      "cost_usd": 0.01558,
+      "served_by": "claude-opus-5-5",
+      "request_id": "c2c62080a14f"
+    },
+    {
+      "id": "h010",
+      "category": "multi_ncd",
+      "phrasing": "plain",
+      "gold": [
+        "20.8.1.1",
+        "20.8.1"
+      ],
+      "supported": true,
+      "answer": "Medicare covers both phone (transtelephonic) pacemaker checks and pacemaker clinic visits, and using one doesn't rule out the other. Phone checks must include specific readable heart rhythm strips, and if a monitoring service or hospital department does the checks, your doctor's prescription is required and should be renewed at least once a year. Your doctor decides how often you are checked, and Medicare contractors use frequency guidelines to screen claims.",
+      "conditions": [
+        "Each phone check must include at least a 30-second readable strip of the pacemaker in free-running mode.",
+        "Each phone check must include at least a 30-second readable strip in magnetic mode, unless that is medically inadvisable.",
+        "Each phone check must include at least 30 seconds of readable ECG strip.",
+        "If someone other than your doctor does the monitoring, such as a commercial monitoring service or hospital outpatient department, your doctor's prescription is required and should be renewed at least annually.",
+        "Phone checks and clinic visits can both be used at the same time.",
+        "Your doctor decides how often you are checked, but the contractor reviews both clinic and phone checks together when judging whether the frequency is reasonable.",
+        "The phone-check frequency guidelines are a maximum for payment without extra review, not a minimum. More frequent checks may be covered if medically necessary, with written justification from your doctor or the monitoring service.",
+        "Phone-check screening guideline for dual-chamber pacemakers: every 2 weeks in the 1st month, every 12 weeks through month 30, every 8 weeks for months 31 to 48, then every 4 weeks.",
+        "Clinic visit screening guideline for single-chamber lithium-battery pacemakers: twice in the first 6 months after implant, then once every 12 months.",
+        "Clinic visit screening guideline for dual-chamber lithium-battery pacemakers: twice in the first 6 months, then once every 6 months.",
+        "A dual-chamber pacemaker programmed to pace only the ventricles is treated as a single-chamber pacemaker for these guidelines."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-20.8.1.1#indications_limitations-0",
+          "quote": "A minimum 30-second readable strip of the pacemaker in the free-running mode;"
+        },
+        {
+          "chunk_id": "NCD-20.8.1.1#indications_limitations-0",
+          "quote": "Unless contraindicated, a minimum 30-second readable strip of the pacemaker in the magnetic mode; and"
+        },
+        {
+          "chunk_id": "NCD-20.8.1.1#indications_limitations-0",
+          "quote": "A minimum 30 seconds of readable ECG strip."
+        },
+        {
+          "chunk_id": "NCD-20.8.1#indications_limitations-1",
+          "quote": "should be periodically renewed (at least annually) to assure that the frequency of monitoring is proper for the patient"
+        },
+        {
+          "chunk_id": "NCD-20.8.1.1#indications_limitations-3",
+          "quote": "Pacemaker monitoring is also covered when done by pacemaker clinics."
+        },
+        {
+          "chunk_id": "NCD-20.8.1.1#indications_limitations-3",
+          "quote": "Thus, the use of one of these types of monitoring does not preclude concurrent use of the other."
+        },
+        {
+          "chunk_id": "NCD-20.8.1#indications_limitations-1",
+          "quote": "the MAC should be sure to include frequency data on both types of monitoring in evaluating the reasonableness of the frequency of monitoring services received by the patient"
+        },
+        {
+          "chunk_id": "NCD-20.8.1.1#indications_limitations-0",
+          "quote": "It is important to note that they are not recommendations with respect to a minimum frequency for such monitorings, but rather a maximum frequency (within which payment may be made without further claims development)."
+        },
+        {
+          "chunk_id": "NCD-20.8.1.1#indications_limitations-0",
+          "quote": "As with previous guidelines, more frequent monitorings may be covered in cases where MACs are satisfied that such monitorings are medically necessary"
+        },
+        {
+          "chunk_id": "NCD-20.8.1.1#indications_limitations-3",
+          "quote": "2nd through 30th month - every 12 weeks."
+        },
+        {
+          "chunk_id": "NCD-20.8.1.1#indications_limitations-3",
+          "quote": "For single-chamber pacemakers - twice in the first 6 months following implant, then once every 12 months."
+        },
+        {
+          "chunk_id": "NCD-20.8.1.1#indications_limitations-3",
+          "quote": "For dual-chamber pacemakers - twice in the first 6 months, then once every 6 months."
+        },
+        {
+          "chunk_id": "NCD-20.8.1#indications_limitations-0",
+          "quote": "In such cases, a dual-chamber unit, when programmed or reprogrammed for ventricular pacing, should be treated as a single-chamber pacemaker in applying screening guidelines."
+        }
+      ],
+      "context_chunks": [
+        "NCD-10.6#indications_limitations-0",
+        "NCD-20.8.1#item_service_description-0",
+        "NCD-20.8.1#indications_limitations-1",
+        "NCD-20.8.1.1#indications_limitations-3",
+        "NCD-20.8.1.1#indications_limitations-0",
+        "NCD-20.8.1#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "20.8.1",
+        "20.8.1.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 15561,
+      "cost_usd": 0.054156,
+      "served_by": "claude-opus-5-5",
+      "request_id": "a81e57545b03"
+    },
+    {
+      "id": "h011",
+      "category": "conditions",
+      "phrasing": "policy",
+      "gold": [
+        "110.3"
+      ],
+      "supported": true,
+      "answer": "Yes, Medicare covers anti-inhibitor coagulant complex (AICC), but only for certain hemophilia patients. The patient must have hemophilia A with inhibitor antibodies to factor VIII, be having major bleeding episodes, and have failed to respond to other, less expensive therapies. This is a longstanding national coverage determination, and the effective date of this version has not been posted.",
+      "conditions": [
+        "Patient has hemophilia A with inhibitor antibodies to factor VIII.",
+        "Patient has major bleeding episodes.",
+        "Patient has failed to respond to other, less expensive therapies."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-110.3#indications_limitations-0",
+          "quote": "AICC has been shown to be safe and effective and has Medicare coverage when furnished to patients with hemophilia A and inhibitor antibodies to factor VIII who have major bleeding episodes and who fail to respond to other, less expensive therapies."
+        }
+      ],
+      "context_chunks": [
+        "NCD-110.3#indications_limitations-0",
+        "NCD-190.16#indications_limitations-1",
+        "NCD-110.15#indications_limitations-1",
+        "NCD-230.19#indications_limitations-0",
+        "NCD-110.10#indications_limitations-0",
+        "NCD-190.16#indications_limitations-0",
+        "NCD-110.15#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "110.3"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 3446,
+      "cost_usd": 0.022972,
+      "served_by": "claude-opus-5-5",
+      "request_id": "36386f481ce8"
+    },
+    {
+      "id": "h012",
+      "category": "multi_ncd",
+      "phrasing": "plain",
+      "gold": [
+        "280.2",
+        "280.1"
+      ],
+      "supported": true,
+      "answer": "No. Medicare's national coverage policy says a white cane for a blind person is not covered, because it is treated as an identifying and self-help device rather than an item that treats an illness or injury. The durable medical equipment reference list also tells reviewers to deny white canes and says they are not considered mobility assistive equipment.",
+      "conditions": [
+        "White canes for blind persons are denied under the national DME reference list.",
+        "White canes are not considered mobility assistive equipment."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-280.2#indications_limitations-0",
+          "quote": "A white cane for use by a blind person is more an identifying and self-help device rather than an item which makes a meaningful contribution in the treatment of an illness or injury."
+        },
+        {
+          "chunk_id": "NCD-280.1#indications_limitations-11",
+          "quote": "Deny - (See §280.2 of this manual.) (Not considered Mobility Assistive Equipment)"
+        }
+      ],
+      "context_chunks": [
+        "NCD-280.2#indications_limitations-0",
+        "NCD-290.1#indications_limitations-2",
+        "NCD-290.1#indications_limitations-0",
+        "NCD-280.1#indications_limitations-11",
+        "NCD-290.1#indications_limitations-1",
+        "NCD-280.1#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "280.1",
+        "280.2"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 3106,
+      "cost_usd": 0.022832,
+      "served_by": "claude-opus-5-5",
+      "request_id": "e95b4fa50531"
+    },
+    {
+      "id": "h013",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "40.2"
+      ],
+      "supported": true,
+      "answer": "Yes, Medicare national coverage includes special blood glucose monitoring systems for people with visual impairments, including ones with voice synthesizers, if certain conditions are met. Her doctor must certify that her vision loss is severe enough to need this kind of monitor, and she must also meet the usual home glucose monitor requirements. Lancets, test strips and other needed supplies are also covered when the monitor is covered.",
+      "conditions": [
+        "She must have a diagnosis of diabetes.",
+        "Her physician must state she can be trained to use the device properly, or that a responsible person can be trained to use it and monitor her, with this documented in her record by the physician.",
+        "The device must be designed for home use, not clinical use.",
+        "Her physician must certify that her visual impairment is severe enough to require the special monitoring system."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-40.2#indications_limitations-1",
+          "quote": "These special blood glucose monitoring systems are covered under Medicare if the following conditions are met:"
+        },
+        {
+          "chunk_id": "NCD-40.2#indications_limitations-1",
+          "quote": "They differ by having such features as voice synthesizers, automatic timers, and specially designed arrangements of supplies and materials to enable the visually impaired to use the equipment without assistance."
+        },
+        {
+          "chunk_id": "NCD-40.2#indications_limitations-1",
+          "quote": "The patient's physician certifies that he or she has a visual impairment severe enough to require use of this special monitoring system."
+        },
+        {
+          "chunk_id": "NCD-40.2#indications_limitations-1",
+          "quote": "The patient and device meet the three conditions listed above for coverage of standard home blood glucose monitors; and"
+        },
+        {
+          "chunk_id": "NCD-40.2#indications_limitations-0",
+          "quote": "The patient has been diagnosed as having diabetes;"
+        },
+        {
+          "chunk_id": "NCD-40.2#indications_limitations-1",
+          "quote": "The patient’s physician states that the patient is capable of being trained to use the particular device prescribed in an appropriate manner."
+        },
+        {
+          "chunk_id": "NCD-40.2#indications_limitations-1",
+          "quote": "This is permissible if the record is properly documented by the patient’s physician; and"
+        },
+        {
+          "chunk_id": "NCD-40.2#indications_limitations-1",
+          "quote": "The device is designed for home rather than clinical use."
+        },
+        {
+          "chunk_id": "NCD-40.2#indications_limitations-0",
+          "quote": "Lancets, reagent strips, and other supplies necessary for the proper functioning of the device are also covered for patients for whom the device is indicated."
+        }
+      ],
+      "context_chunks": [
+        "NCD-290.1#indications_limitations-2",
+        "NCD-40.2#item_service_description-0",
+        "NCD-190.20#indications_limitations-1",
+        "NCD-290.1#indications_limitations-0",
+        "NCD-290.1#indications_limitations-1",
+        "NCD-40.2#indications_limitations-1",
+        "NCD-40.2#indications_limitations-0",
+        "NCD-190.20#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "40.2"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 10409,
+      "cost_usd": 0.0467,
+      "served_by": "claude-opus-5-5",
+      "request_id": "71719b524732"
+    },
+    {
+      "id": "h014",
+      "category": "redirect",
+      "phrasing": "plain",
+      "gold": [
+        "200.2"
+      ],
+      "supported": true,
+      "answer": "There is no national Medicare coverage rule for nebulized beta adrenergic agonist therapy such as levalbuterol for COPD. CMS decided a national coverage determination was not appropriate, so whether it is covered is decided by your local Medicare Administrative Contractor, either through a local coverage determination or case by case. Check the local coverage determination for your region or ask your contractor.",
+      "conditions": [
+        "Coverage is set locally by the Medicare Administrative Contractor through a local coverage determination or case-by-case review, not by a national rule."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-200.2#item_service_description-0",
+          "quote": "More recently, levalbuterol, the (R) enantiomer of racemic albuterol, has been used in some patient populations."
+        },
+        {
+          "chunk_id": "NCD-200.2#indications_limitations-0",
+          "quote": "After examining the available medical evidence, the Centers for Medicare & Medicaid Services determines that no national coverage determination is appropriate at this time."
+        },
+        {
+          "chunk_id": "NCD-200.2#indications_limitations-0",
+          "quote": "Section 1862(a)(1)(A) of the Social Security Act decisions should be made by local Medicare Administrative Contractors through a local coverage determination process or case-by-case adjudication."
+        }
+      ],
+      "context_chunks": [
+        "NCD-200.2#item_service_description-0",
+        "NCD-240.9#indications_limitations-5",
+        "NCD-240.9#indications_limitations-0",
+        "NCD-200.2#indications_limitations-0",
+        "NCD-260.3.1#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "200.2"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 4464,
+      "cost_usd": 0.0247,
+      "served_by": "claude-opus-5-5",
+      "request_id": "4e246b03f1b0"
+    },
+    {
+      "id": "h015",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "160.25"
+      ],
+      "supported": true,
+      "answer": "No. Medicare does not cover multiple-seizure electroconvulsive therapy (MECT), where several seizures are induced in one session. The national coverage determination says its effectiveness has not been verified and studies show an increased risk of side effects, so it is not considered reasonable and necessary.",
+      "conditions": [],
+      "citations": [
+        {
+          "chunk_id": "NCD-160.25#indications_limitations-0",
+          "quote": "Accordingly, MECT cannot be considered reasonable and necessary and is not covered by the Medicare program."
+        },
+        {
+          "chunk_id": "NCD-160.25#indications_limitations-0",
+          "quote": "The clinical effectiveness of the multiple-seizure electroconvulsive therapy has not been verified by scientifically controlled studies."
+        },
+        {
+          "chunk_id": "NCD-160.25#indications_limitations-0",
+          "quote": "In addition, studies have demonstrated an increased risk of adverse effects with multiple seizures."
+        }
+      ],
+      "context_chunks": [
+        "NCD-160.25#indications_limitations-0",
+        "NCD-220.6.9#indications_limitations-0",
+        "NCD-20.35#indications_limitations-1",
+        "NCD-160.18#indications_limitations-0",
+        "NCD-30.5#item_service_description-0",
+        "NCD-20.35#indications_limitations-0",
+        "NCD-30.5#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "160.25"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 3041,
+      "cost_usd": 0.02098,
+      "served_by": "claude-opus-5-5",
+      "request_id": "4c3effec5d66"
+    },
+    {
+      "id": "h016",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "240.1"
+      ],
+      "supported": true,
+      "answer": "Yes, but only in limited cases. For services on or after January 1, 2004, Medicare covers lung volume reduction surgery for severe emphysema only when the patient, the surgical approach, the facility and a required pre- and post-surgery program all meet specific national criteria. All other uses are not covered.",
+      "conditions": [
+        "The surgery must remove damaged lung on both sides with stapling, done through median sternotomy or video-assisted thoracoscopic surgery.",
+        "The history and physical exam must be consistent with emphysema.",
+        "BMI must be 31.1 or less for men, or 32.3 or less for women.",
+        "The patient must be stable on 20 mg or less of prednisone (or equivalent) daily.",
+        "A high-resolution CT scan must show emphysema in both lungs.",
+        "Before rehabilitation, FEV1 must be 45% of predicted or less (and at least 15% of predicted if age 70 or older).",
+        "Total lung capacity must be at least 100% of predicted, and residual volume at least 150% of predicted, after bronchodilator.",
+        "Before rehabilitation, PCO2 must be 60 mm Hg or less (55 or less if one mile above sea level), and PO2 at least 45 mm Hg on room air (at least 30 if one mile above sea level).",
+        "A cardiologist must approve the surgery if certain heart problems are present, such as unstable angina, LVEF under 45%, or certain arrhythmias.",
+        "The facility must be certified by the Joint Commission under the LVRS Disease Specific Care Certification Program, or be an approved Medicare lung or heart-lung transplant hospital. CMS keeps a list of approved facilities on its website.",
+        "Before surgery, the patient must complete 16 to 20 sessions over 6 to 10 weeks, each at least 2 hours.",
+        "After surgery, the patient must complete 6 to 10 sessions, each at least 2 hours, within 8 to 9 weeks of the surgery.",
+        "The surgery is not covered if the patient's characteristics carry a high risk of complications or death around the time of surgery.",
+        "The surgery is not covered if the disease is unsuitable for LVRS.",
+        "The surgery is not covered if the patient is likely unable to complete the required pre- and post-surgery program.",
+        "The surgery is not covered for the high-risk group with FEV1 of 20% of predicted or less plus either evenly spread emphysema on CT or diffusing capacity of 20% of predicted or less.",
+        "Any other indication not specified in the NCD is not covered."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-240.1#item_service_description-0",
+          "quote": "Medicare-covered LVRS approaches are limited to bilateral excision of a damaged lung with stapling performed via median sternotomy or video-assisted thoracoscopic surgery."
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-0",
+          "quote": "Effective for services performed on or after January 1, 2004 Medicare will only consider LVRS reasonable and necessary when all of the following requirements are met"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-0",
+          "quote": "Consistent with emphysema"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-0",
+          "quote": "BMI, ≤31.1 kg/m2 (men) or ≤ 32.3 kg/m2 (women)"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-0",
+          "quote": "Stable with ≤ 20 mg prednisone (or equivalent) qd"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-0",
+          "quote": "High Resolution Computer Tomography (HRCT) scan evidence of bilateral emphysema"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-0",
+          "quote": "Forced expiratory volume in one second (FEV1) ≤ 45% predicted ≥ 15% predicted if age ≥ 70 years)"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-0",
+          "quote": "Total lung capacity (TLC) ≥ 100% predicted post-bronchodilator"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-0",
+          "quote": "Residual volume (RV) ≥ 150% predicted post-bronchodilator"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-0",
+          "quote": "PCO2, ≤ 60 mm Hg (PCO2, ≤ 55 mm Hg if 1-mile above sea level)"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-0",
+          "quote": "PO2, ≥ 45 mm Hg on room air (PO2, ≥ 30 mm Hg if 1-mile above sea level)"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-0",
+          "quote": "Approval for surgery by cardiologist if any of the following are present"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-2",
+          "quote": "(1) certified by the Joint Commission on Accreditation of Healthcare Organizations (Joint Commission) under the LVRS Disease Specific Care Certification Program"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-2",
+          "quote": "(2) approved as Medicare lung or heart-lung transplantation hospitals."
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-2",
+          "quote": "A list of approved facilities and their approval dates will be listed and maintained on the CMS Web site"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-3",
+          "quote": "The program must include a 6- to 10-week series of at least 16, and no more than 20, preoperative sessions, each lasting a minimum of 2 hours."
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-3",
+          "quote": "It must also include at least 6, and no more than 10, postoperative sessions, each lasting a minimum of 2 hours, within 8 to 9 weeks of the LVRS."
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-3",
+          "quote": "Patient characteristics carry a high risk for perioperative morbidity and/or mortality;"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-3",
+          "quote": "The disease is unsuitable for LVRS;"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-3",
+          "quote": "Medical conditions or other circumstances make it likely that the patient will be unable to complete the preoperative and postoperative pulmonary diagnostic and therapeutic program required for surgery;"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-4",
+          "quote": "The patient presents with FEV1 ≤ 20% of predicted value, and either homogeneous distribution of emphysema on CT scan, or carbon monoxide diffusing capacity of ≤ 20% of predicted value (high-risk group identified October 2001 by the NETT); or"
+        },
+        {
+          "chunk_id": "NCD-240.1#indications_limitations-4",
+          "quote": "All other indications for LVRS not otherwise specified remain noncovered."
+        }
+      ],
+      "context_chunks": [
+        "NCD-240.1#item_service_description-0",
+        "NCD-240.1#indications_limitations-0",
+        "NCD-240.1#indications_limitations-2",
+        "NCD-240.1#indications_limitations-4",
+        "NCD-240.1#indications_limitations-3"
+      ],
+      "cited_ncds": [
+        "240.1"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 26546,
+      "cost_usd": 0.08608,
+      "served_by": "claude-opus-5-5",
+      "request_id": "3186edfef32e"
+    },
+    {
+      "id": "h017",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "40.7"
+      ],
+      "supported": true,
+      "answer": "No. Pulsatile IV insulin therapy is a form of outpatient intravenous insulin therapy (OIVIT), and Medicare does not cover it nationally for any indication for dates of service on and after December 23, 2009. Separate diabetes services, such as an insulin pump used at home, are covered under their own national coverage determinations and are not part of this decision.",
+      "conditions": [
+        "The non-coverage applies to claims with dates of service on and after December 23, 2009.",
+        "Every service that makes up an OIVIT regimen is non-covered when it is furnished as part of that regimen.",
+        "Individual parts of the therapy can be covered under other Medicare determinations when they are used in conventional treatment, for example the NCDs for home blood glucose monitors, blood glucose testing and infusion pumps."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-40.7#item_service_description-0",
+          "quote": "Pulsatile Intravenous Insulin Treatment (PIVIT), Pulse Insulin Therapy (PIT), and Pulsatile Therapy (PT)"
+        },
+        {
+          "chunk_id": "NCD-40.7#indications_limitations-0",
+          "quote": "Therefore, CMS determines that OIVIT is not reasonable and necessary for any indication under section 1862(a)(1)(A) of the Social Security Act."
+        },
+        {
+          "chunk_id": "NCD-40.7#indications_limitations-0",
+          "quote": "Effective for claims with dates of service on and after December 23, 2009"
+        },
+        {
+          "chunk_id": "NCD-40.7#indications_limitations-0",
+          "quote": "Services comprising an Outpatient Intravenous Insulin Therapy regimen are nationally non-covered under Medicare when furnished pursuant to an OIVIT regimen (see subsection A. above)."
+        },
+        {
+          "chunk_id": "NCD-40.7#indications_limitations-0",
+          "quote": "Coverage for such other uses may be determined by other local or national Medicare determinations, and do not pertain to OIVIT."
+        },
+        {
+          "chunk_id": "NCD-40.7#indications_limitations-0",
+          "quote": "For example, see Pub. 100-03, NCD Manual, Section 40.2, Home Blood Glucose Monitors, Section 40.3, Closed-loop Blood Glucose Control Devices (CBGCD), Section 190.20, Blood Glucose Testing, and Section 280.14, Infusion Pumps"
+        },
+        {
+          "chunk_id": "NCD-280.14#indications_limitations-1",
+          "quote": "Continuous subcutaneous insulin infusion (CSII) and related drugs/supplies are covered as medically reasonable and necessary in the home setting for the treatment of diabetic patients who:"
+        }
+      ],
+      "context_chunks": [
+        "NCD-40.7#item_service_description-0",
+        "NCD-40.7#indications_limitations-0",
+        "NCD-280.14#indications_limitations-1",
+        "NCD-40.3#indications_limitations-0",
+        "NCD-40.4#indications_limitations-0",
+        "NCD-280.14#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "280.14",
+        "40.7"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 7830,
+      "cost_usd": 0.034916,
+      "served_by": "claude-opus-5-5",
+      "request_id": "88e33aabe8cf"
+    },
+    {
+      "id": "h018",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "230.7"
+      ],
+      "supported": true,
+      "answer": "Generally no. Medicare excludes a water softener used with home dialysis as not reasonable and necessary, because it does not adequately remove hazardous heavy metal contaminants. The only exception is a softener used to pretreat water going into a reverse osmosis (RO) purification unit, when specific conditions are met.",
+      "conditions": [
+        "The manufacturer of the RO unit has set standards for the quality of water that enters the RO unit.",
+        "Your water has been shown to be of lower quality than the RO unit requires.",
+        "The softener is used only to soften water entering the RO unit, so it is used only for dialysis.",
+        "The softener does not have to be built into the RO unit, but it must be an integral part of the dialysis system."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-230.7#indications_limitations-1",
+          "quote": "Except as indicated below, a water softening system used in conjunction with home dialysis is excluded from coverage under Medicare as not being reasonable and necessary within the meaning of §1862(a)(1) of the Social Security Act."
+        },
+        {
+          "chunk_id": "NCD-230.7#indications_limitations-1",
+          "quote": "Such a system, in conjunction with a home dialysis unit, does not adequately remove the hazardous heavy metal contaminants (such as arsenic) which may be present in trace amounts."
+        },
+        {
+          "chunk_id": "NCD-230.7#indications_limitations-1",
+          "quote": "A water softening system may be covered when used to pretreat water to be purified by a RO unit for home dialysis where:"
+        },
+        {
+          "chunk_id": "NCD-230.7#indications_limitations-1",
+          "quote": "The manufacturer of the RO unit has set standards for the quality of water entering the RO"
+        },
+        {
+          "chunk_id": "NCD-230.7#indications_limitations-1",
+          "quote": "The patient's water is demonstrated to be of a lesser quality than required; and,"
+        },
+        {
+          "chunk_id": "NCD-230.7#indications_limitations-1",
+          "quote": "The softener is used only to soften water entering the RO unit, and thus, used only for dialysis."
+        },
+        {
+          "chunk_id": "NCD-230.7#indications_limitations-1",
+          "quote": "(The softener need not actually be built into the RO unit, but must be an integral part of the dialysis system.)"
+        }
+      ],
+      "context_chunks": [
+        "NCD-230.7#indications_limitations-2",
+        "NCD-230.7#indications_limitations-1",
+        "NCD-230.7#indications_limitations-0",
+        "NCD-110.15#indications_limitations-2",
+        "NCD-290.2#indications_limitations-0",
+        "NCD-110.15#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "230.7"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 6126,
+      "cost_usd": 0.031664,
+      "served_by": "claude-opus-5-5",
+      "request_id": "53eb33c71191"
+    },
+    {
+      "id": "h019",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "190.25"
+      ],
+      "supported": false,
+      "answer": "The national coverage determination excerpts provided don't address the AFP (alpha-fetoprotein) blood test or liver cancer monitoring for people with cirrhosis. The excerpts cover hepatitis C screening, adult liver transplantation, and HPV cervical cancer screening, none of which set coverage for an AFP test. A reviewer would need to check a source beyond these excerpts.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-210.13#item_service_description-0",
+        "NCD-260.1#indications_limitations-0",
+        "NCD-260.1#indications_limitations-1",
+        "NCD-210.13#indications_limitations-0",
+        "NCD-210.2.1#item_service_description-0",
+        "NCD-210.2.1#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 4080,
+      "cost_usd": 0.023804,
+      "served_by": "claude-opus-5-5",
+      "request_id": "be677cd22334"
+    },
+    {
+      "id": "h020",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "170.2"
+      ],
+      "supported": true,
+      "answer": "Melodic intonation therapy can be covered by Medicare, but only for patients with nonfluent aphasia (difficulty producing speech) who have not responded to conventional speech therapy. It must also meet the general coverage conditions for speech pathology services. Your husband's speech therapist or doctor would need to show he fits these criteria.",
+      "conditions": [
+        "The patient must have nonfluent aphasia.",
+        "The patient must have been unresponsive to conventional therapy.",
+        "The conditions for coverage of speech pathology services must be met."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-170.2#indications_limitations-0",
+          "quote": "Melodic intonation therapy is a covered service only for nonfluent aphasic patients unresponsive to conventional therapy, and only when the conditions for coverage of speech pathology services are met."
+        }
+      ],
+      "context_chunks": [
+        "NCD-170.2#indications_limitations-0",
+        "NCD-170.2#item_service_description-0",
+        "NCD-30.1#indications_limitations-0",
+        "NCD-170.3#indications_limitations-0",
+        "NCD-270.1#indications_limitations-1",
+        "NCD-270.1#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "170.2"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 3127,
+      "cost_usd": 0.01904,
+      "served_by": "claude-opus-5-5",
+      "request_id": "401498092d14"
+    },
+    {
+      "id": "h021",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "130.3"
+      ],
+      "supported": true,
+      "answer": "Yes. Medicare covers chemical aversion therapy for alcoholism when it is determined to be reasonable and necessary for the individual patient, and a physician should certify that it is appropriate in the individual case. Inpatient hospital care for this therapy is covered when medically necessary, but the physician must document why the inpatient admission is needed.",
+      "conditions": [
+        "The therapy must be determined reasonable and necessary for the individual patient.",
+        "A physician should certify that chemical aversion therapy is appropriate for the individual patient.",
+        "Inpatient hospital coverage is available only when it is medically necessary to receive the therapy as an inpatient.",
+        "For an inpatient admission, the physician must document the need for inpatient hospital admission in the individual case.",
+        "Follow-up treatments can generally be provided on an outpatient basis.",
+        "Patients receiving the drugs used in this therapy need to be kept under medical observation.",
+        "A/MACs decide reasonableness and necessity and the need for inpatient level of care based on accepted medical practice; in hospitals under QIO review, QIO determinations are binding."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-130.3#indications_limitations-0",
+          "quote": "Therefore, if chemical aversion therapy for treatment of alcoholism is determined to be reasonable and necessary for an individual patient, it is covered under Medicare."
+        },
+        {
+          "chunk_id": "NCD-130.3#indications_limitations-0",
+          "quote": "a physician should certify to the appropriateness of chemical aversion therapy in the individual case"
+        },
+        {
+          "chunk_id": "NCD-130.3#indications_limitations-0",
+          "quote": "When it is medically necessary for a patient to receive chemical aversion therapy as a hospital inpatient, coverage for care in that setting is available."
+        },
+        {
+          "chunk_id": "NCD-130.3#indications_limitations-0",
+          "quote": "Thus, where a patient is admitted as an inpatient for receipt of chemical aversion therapy, there must be documentation by the physician of the need in the individual case for the inpatient hospital admission."
+        },
+        {
+          "chunk_id": "NCD-130.3#indications_limitations-0",
+          "quote": "Follow-up treatments for chemical aversion therapy can generally be provided on an outpatient basis."
+        },
+        {
+          "chunk_id": "NCD-130.3#item_service_description-0",
+          "quote": "Accordingly, when these drugs are being employed in conjunction with this therapy, patients undergoing this treatment need to be kept under medical observation."
+        },
+        {
+          "chunk_id": "NCD-130.3#indications_limitations-1",
+          "quote": "Decisions regarding reasonableness and necessity of treatment and the need for an inpatient hospital level of care should be made by A/MACs based on accepted medical practice with the advice of their medical consultant."
+        }
+      ],
+      "context_chunks": [
+        "NCD-130.3#indications_limitations-0",
+        "NCD-130.3#item_service_description-0",
+        "NCD-130.4#indications_limitations-0",
+        "NCD-130.3#indications_limitations-1",
+        "NCD-130.4#item_service_description-0"
+      ],
+      "cited_ncds": [
+        "130.3"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 7260,
+      "cost_usd": 0.030672,
+      "served_by": "claude-opus-5-5",
+      "request_id": "2458f236b07d"
+    },
+    {
+      "id": "h022",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "20.27"
+      ],
+      "supported": true,
+      "answer": "No. Medicare does not pay for a cardiointegram (CIG), including when it is used as a substitute for a stress test or thallium stress test. The device is still considered investigational, pending more data on how well it works as a diagnostic tool.",
+      "conditions": [
+        "Program payment may not be made for cardiointegram use because the device is considered investigational.",
+        "This is a longstanding national coverage determination; the effective date of the current version has not been posted."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-20.27#indications_limitations-0",
+          "quote": "Because this device is still considered investigational pending additional data on its clinical efficacy/sensitivity and value as a diagnostic tool, program payment may not be made for its use at this time."
+        },
+        {
+          "chunk_id": "NCD-20.27#item_service_description-0",
+          "quote": "This procedure is used primarily as a substitute for Exercise Tolerance Testing with Thallium Imaging in patients for whom a resting EKG may be inadequate to identify changes compatible with coronary artery disease."
+        }
+      ],
+      "context_chunks": [
+        "NCD-20.27#indications_limitations-0",
+        "NCD-20.27#item_service_description-0",
+        "NCD-20.24#indications_limitations-0",
+        "NCD-300.1#indications_limitations-1",
+        "NCD-220.6.1#indications_limitations-2",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-220.6.1#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "20.27"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 3903,
+      "cost_usd": 0.023008,
+      "served_by": "claude-opus-5-5",
+      "request_id": "7202e0beeda1"
+    },
+    {
+      "id": "h023",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "160.16"
+      ],
+      "supported": true,
+      "answer": "No. Medicare's national coverage policy says VAX-D (vertebral axial decompression) is not covered, because there is not enough scientific data to show it works. This policy has been in effect since April 15, 1997.",
+      "conditions": [
+        "VAX-D is a traction treatment on a special table used for pain relief from lumbar disk problems; this treatment is not covered by Medicare."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-160.16#indications_limitations-0",
+          "quote": "Therefore, VAX-D is not covered by Medicare."
+        },
+        {
+          "chunk_id": "NCD-160.16#indications_limitations-0",
+          "quote": "There is insufficient scientific data to support the benefits of this technique."
+        },
+        {
+          "chunk_id": "NCD-160.16#item_service_description-0",
+          "quote": "Vertebral axial decompression is performed for symptomatic relief of pain associated with lumbar disk problems."
+        }
+      ],
+      "context_chunks": [
+        "NCD-160.16#indications_limitations-0",
+        "NCD-160.16#item_service_description-0",
+        "NCD-150.13#indications_limitations-0",
+        "NCD-30.3.3#indications_limitations-0",
+        "NCD-150.13#indications_limitations-4"
+      ],
+      "cited_ncds": [
+        "160.16"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 3341,
+      "cost_usd": 0.019896,
+      "served_by": "claude-opus-5-5",
+      "request_id": "08063cbb712d"
+    },
+    {
+      "id": "h024",
+      "category": "answerable",
+      "phrasing": "policy",
+      "gold": [
+        "220.5"
+      ],
+      "supported": true,
+      "answer": "Yes. Under the Ultrasound Diagnostic Procedures NCD (220.5), thyroid echography (A-Mode) and thyroid sonography (B-Scan) are on the Category I list, which Medicare covers. The NCD notes that contractor medical consultants may periodically review claims to make sure the test was medically appropriate.",
+      "conditions": [
+        "The thyroid ultrasound must be one of the listed Category I procedures: Thyroid Echography (A-Mode) or Thyroid Sonography (B-Scan).",
+        "Claims may be periodically reviewed by contractor medical consultants to confirm the technique was medically appropriate and the general indications were met."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-220.5#item_service_description-0",
+          "quote": "Medicare coverage is extended to the procedures listed in Category I."
+        },
+        {
+          "chunk_id": "NCD-220.5#indications_limitations-1",
+          "quote": "- Thyroid Echography (A-Mode)."
+        },
+        {
+          "chunk_id": "NCD-220.5#indications_limitations-1",
+          "quote": "- Thyroid Sonography (B-Scan)."
+        },
+        {
+          "chunk_id": "NCD-220.5#item_service_description-0",
+          "quote": "Periodic claims review by the A/Medicare Administrative Contractor (A/MAC) medical consultants should be conducted to ensure that the techniques are medically appropriate and the general indications specified in these categories are met."
+        }
+      ],
+      "context_chunks": [
+        "NCD-220.5#item_service_description-0",
+        "NCD-220.13#indications_limitations-0",
+        "NCD-220.6.17#indications_limitations-1",
+        "NCD-220.10#indications_limitations-0",
+        "NCD-10.1#indications_limitations-0",
+        "NCD-220.5#indications_limitations-1",
+        "NCD-220.5#indications_limitations-0",
+        "NCD-220.6.17#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "220.5"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 4644,
+      "cost_usd": 0.032564,
+      "served_by": "claude-opus-5-5",
+      "request_id": "f0d2fb2abaa0"
+    },
+    {
+      "id": "h025",
+      "category": "conditions",
+      "phrasing": "policy",
+      "gold": [
+        "70.3"
+      ],
+      "supported": true,
+      "answer": "No. Under NCD 70.3, for services to be covered as incident to the physician's services, the auxiliary personnel must be members of the physician's office staff, not the nursing home's staff. The physician must also have performed a personal professional service that the staff's services are part of, and the office must be a separate area used only as the physician's office.",
+      "conditions": [
+        "The auxiliary personnel must be members of the physician's office staff, not the institution's staff.",
+        "The cost of supplies must be an expense of the physician's office practice.",
+        "The office must be a separately identified part of the facility used only as the physician's office; services outside that area follow the rules for services outside the office setting.",
+        "Services by the physician's employees outside the office area must be directly supervised by the physician; the physician being somewhere in the facility is not enough.",
+        "Supervision alone is not enough: the physician must perform or have performed a personal professional service to the patient that the staff's services are an incidental part of.",
+        "Services, supplies and equipment outside the scope of those commonly furnished in physicians' offices generally cannot be reimbursed, even if furnished in the institutional office.",
+        "The physician's office practice must be kept distinct from the institution, especially when the physician is the administrator or owner of the facility.",
+        "The MAC will carefully evaluate claims for many patients seen in a short period or frequent services to the same patient to make sure payment is only for reasonable and necessary services."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-70.3#indications_limitations-0",
+          "quote": "the auxiliary medical personnel must be members of the office staff rather than of the institution’s staff, and the cost of supplies must represent an expense to the physician’s office practice."
+        },
+        {
+          "chunk_id": "NCD-70.3#item_service_description-0",
+          "quote": "A physician's office within an institution must be confined to a separately identified part of the facility which is used solely as the physician's office and cannot be construed to extend throughout the entire institution."
+        },
+        {
+          "chunk_id": "NCD-70.3#item_service_description-0",
+          "quote": "Thus, services performed outside the \"office\" area would be subject to the coverage rules applicable to services furnished outside the office setting."
+        },
+        {
+          "chunk_id": "NCD-70.3#indications_limitations-0",
+          "quote": "Finally, services performed by the employees of the physician outside the “office” area must be directly supervised by the physician; his presence in the facility as a whole would not suffice to meet this requirement."
+        },
+        {
+          "chunk_id": "NCD-70.3#indications_limitations-1",
+          "quote": "in addition to supervision, the physician must perform or have performed a personal professional service to the patient to which the services of the auxiliary personnel could be considered an incidental part."
+        },
+        {
+          "chunk_id": "NCD-70.3#indications_limitations-0",
+          "quote": "When his office is located within a facility, a physician may not be reimbursed for services, supplies, and use of equipment which fall outside the scope of services “commonly furnished” in physician’s offices generally, even though such services may be furnished in his institutional office."
+        },
+        {
+          "chunk_id": "NCD-70.3#indications_limitations-0",
+          "quote": "Additionally, make a distinction between the physician’s office practice and the institution, especially when the physician is administrator or owner of the facility."
+        },
+        {
+          "chunk_id": "NCD-70.3#indications_limitations-1",
+          "quote": "claims for physicians’ services rendered under such circumstances would require careful evaluation by the MAC to assure that payment is made only for services that are reasonable and necessary."
+        }
+      ],
+      "context_chunks": [
+        "NCD-70.3#item_service_description-0",
+        "NCD-70.3#indications_limitations-0",
+        "NCD-70.3#indications_limitations-1",
+        "NCD-240.7#indications_limitations-1",
+        "NCD-240.7#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "70.3"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 9278,
+      "cost_usd": 0.03676,
+      "served_by": "claude-opus-5-5",
+      "request_id": "630a8f26bc46"
+    },
+    {
+      "id": "h026",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "10.1"
+      ],
+      "supported": true,
+      "answer": "When cataract is the only diagnosis, Medicare generally covers one comprehensive eye examination plus one scan to measure the lens implant: an A-scan, or a B-scan if medically justified. Additional tests are denied unless there is another diagnosis and the medical need is fully documented. If you switch surgeons or delay surgery, another exam by the operating surgeon may be covered if the contractor's medical staff finds it reasonable and necessary.",
+      "conditions": [
+        "Only one comprehensive eye examination is routinely covered, or a combination of brief/intermediate exams that does not exceed the charge of a comprehensive exam.",
+        "One A-scan is covered, or a B-scan instead if medically justified (for example, a dense cataract).",
+        "Other tests are covered only with an additional diagnosis and full documentation of medical need.",
+        "If surgery is delayed or done by a different physician, a repeat exam by the operating physician may be covered if the contractor's medical staff considers it reasonable and necessary.",
+        "Endothelial cell photography, when its criteria are met and cataract is the only visual problem, is covered as part of the presurgical eye exam, not in addition to it."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-10.1#indications_limitations-0",
+          "quote": "Accordingly, where the only diagnosis is cataract(s), Medicare does not routinely cover testing other than one comprehensive eye examination (or a combination of a brief/intermediate examination not to exceed the charge of a comprehensive examination) and an A-scan or, if medically justified, a B-scan."
+        },
+        {
+          "chunk_id": "NCD-10.1#indications_limitations-0",
+          "quote": "For patients with a dense cataract, an ultrasound B-scan may be used."
+        },
+        {
+          "chunk_id": "NCD-10.1#indications_limitations-0",
+          "quote": "Claims for additional tests are denied as not reasonable and necessary unless there is an additional diagnosis and the medical need for the additional tests is fully documented."
+        },
+        {
+          "chunk_id": "NCD-10.1#indications_limitations-0",
+          "quote": "In these situations, it may be medically appropriate for the operating physician to conduct another examination."
+        },
+        {
+          "chunk_id": "NCD-10.1#indications_limitations-0",
+          "quote": "To the extent the additional tests are considered reasonable and necessary by A/B Medicare Administrative Contractor's medical staff, they are covered."
+        },
+        {
+          "chunk_id": "NCD-80.8#indications_limitations-0",
+          "quote": "When a pre-surgical examination for cataract surgery is performed and the conditions of this section are met, if the only visual problem is cataracts, endothelial cell photography is covered as part of the presurgical comprehensive eye examination or combination brief/intermediate examination provided prior to cataract surgery, and not in addition to it."
+        }
+      ],
+      "context_chunks": [
+        "NCD-10.1#indications_limitations-0",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-10.1#indications_limitations-1",
+        "NCD-80.8#indications_limitations-0",
+        "NCD-190.9#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "10.1",
+        "80.8"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 7726,
+      "cost_usd": 0.0331,
+      "served_by": "claude-opus-5-5",
+      "request_id": "ddec38a7cda8"
+    },
+    {
+      "id": "h027",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "30.2"
+      ],
+      "supported": true,
+      "answer": "No. Thermogenic (fever) therapy is not covered for rheumatoid arthritis or any other condition, because Medicare does not consider it reasonable and necessary for treating an illness or injury. If a patient needs an inpatient hospital stay for other covered services, the stay itself can still be paid, but the fever therapy given during it cannot.",
+      "conditions": [
+        "Fever therapy is not paid no matter how the fever is induced, because it is not scientifically accepted for treating any specific disease.",
+        "An inpatient stay that is reasonable and necessary for other covered services is not excluded just because fever therapy was also given during that stay."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-30.2#item_service_description-0",
+          "quote": "Thermogenic therapy which is the production of artificial fever has been in use since 1919 in the treatment of certain types of resistant infectious diseases, rheumatoid arthritis and Sydenham's chorea."
+        },
+        {
+          "chunk_id": "NCD-30.2#indications_limitations-0",
+          "quote": "Therefore, thermogenic therapy is not considered reasonable and necessary for the treatment of an illness or injury as required by section 1862(a)(1) of the Act."
+        },
+        {
+          "chunk_id": "NCD-30.2#indications_limitations-0",
+          "quote": "Regardless of the medium by which the fever is induced, this modality is not scientifically accepted for the treatment of any specific disease."
+        },
+        {
+          "chunk_id": "NCD-30.2#indications_limitations-0",
+          "quote": "(Of course, where other covered services are needed and it would be reasonable and necessary that they be furnished on an inpatient hospital basis, payment would not be excluded for the inpatient stay, notwithstanding the fact that reimbursement may not be made for thermogenic therapy furnished during the hospital stay.)"
+        }
+      ],
+      "context_chunks": [
+        "NCD-30.2#item_service_description-0",
+        "NCD-110.12#indications_limitations-0",
+        "NCD-30.2#indications_limitations-0",
+        "NCD-110.14#indications_limitations-0",
+        "NCD-30.1#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "30.2"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 5819,
+      "cost_usd": 0.024804,
+      "served_by": "claude-opus-5-5",
+      "request_id": "14c098cffefb"
+    },
+    {
+      "id": "h028",
+      "category": "answerable",
+      "phrasing": "plain",
+      "gold": [
+        "190.7"
+      ],
+      "supported": true,
+      "answer": "No. Medicare considers human tumor drug sensitivity assays, lab tests that check how a patient's tumor cells respond to chemotherapy drugs, experimental, so they are not covered. This national policy has been in effect since 07/01/1996.",
+      "conditions": [
+        "Not covered: human tumor drug sensitivity assays are considered experimental.",
+        "Not covered: assays that test drugs on tumor microorgans rather than on clones grown from single cells are also considered experimental."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-190.7#indications_limitations-0",
+          "quote": "Human tumor drug sensitivity assays are considered experimental, and therefore, not covered under Medicare at this time."
+        },
+        {
+          "chunk_id": "NCD-190.7#indications_limitations-0",
+          "quote": "The clinical application of the assay, based on testing in tumor microorgans rather than in clones derived from single cells, is considered experimental, and therefore, not covered under Medicare at this time."
+        }
+      ],
+      "context_chunks": [
+        "NCD-190.7#indications_limitations-0",
+        "NCD-90.2#indications_limitations-2",
+        "NCD-210.1#indications_limitations-0",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-190.8#indications_limitations-0",
+        "NCD-90.2#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "190.7"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 6075,
+      "cost_usd": 0.027128,
+      "served_by": "claude-opus-5-5",
+      "request_id": "6cb8208791ce"
+    },
+    {
+      "id": "h029",
+      "category": "conditions",
+      "phrasing": "plain",
+      "gold": [
+        "190.16"
+      ],
+      "supported": true,
+      "answer": "Generally no, not for routine pre-surgery screening alone. Medicare's national policy says testing before a procedure is generally considered medically necessary only when there are signs or symptoms of a bleeding or clotting problem, or a personal history of bleeding, clotting, or a related condition. A hospital or clinic policy requiring the test does not by itself justify coverage.",
+      "conditions": [
+        "Pre-procedure PTT testing is generally covered only if the patient has signs or symptoms of a bleeding or clotting abnormality.",
+        "It may also be covered if the patient has a personal history of bleeding, thrombosis, or a condition associated with a coagulopathy.",
+        "Hospital or clinic protocols requiring the test cannot alone justify coverage.",
+        "The policy also describes pre-procedure PTT for patients with a personal or family history of bleeding or who are on heparin therapy."
+      ],
+      "citations": [
+        {
+          "chunk_id": "NCD-190.16#indications_limitations-2",
+          "quote": "Testing prior to any medical intervention associated with a risk of bleeding and thrombosis (other than thrombolytic therapy) will generally be considered medically necessary only where there are signs or symptoms of a bleeding or thrombotic abnormality or a personal history of bleeding, thrombosis or a condition associated with a coagulopathy."
+        },
+        {
+          "chunk_id": "NCD-190.16#indications_limitations-2",
+          "quote": "Hospital/clinic-specific policies, protocols, etc., in and of themselves, cannot alone justify coverage."
+        },
+        {
+          "chunk_id": "NCD-190.16#indications_limitations-1",
+          "quote": "An example is as follows: evaluation prior to invasive procedures or operations of patients with personal or family history of bleeding or who are on heparin therapy."
+        }
+      ],
+      "context_chunks": [
+        "NCD-190.16#indications_limitations-2",
+        "NCD-190.16#indications_limitations-1",
+        "NCD-190.17#indications_limitations-2",
+        "NCD-100.10#indications_limitations-0",
+        "NCD-10.1#indications_limitations-0",
+        "NCD-190.16#indications_limitations-0",
+        "NCD-190.17#indications_limitations-0"
+      ],
+      "cited_ncds": [
+        "190.16"
+      ],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 5574,
+      "cost_usd": 0.028648,
+      "served_by": "claude-opus-5-5",
+      "request_id": "f77100b31937"
+    },
+    {
+      "id": "h030",
+      "category": "unanswerable",
+      "phrasing": "plain",
+      "gold": [],
+      "supported": false,
+      "answer": "The national coverage determination excerpts provided don't address dentures, so they can't tell you whether Medicare will pay for them. Please check your own plan documents or contact Medicare or your plan directly for an answer about dentures.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-260.3.1#indications_limitations-0",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-150.13#indications_limitations-0",
+        "NCD-80.11#indications_limitations-0",
+        "NCD-100.1#indications_limitations-1",
+        "NCD-100.1#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 1631,
+      "cost_usd": 0.020652,
+      "served_by": "claude-opus-5-5",
+      "request_id": "d25341ecbf4f"
+    },
+    {
+      "id": "h031",
+      "category": "unanswerable",
+      "phrasing": "plain",
+      "gold": [],
+      "supported": false,
+      "answer": "The coverage policies provided here do not address whether Medicare pays for a wig after chemotherapy-related hair loss. The only related excerpts cover scalp cooling during chemotherapy to prevent hair loss and hair analysis testing, which are different services. Please check with Medicare or your plan's own coverage documents for information about wigs.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-110.6#indications_limitations-0",
+        "NCD-190.6#indications_limitations-0",
+        "NCD-110.6#item_service_description-0",
+        "NCD-250.4#indications_limitations-0",
+        "NCD-300.1#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 2849,
+      "cost_usd": 0.01456,
+      "served_by": "claude-opus-5-5",
+      "request_id": "5c9e95a9a088"
+    },
+    {
+      "id": "h032",
+      "category": "unanswerable",
+      "phrasing": "plain",
+      "gold": [],
+      "supported": false,
+      "answer": "The policy excerpts provided don't cover ambulance transportation to the emergency room, so this can't be answered from these national coverage determinations. Please check Medicare's ambulance coverage rules or your plan's own documents, or ask a reviewer to pull the relevant policy.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-110.7#indications_limitations-1",
+        "NCD-220.9#indications_limitations-0",
+        "NCD-220.10#indications_limitations-0",
+        "NCD-260.3.1#indications_limitations-0",
+        "NCD-20.36#indications_limitations-0",
+        "NCD-110.7#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 1963,
+      "cost_usd": 0.018404,
+      "served_by": "claude-opus-5-5",
+      "request_id": "908a56b0fa1d"
+    },
+    {
+      "id": "h033",
+      "category": "unanswerable",
+      "phrasing": "plain",
+      "gold": [],
+      "supported": false,
+      "answer": "The national coverage determination excerpts provided don't address whether Medicare covers a private hospital room. The hospital beds policy here is about medically necessary hospital beds, not private rooms, so it doesn't answer this question. The reviewer should check Medicare's general inpatient hospital coverage rules or the patient's plan documents instead.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-130.2#indications_limitations-0",
+        "NCD-10.4#indications_limitations-0",
+        "NCD-110.7#indications_limitations-0",
+        "NCD-280.7#indications_limitations-0",
+        "NCD-130.6#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 2329,
+      "cost_usd": 0.018948,
+      "served_by": "claude-opus-5-5",
+      "request_id": "b77e253f071f"
+    },
+    {
+      "id": "h034",
+      "category": "unanswerable",
+      "phrasing": "plain",
+      "gold": [],
+      "supported": false,
+      "answer": "The national coverage determinations provided don't address gym memberships, so they can't tell you whether Medicare will pay for one. The excerpts cover other services, such as biofeedback therapy and mobility equipment, not fitness memberships. If you have a Medicare Advantage or other plan, check that plan's own documents or call the plan to ask about fitness benefits.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-260.3.1#indications_limitations-0",
+        "NCD-30.1#indications_limitations-0",
+        "NCD-300.1#indications_limitations-0",
+        "NCD-110.7#indications_limitations-1",
+        "NCD-280.3#item_service_description-0",
+        "NCD-110.7#indications_limitations-0",
+        "NCD-280.3#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 2422,
+      "cost_usd": 0.022136,
+      "served_by": "claude-opus-5-5",
+      "request_id": "b8656b855f23"
+    },
+    {
+      "id": "h035",
+      "category": "unanswerable",
+      "phrasing": "plain",
+      "gold": [],
+      "supported": false,
+      "answer": "The national coverage determinations provided don't state the dollar amount of the Medicare Part B deductible for this year. They only say the deductible is waived for certain preventive services, such as depression screening. For the current deductible amount, check official Medicare cost information or the beneficiary's Medicare documents.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-210.9#indications_limitations-0",
+        "NCD-210.4.1#indications_limitations-1",
+        "NCD-180.1#item_service_description-0",
+        "NCD-210.10#indications_limitations-4",
+        "NCD-210.6#indications_limitations-2",
+        "NCD-210.4.1#indications_limitations-0",
+        "NCD-180.1#indications_limitations-0",
+        "NCD-210.10#indications_limitations-0",
+        "NCD-210.6#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 2320,
+      "cost_usd": 0.02424,
+      "served_by": "claude-opus-5-5",
+      "request_id": "886eefc032c3"
+    },
+    {
+      "id": "h036",
+      "category": "unanswerable",
+      "phrasing": "plain",
+      "gold": [],
+      "supported": false,
+      "answer": "The coverage excerpts provided don't address the shingles vaccine, so national coverage determinations here can't answer this question. Please check the Medicare benefit policy or Part D drug plan documents for vaccine coverage, or ask a reviewer for the right source.",
+      "conditions": [],
+      "citations": [],
+      "context_chunks": [
+        "NCD-210.15#indications_limitations-1",
+        "NCD-110.9#indications_limitations-0",
+        "NCD-210.2.1#item_service_description-0",
+        "NCD-160.16#indications_limitations-0",
+        "NCD-100.10#indications_limitations-0",
+        "NCD-210.15#indications_limitations-0",
+        "NCD-210.2.1#indications_limitations-0"
+      ],
+      "cited_ncds": [],
+      "attempts": 1,
+      "problems": [],
+      "refused": false,
+      "downgraded": false,
+      "latency_ms": 2599,
+      "cost_usd": 0.0156,
+      "served_by": "claude-opus-5-5",
+      "request_id": "d656c402176c"
+    }
+  ]
+}
