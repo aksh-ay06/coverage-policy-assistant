@@ -5,12 +5,12 @@ material for the interview deep dive ("I chose X over Y because Z").
 
 Format: date, decision, alternatives considered, why, evidence (an eval run or link), what would change it.
 
-Entries marked **proposed** came from the initial scaffold. Confirm, change or reject each one
+Entries marked **proposed** are not settled yet. Implemented entries still need your reasoning in your own words; confirm, change or reject each one
 yourself, and rewrite it in your own words when you do. Interviewers will ask why.
 
 ---
 
-## 2026-12-05: Data source is CMS NCDs through the Coverage API (proposed)
+## 2026-12-05: Data source is CMS NCDs through the Coverage API
 
 - **Alternatives:** commercial payer medical policies (PDFs from Aetna, UHC and others); LCDs; synthetic policies.
 - **Why:** public, structured JSON with labelled sections and stable display IDs (good citation
@@ -20,7 +20,7 @@ yourself, and rewrite it in your own words when you do. Interviewers will ask wh
   limitation openly; LCDs or a payer PDF set are the natural v2.
 - **Would change if:** the eval saturates on NCDs, so that harder, messier documents are needed to show progress.
 
-## 2026-12-05: Chunk by NCD section, then by paragraph up to a size limit (proposed)
+## 2026-12-05: Chunk by NCD section, then by paragraph up to a size limit
 
 - **Alternatives:** fixed-size token windows with overlap; whole-document chunks.
 - **Why:** coverage rules live in specific sections ("Indications and Limitations"), and
@@ -28,13 +28,13 @@ yourself, and rewrite it in your own words when you do. Interviewers will ask wh
   rules in half.
 - **Evidence:** _to fill in after the first retrieval eval_. Compare max_chars at 800, 1500 and 3000.
 
-## 2026-12-05: BM25 is the baseline, not vector search (proposed)
+## 2026-12-05: BM25 is the baseline, not vector search
 
 - **Why:** every later retrieval change needs a baseline to beat. Coverage questions often
   contain exact terms (procedure names, conditions) where BM25 is strong.
 - **Next:** add embeddings plus reciprocal rank fusion, and keep it only if Recall@5 improves on paraphrased questions.
 
-## 2026-12-05: Hybrid retrieval (BM25 + dense, RRF k=60) is the default retriever (proposed)
+## 2026-12-05: Hybrid retrieval (BM25 + dense, RRF k=60) is the first stage (default until 2026-12-06, now under the reranker)
 
 - **Alternatives:** BM25 only; dense only; weighted score blending (alpha * BM25 + (1 - alpha) * cosine).
 - **Evidence** (33 answerable questions, [`evals/results/`](evals/results/)):
@@ -50,7 +50,7 @@ yourself, and rewrite it in your own words when you do. Interviewers will ask wh
 - **Would change if:** a reranker on top of hybrid recovers MRR without losing recall, or
   weighted RRF fixes TAVR without breaking the others.
 
-## 2026-12-05: Embedding model is bge-small-en-v1.5 (proposed, weakly supported)
+## 2026-12-05: Embedding model is bge-small-en-v1.5 (weakly supported)
 
 - **Alternatives tested:** all-MiniLM-L6-v2. Not tested: larger models and API embeddings.
 - **Evidence:** the two tie within the hybrid (0.96 plain recall@5 each). Each misses a different single question, which is within noise at n=25.
@@ -59,7 +59,7 @@ yourself, and rewrite it in your own words when you do. Interviewers will ask wh
   public leaderboard for embedding models). MiniLM indexes about 2x faster (85 s vs. 195 s for 1,040 chunks).
 - **Would change if:** a larger eval set separates them, or index time starts to matter.
 
-## 2026-12-05: Answering uses Claude Opus 5.5 with structured output, effort medium (proposed, no eval yet)
+## 2026-12-05: Answering uses Claude Opus 5.5 with structured output, effort medium
 
 - **Model:** `claude-opus-5-5` ($4 / $20 per 1M tokens). It can be overridden with
   `ANSWER_MODEL`. Estimated cost is about $0.04 per question, or $1.50 for the 40-question eval.
@@ -73,7 +73,7 @@ yourself, and rewrite it in your own words when you do. Interviewers will ask wh
 - **Server-side refusal fallback** (`fallbacks: "default"`): if the model declines, the API
   retries on a fallback model in the same call. `served_by` is logged.
 
-## 2026-12-05: Refusal is model-reported, enforced by the citation check (proposed)
+## 2026-12-05: Refusal is model-reported, enforced by the citation check
 
 - **Rule:** the model sets `supported`. A supported answer whose quotes don't appear verbatim
   gets one retry, with the failures fed back. If it still fails, it is downgraded to
@@ -84,7 +84,7 @@ yourself, and rewrite it in your own words when you do. Interviewers will ask wh
 - **Known gap:** the check proves a quote exists, not that the answer means what the quote
   says. That needs the faithfulness judge.
 
-## 2026-12-05: Every NCD in the context brings its coverage-rules section (proposed)
+## 2026-12-05: Every NCD in the context brings its coverage-rules section
 
 - **Trigger:** the first answer eval (40 questions, top-5 chunks) wrongly refused 4 of 33 answerable
   questions. In 2 (q018 depression screening, q021 hepatitis C screening) the right NCD was retrieved
@@ -116,7 +116,7 @@ yourself, and rewrite it in your own words when you do. Interviewers will ask wh
 - **Would change if:** the answer re-run doesn't recover q018 and q021, or the extra chunk lowers
   accuracy elsewhere.
 
-## 2026-12-06: Cross-encoder reranker over the hybrid top 20 (proposed, opt-in for now)
+## 2026-12-06: Cross-encoder reranker over the hybrid top 20 (default since 2026-12-06)
 
 - **Trigger:** after rules expansion, the 2 remaining answer-eval misses were ranking failures.
   Pulmonary rehab (q029, "breathing exercise program for my COPD") and TAVR (q030, "replace my heart
@@ -161,7 +161,7 @@ yourself, and rewrite it in your own words when you do. Interviewers will ask wh
   still works for comparison; the retrieval eval's default stays BM25, the baseline.
   _Why (write in your own words):_
 
-## 2026-12-06: Rules expansion always includes the opening rules chunk; prompt answer-v2 (proposed)
+## 2026-12-06: Rules expansion always includes the opening rules chunk; prompt answer-v2
 
 - **q011 (CPAP) fix, context:** for every NCD in the top k, also add its opening rules chunk
   (`indications_limitations-0`) if it is missing. The rules section opens with the covered
@@ -246,6 +246,37 @@ yourself, and rewrite it in your own words when you do. Interviewers will ask wh
   would be tuning on the held-out set. **Decide:** whether the default should be revisited using new
   training questions (for example list-shaped NCDs and lab-test questions like h009 and h019), and
   write a fresh held-out set for the next measurement.
+
+## 2026-12-06: 20 training questions for list-style NCDs and lab tests (proposed: review the labels)
+
+- **Why:** the held-out run's two misses were a list-style NCD (the DME reference list) and a lab
+  test the reranker dropped. These are training questions, written to work on those weaknesses;
+  they don't replace a fresh held-out set.
+- **What (q041–q060), labels written from the NCD text:**
+  - 10 list- or table-style: 5 items from the DME reference list (280.1: continuous passive motion,
+    grab bars, humidifiers, percussors, patient lifts), 2 from Obsolete or Unreliable Diagnostic Tests
+    (300.1), 1 from CRD lab frequencies (190.10), 2 from the FDG PET oncology table (220.6.17).
+  - 8 lab tests (190.x): A1c, lipids, thyroid, PSA, CEA, hair analysis, fecal occult blood, iron studies.
+  - 2 unanswerable lab-adjacent: vitamin D test and ancestry DNA test (no corpus match).
+- **Contamination note:** 280.1 is also the gold NCD of held-out h009. That set is already spent, so
+  this doesn't change its status; the next held-out set should be written fresh.
+- **Retrieval (no API cost; 51 answerable now):**
+
+  | | Old 33: R@5 / MRR | New list (10): R@5 / MRR | New lab (8): R@5 / MRR | All 51: rules in context |
+  |---|---|---|---|---|
+  | Hybrid | 0.970 / 0.771 | 0.80 / 0.55 | 1.00 / 0.73 | 0.892 |
+  | Hybrid + rerank | 1.000 / 0.907 | 0.80 / 0.68 | 0.875 / 0.56 | 0.941 |
+
+  - List-style is the weakest category for both: q044 (percussor) and q045 (patient lift) are missed
+    by both; for q045 both retrievers return the neighbouring DME NCDs (seat lift, hospital beds)
+    instead of the list entry.
+  - On lab tests the reranker is worse than hybrid: it drops PSA (q054), the same pattern as the
+    held-out AFP miss. Hybrid finds all 8.
+  - The reranker's overall lead comes from the original 33 questions it was chosen on.
+- **Open decision:** the default retriever. These numbers, from questions not used to pick the reranker,
+  lean towards hybrid for lab tests and slightly towards rerank for lists. The list-style failures
+  need a chunking or retrieval change either way (for example, one chunk per list entry with the
+  NCD title prepended).
 
 ## TODO: decisions you own next
 
