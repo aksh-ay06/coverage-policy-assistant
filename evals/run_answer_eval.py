@@ -148,7 +148,7 @@ def main() -> None:
     summary = score(rows)
     summary["config"] = {"judge": None if args.no_judge else {"model": args.judge_model, "effort": DEFAULT_JUDGE_EFFORT, "prompt_version": JUDGE_PROMPT_VERSION}, "retriever": args.retriever, "k": args.k, "context": args.context, "model": args.model, "effort": args.effort, "prompt_version": PROMPT_VERSION, "ids": args.ids, "questions": args.questions, "max_entries": max_entries, "n_chunks": len(chunks)}
     print(json.dumps({k: v for k, v in summary.items() if k != "config"}, indent=2))
-    out = ROOT / "evals" / "results" / f"{date.today()}-{qset}answer-{PROMPT_VERSION}-{'' if args.retriever == 'hybrid' else args.retriever + '-'}{args.context}-{args.model}-{args.effort}-n{len(rows)}{'-subset' if args.ids else ''}.json"
+    out = ROOT / "evals" / "results" / f"{date.today()}-{qset}answer-{PROMPT_VERSION}-{'' if args.retriever == 'hybrid' else args.retriever + '-'}{args.context}-{args.model}-{args.effort}-n{len(rows)}{'' if args.no_judge else '-judged'}{'-subset' if args.ids else ''}.json"
     out.write_text(json.dumps({**summary, "per_question": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"saved {out.relative_to(ROOT)}")
 

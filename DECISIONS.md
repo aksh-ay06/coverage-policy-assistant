@@ -541,6 +541,22 @@ symptoms). Decisions below use training questions only.
   (`--no-judge` to skip) and reports `faithful_supported`, the flagged answers with their flagged
   claims, and the judge's cost. It reports; it doesn't block or change answers. Flagged answers are
   read by hand, because 2 of 20 faithful answers were flagged in the check.
+- **First answer eval with the judge** (60 training questions, hybrid default, $2.06 answers +
+  $0.84 judge, [result](evals/results/2026-12-06-answer-answer-v2-rules-claude-opus-5-5-medium-n60-judged.json)):
+  answered 0.961 (49/51) and refused 9/9 as before; **judge: 45 of 49 answers faithful (0.918)**.
+  Claude read the 4 flagged answers against their excerpts (I haven't checked these readings):
+  - q022 (bone density frequency): **a fair catch, minor.** The answer says the manual section
+    "includes how often" scans are covered; the excerpt only says it holds the "conditions for
+    coverage". A small overreach in a redirect answer.
+  - q034 (deep brain stimulation) and q058 (iron tests): **false alarms of the known kind,** a
+    hedge about who decides ("your doctor and the claims reviewer", "the reviewer will check").
+  - q045 (patient lift): **false alarm of the known kind,** applying the "Patient Lifts" row to the
+    bed-to-chair transfer in the question (the same answer was flagged as j18 in the check).
+  - Read by hand, 48 of 49 answers are faithful; the one unfaithful claim is minor. The judge's
+    raw 0.918 understates faithfulness by about 6 points because of the hedge pattern.
+- **What this changes:** the hedge false alarms are now 3 of 4 flags on real answers, so they are
+  the judge's main weakness. Fixing them (the prompt already says to skip wording about the answer
+  itself; the judge doesn't follow it reliably) needs a fresh label set to measure the fix.
 
 ## Next decisions
 
@@ -548,5 +564,4 @@ symptoms). Decisions below use training questions only.
 - [ ] Pulmonary rehab (q029) and TAVR (q030) are missed again with hybrid; LLM query rewriting (paid) is the untried option.
 - [ ] Run the chunk-size comparison (800 / 1500 / 3000 characters).
 - [ ] Compare Sonnet 5.5 and Haiku 5.5 against Opus 5.5 on the same questions.
-- [ ] Run the answer eval with the judge on (about $3.40 for 60 questions) and read every flagged answer.
 - [ ] Fix the judge's hedge false alarms, measured on a new label set.

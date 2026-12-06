@@ -180,7 +180,7 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] Default retriever back to hybrid (reranker kept as `--retriever rerank`): answered 0.961 (49/51), refused 9/9; PSA and patient lift fixed, pulmonary rehab and TAVR refused again
 - [x] Second held-out set (35 questions): answered 1.00, refused 0.714; both "wrong answers" are label errors
 - [x] Faithfulness judge (Sonnet 5.5 grading each claim), checked against 30 hand labels: caught 10/10 unfaithful answers, 2 false alarms on hedges (kappa 0.857)
-- [x] Judge added to the answer eval as a reported metric (`faithful_supported`, flagged answers listed); not yet run
+- [x] Judge added to the answer eval as a reported metric: 45/49 answers judged faithful on the training set; by hand, 3 of the 4 flags are hedge false alarms and 1 is a minor real overreach
 - [ ] FastAPI + Docker, and a demo GIF
 
 ## Limitations
