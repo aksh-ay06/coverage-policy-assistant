@@ -39,33 +39,6 @@ lacks one (see [DECISIONS.md](DECISIONS.md)).
 Result files: [top 5](evals/results/2026-12-05-answer-answer-v1-top-k-claude-opus-5-5-medium-n40.json),
 [rules expansion](evals/results/2026-12-05-answer-answer-v1-rules-claude-opus-5-5-medium-n40.json).
 
-What the numbers say:
-
-- **The model never answered an unanswerable question.** All 7 traps (hearing aids, dental
-  cleanings and others that pull in a related policy) were refused.
-- **The first run's 4 wrong refusals were context failures, not model failures.** In 2 of them
-  (depression screening, hepatitis C) only the NCD's background section reached the model, and it
-  correctly said the excerpts gave no criteria. Rules expansion fixed both; the other 38 questions
-  kept the same outcome and cited the same NCDs.
-- **The retrieval eval was measuring the wrong thing.** It counted the first 5 *distinct NCDs* from a
-  50-chunk pool (recall@5 0.97), while the model reads the top 5 *chunks*. Measured on what the model
-  actually sees, the right NCD's rules section was there for 0.864 of questions; rules expansion
-  raises that to 0.924 for about 0.25 extra chunks per question. The retrieval eval now reports both.
-- **Still failing:** pulmonary rehab (q029) and TAVR (q030). The right NCD never reaches the top-5
-  chunks, so the model correctly refuses. This is a ranking problem (reranker or weighted RRF).
-- **The reranker fixes TAVR and pulmonary rehab but, on its own, broke two others.** CPAP (q011) lost the chunk with the coverage criteria (rules expansion only fills an NCD
-  with *no* rules chunk). On hearing aids (q037) it surfaced a clinical-trials NCD that lists hearing
-  aids as statutorily excluded, and the model answered "No" from that quote. The quote is real, but
-  a passing example in another service's policy isn't a coverage policy, so q037 stays unanswerable
-  and this counts as a failure. Details in [DECISIONS.md](DECISIONS.md).
-- **Two targeted fixes recovered both.** Each NCD in the context now also brings its opening rules
-  chunk (where the covered indications usually are), and prompt `answer-v2` says not to answer from
-  a service named only in passing in another NCD. Result: 40/40, with no new wrong refusals.
-- **40/40 is a training score.** Every fix since the first run was designed after reading failures in
-  these same questions. A fresh held-out set is the real test.
-- **Not yet measured:** whether answers *mean* what their quotes say. The citation check proves a
-  quote exists, not that it supports the claim. That needs the faithfulness judge.
-
 ### Held-out set (the honest number)
 
 36 questions from 30 NCDs sampled with a fixed seed, labels written from the NCD text and reviewed
@@ -101,29 +74,6 @@ and embedding results by rank, using reciprocal rank fusion (RRF, k=60).
 
 Result files: [`evals/results/`](evals/results/). R@5 = recall@5. Latency is per query on a
 laptop CPU, with the embedding index cached. p50 is measured for BM25 and hybrid bge-small only.
-
-What the numbers say:
-
-- **A cross-encoder reranker fixes the last two misses.** `ms-marco-MiniLM-L-6-v2` re-scores the
-  hybrid top 20 by reading the question and each chunk together. Pulmonary rehab and TAVR, both at
-  hybrid rank 7, move into the top 5, MRR rises from 0.77 to 0.91, and the right NCD's rules section
-  reaches the model for all 33 questions (0.924 before). The cost is 1.8 s per query on a laptop
-  CPU. It is the default for `coverage ask` and the answer eval (`--retriever hybrid` to compare).
-- **Hybrid fixes all 6 of BM25's plain-language misses**: CPAP ("breathing machine"),
-  depression screening, hepatitis C, PrEP ("the pill that prevents HIV") and both redirect cases.
-- **It breaks one question BM25 got right.** For "replace my heart valve through a tube instead
-  of open-heart surgery", BM25 ranked TAVR first, but the embedding model didn't have it in its
-  top 50. RRF rewards chunks that both retrievers agree on, so a confident hit from one retriever
-  alone (1/61) loses to chunks both rank moderately. Weighted RRF or a reranker are the
-  candidate fixes; the eval decides.
-- **Hybrid has higher recall but lower MRR than dense alone.** Mixing in BM25 drops some
-  correct answers from rank 1 to rank 2–3. The answering step reads the top 5, so recall@5
-  matters more here, but a reranker could recover the ranking.
-- **The two embedding models tie.** They differ by one question out of 25 (4 points), which this
-  eval is too small to call. That's the next reason to grow the eval set.
-- **A prediction I got wrong:** I expected the redirect policies (short notes pointing to a
-  manual or regulation) to need a separate fix. Embeddings matched them on the title alone,
-  for example "diabetes classes" to "Diabetes Outpatient Self-Management Training".
 
 The first BM25 run on 8 policy-worded questions scored a perfect 1.00
 ([n8](evals/results/2026-12-05-bm25-full-n8.json)), which is why the plain-language set exists.
