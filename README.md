@@ -18,8 +18,8 @@ Why it's built this way: [DECISIONS.md](DECISIONS.md).
 > unanswerable ones, and every quote appears word for word in the policy; every fix was designed on
 > these questions, so that is a training score. **Held-out sets, each run once: set 1, 27/29
 > answered and 7/7 refused; set 2, 28/28 answered and 5/7 refused (both misses are label errors).**
-> The default retriever is now hybrid (no reranker); all answer results above used the reranker,
-> so the hybrid default hasn't been measured end to end yet.
+> The default retriever is now hybrid (no reranker): on the same 60 training questions it answers
+> 49 of 51 (0.961) and refuses 9/9. The held-out results above used the reranker.
 
 ## Results so far
 
@@ -36,7 +36,8 @@ lacks one (see [DECISIONS.md](DECISIONS.md)).
 | Reranked top 5 + rules expansion | 0.970 | 0.857 | 1.00 | 1.00 | 0 | 8.3 s / 16.2 s | $0.035 |
 | **Reranked + opening rules chunk + prompt `answer-v2`** | **1.00** | **1.00** | 1.00 | 1.00 | 0 | 8.9 s / 14.7 s | $0.037 |
 | Same + DME-list row chunks, **60 questions** (adds list-style and lab questions) | 0.941 | 1.00 | 1.00 | 0.979 | 0 | 7.0 s / 15.1 s | $0.035 |
-| **+ list-row cap and BM25 plural stripping, 60 questions** | **0.980** | 1.00 | 1.00 | 0.98 | 0 | 7.7 s / 15.8 s | $0.035 |
+| + list-row cap and BM25 plural stripping, 60 questions | 0.980 | 1.00 | 1.00 | 0.98 | 0 | 7.7 s / 15.8 s | $0.035 |
+| **Hybrid, no reranker (default since 2026-12-06) + list pointer rows, 60 questions** | **0.961** | 1.00 | 1.00 | 1.00 | 0 | 6.8 s / 15.1 s | $0.034 |
 
 Result files: [top 5](evals/results/2026-12-05-answer-answer-v1-top-k-claude-opus-5-5-medium-n40.json),
 [rules expansion](evals/results/2026-12-05-answer-answer-v1-rules-claude-opus-5-5-medium-n40.json).
@@ -174,7 +175,7 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] Answer eval with these changes: answered 0.980 (50/51), refused 9/9; open: patient lift (q045), PSA dropped by the reranker (q054)
 - [x] Default retriever: hybrid + cross-encoder rerank (2026-12-06)
 - [x] List pointer rows ("See Patient Lifts") carry their target row: patient lift fixed with hybrid, not with rerank; a larger reranker was worse (retrieval-only)
-- [x] Default retriever back to hybrid (reranker kept as `--retriever rerank`); not yet measured end to end
+- [x] Default retriever back to hybrid (reranker kept as `--retriever rerank`): answered 0.961 (49/51), refused 9/9; PSA and patient lift fixed, pulmonary rehab and TAVR refused again
 - [x] Second held-out set (35 questions): answered 1.00, refused 0.714; both "wrong answers" are label errors
 - [ ] Faithfulness judge (an LLM grading answers), checked against hand labels
 - [ ] FastAPI + Docker, and a demo GIF

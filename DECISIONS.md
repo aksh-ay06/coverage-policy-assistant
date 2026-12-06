@@ -458,14 +458,23 @@ symptoms). Decisions below use training questions only.
   (recall@5 0.966 vs. 0.931); the reranker's training-set gain didn't carry over.
 - **Cost:** the reranker was chosen to fix q029 and q030; those two misses come back. Each
   question gets about 3 s faster.
-- **Not measured yet:** the answer eval with hybrid on the current corpus. Until it runs, every
-  answer number in the README comes from the reranker.
+- **Answer eval (60 training questions, hybrid default, $2.02,
+  [result](evals/results/2026-12-06-answer-answer-v2-rules-claude-opus-5-5-medium-n60.json)):**
+  answered-when-answerable 0.961 (49/51), refused-when-unanswerable 1.00 (9/9), citations 1.00
+  valid, cites a gold NCD 1.00, 0 retries; p50 / p95 6.8 s / 15.1 s; $0.034 per question.
+  - Fixed, as retrieval predicted: q045 (patient lift, answered from the "Patient Lifts" row) and
+    q054 (PSA, now answered from the diagnostic PSA NCD 190.31, citing nocturia and once a year).
+  - Refused again, as predicted: q029 (pulmonary rehab) and q030 (TAVR); the model correctly says
+    the excerpts don't cover them.
+  - q032 (acupuncture for knee arthritis) is answered correctly although 30.3.3 isn't in the top 5:
+    it quotes the same rule from 30.3 and 30.3.2.
+  - Compared with the reranker run (0.980, but q054 answered from the wrong NCD): substantively
+    49/51 for both; the two setups miss different questions.
 - _Why (write in your own words):_
 
 ## Next decisions
 
 - [ ] Write a fresh held-out set myself, frozen before running it.
-- [ ] Run the answer eval with the hybrid default on the 60 training questions (paid, about $2).
 - [ ] Pulmonary rehab (q029) and TAVR (q030) are missed again with hybrid; LLM query rewriting (paid) is the untried option.
 - [ ] Run the chunk-size comparison (800 / 1500 / 3000 characters).
 - [ ] Compare Sonnet 5.5 and Haiku 5.5 against Opus 5.5 on the same questions.
