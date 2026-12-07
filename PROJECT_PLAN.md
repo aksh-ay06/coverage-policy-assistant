@@ -214,7 +214,7 @@ log, so they cover real use, not only eval runs.
 
 ## Demo
 
-A web page served by FastAPI (`GET /`), also runnable from the Docker image. Planned: a GIF of
+A web page served by FastAPI (`GET /`), also runnable from the Docker image. [docs/demo.gif](docs/demo.gif) shows
 one covered question, one question with conditions, one refusal.
 
 ## README Notes

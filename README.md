@@ -10,6 +10,10 @@ checking national coverage before deciding on a claim or a prior-authorization r
 and citations such as `NCD 30.3.3 §B`. If the NCDs don't answer the question, the output is a
 refusal instead.
 
+![Demo: a covered question with conditions and citations, a refusal (hearing aids), and a plain-language PSA question](docs/demo.gif)
+
+*The web demo (`GET /`, see [Web demo](#web-demo-fastapi)): acupuncture limits with quoted citations, a refusal for hearing aids, and a plain-language PSA question. Still frames from live answers by Claude Opus 5.5.*
+
 Why this project exists, with links to the payer job postings it targets: [PROJECT_PLAN.md](PROJECT_PLAN.md).
 Why it's built this way: [DECISIONS.md](DECISIONS.md).
 
@@ -212,7 +216,7 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] Faithfulness judge (Sonnet 5.5 grading each claim), checked against 30 hand labels: caught 10/10 unfaithful answers, 2 false alarms on hedges (kappa 0.857)
 - [x] Judge added to the answer eval as a reported metric: 45/49 answers judged faithful on the training set; by hand, 3 of the 4 flags are hedge false alarms and 1 is a minor real overreach
 - [x] FastAPI app (`/search`, `/ask`, demo page) and a Dockerfile (CPU-only torch, index built into the image)
-- [ ] Demo GIF of the web page
+- [x] Demo GIF of the web page ([docs/demo.gif](docs/demo.gif))
 
 ## Limitations
 
