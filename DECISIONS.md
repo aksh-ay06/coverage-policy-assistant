@@ -581,7 +581,10 @@ symptoms). Decisions below use training questions only.
 - **Checked:** 5 API tests with the fixture corpus and a fake answerer (no API cost), all 64 tests pass.
   Run locally: `/health` reports 1,171 chunks with hybrid, `/search` ranks the acupuncture NCDs first, and a 1-character question returns 422.
   I didn't call `/ask` live in this check, since the answer eval already measures that path.
-  **The Docker image is not built yet** (Docker Desktop wasn't running).
+  Docker image built on 2026-12-06: 565 MB of content (2.3 GB unpacked); the build takes about
+  5 minutes, most of it embedding the 1,171 chunks on CPU. Run without a key: ready in about
+  10 seconds, `/health` 1,171 chunks with hybrid, `/search` works, `/ask` returns the 503
+  credentials message, the process runs as `app`, and Docker reports the container healthy.
 
 ## Next decisions
 
