@@ -103,6 +103,34 @@ uv sync --extra hybrid --extra llm
 uv run coverage ask "Will Medicare pay for a breathing machine?"   # hybrid (default; --retriever rerank to compare), rules expansion, answer-v2
 ```
 
+## Web demo (FastAPI)
+
+```bash
+uv sync --extra hybrid --extra llm --extra api
+uv run uvicorn coverage_assistant.api:app --port 8000   # needs data/processed/chunks.jsonl (ingest + chunk first)
+# open http://127.0.0.1:8000 for the demo page; http://127.0.0.1:8000/docs for the OpenAPI docs
+```
+
+| Endpoint | What it does | Cost |
+|---|---|---|
+| `GET /` | One page: ask a question, see the answer, conditions and quoted citations | |
+| `GET /health` | Chunk count and retriever | free |
+| `POST /search` `{"question", "k"}` | Ranked chunks from the retriever | free (local) |
+| `POST /ask` `{"question", "k"}` | Same pipeline as `coverage ask`: answer, conditions, citations, model, latency, cost, request ID | one Claude call (~$0.04) |
+
+The retriever comes from the `RETRIEVER` env var (default `hybrid`) and the index is built once at startup.
+Missing Anthropic credentials return a 503 that says so. The demo has no auth or rate limits, so run it on localhost only.
+
+### Docker
+
+```bash
+docker build -t coverage-assistant .      # downloads the NCDs and builds the index into the image
+docker run --rm -p 127.0.0.1:8000:8000 -e ANTHROPIC_API_KEY coverage-assistant
+```
+
+The image uses CPU-only PyTorch, so it doesn't pull the CUDA wheels. It runs as a non-root user and has a health check on `/health`.
+The key is passed in at run time, never baked into the image.
+
 ## Tests and evals
 
 ```bash
@@ -146,6 +174,8 @@ src/coverage_assistant/
   answer.py      answering step: Claude structured output, citation check, one retry, downgrade, JSONL log
   schemas.py     Chunk, Answer, Citation, EvalQuestion
   cli.py         `coverage ingest | chunk | search | ask`
+  api.py         FastAPI app: /search, /ask, /health and a one-page demo
+  judge.py       faithfulness judge (claim-by-claim grading against the excerpts)
 prompts/         versioned system prompts (answer_v1.md, answer_v2.md); PROMPT_VERSION is logged on every request
 evals/           question set, retrieval and answer eval runners, dated results
 tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI)
@@ -181,7 +211,8 @@ tests/           pytest, plus fixtures/ncd (6 real NCDs for offline tests and CI
 - [x] Second held-out set (35 questions): answered 1.00, refused 0.714; both "wrong answers" are label errors
 - [x] Faithfulness judge (Sonnet 5.5 grading each claim), checked against 30 hand labels: caught 10/10 unfaithful answers, 2 false alarms on hedges (kappa 0.857)
 - [x] Judge added to the answer eval as a reported metric: 45/49 answers judged faithful on the training set; by hand, 3 of the 4 flags are hedge false alarms and 1 is a minor real overreach
-- [ ] FastAPI + Docker, and a demo GIF
+- [x] FastAPI app (`/search`, `/ask`, demo page) and a Dockerfile (CPU-only torch, index built into the image)
+- [ ] Demo GIF of the web page
 
 ## Limitations
 

@@ -214,7 +214,8 @@ log, so they cover real use, not only eval runs.
 
 ## Demo
 
-A terminal recording: one covered question, one question with conditions, one refusal.
+A web page served by FastAPI (`GET /`), also runnable from the Docker image. Planned: a GIF of
+one covered question, one question with conditions, one refusal.
 
 ## README Notes
 

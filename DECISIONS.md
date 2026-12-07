@@ -558,6 +558,31 @@ symptoms). Decisions below use training questions only.
   the judge's main weakness. Fixing them (the prompt already says to skip wording about the answer
   itself; the judge doesn't follow it reliably) needs a fresh label set to measure the fix.
 
+## 2026-12-06: A FastAPI demo and a Docker image (Claude drafted the code; I chose the scope)
+
+- **What it is:** `coverage_assistant/api.py` serves the same pipeline as `coverage ask`.
+  - `POST /ask` returns the answer, conditions, quoted citations, model, latency, cost and request ID.
+  - `POST /search` is retrieval only, so it's free.
+  - `GET /` is a one-page demo; `GET /health` reports the chunk count and retriever.
+  - The index is built once at startup. The retriever comes from the `RETRIEVER` env var (default hybrid).
+- **Why this shape:** I kept one code path. The API calls the same `build_context` and
+  `answer_question` the evals measure, so the eval numbers describe what the demo serves.
+  I didn't write a separate "demo" prompt or skip the citation check.
+- **Errors say what's wrong:** missing Anthropic credentials return a 503 that names the fix;
+  other answering failures return a 502 with the exception type. Input is capped at 3 to 500 characters and k at 1 to 10.
+- **Docker:**
+  - CPU-only PyTorch from the PyTorch CPU index, with the CUDA packages filtered out of
+    the `uv export` requirements, since the image only embeds short queries.
+  - The NCDs are downloaded and the hybrid index is built at build time, so the container starts without network access to CMS.
+  - It runs as a non-root user with a health check on `/health`.
+  - The API key is passed with `-e ANTHROPIC_API_KEY` at run time, never baked into the image.
+- **Not in scope:** no auth, rate limits or multi-user state. It's a localhost demo, and
+  the README says so. A public deployment would need auth and a spending cap first, because `/ask` costs money per call.
+- **Checked:** 5 API tests with the fixture corpus and a fake answerer (no API cost), all 64 tests pass.
+  Run locally: `/health` reports 1,171 chunks with hybrid, `/search` ranks the acupuncture NCDs first, and a 1-character question returns 422.
+  I didn't call `/ask` live in this check, since the answer eval already measures that path.
+  **The Docker image is not built yet** (Docker Desktop wasn't running).
+
 ## Next decisions
 
 - [ ] Write a fresh held-out set myself, frozen before running it.
