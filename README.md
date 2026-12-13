@@ -107,6 +107,15 @@ uv sync --extra hybrid --extra llm
 uv run coverage ask "Will Medicare pay for a breathing machine?"   # hybrid (default; --retriever rerank to compare), rules expansion, answer-v2
 ```
 
+To run through the [LLM gateway](https://github.com/aksh-ay06/llm-gateway) (failover between
+upstreams, caching, a daily budget, a trace and cost record per call), set two variables. No code
+change; unset them to call the API directly again.
+
+```bash
+ANTHROPIC_BASE_URL=http://localhost:8080     # the gateway
+ANTHROPIC_API_KEY=<gateway key for coverage-assistant>       # for eval runs: the coverage-assistant-evals key (no cache)
+```
+
 ## Web demo (FastAPI)
 
 ```bash
