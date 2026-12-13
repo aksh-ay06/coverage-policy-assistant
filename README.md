@@ -116,6 +116,9 @@ ANTHROPIC_BASE_URL=http://localhost:8080     # the gateway
 ANTHROPIC_API_KEY=<gateway key for coverage-assistant>       # for eval runs: the coverage-assistant-evals key (no cache)
 ```
 
+Through the gateway, `logs/requests.jsonl` records the cost the gateway billed (`cost_source:
+"gateway"`, so a cached answer costs $0) and its cache result per attempt (`gateway_cache`).
+
 ## Web demo (FastAPI)
 
 ```bash

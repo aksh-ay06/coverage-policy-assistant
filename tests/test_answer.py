@@ -107,3 +107,56 @@ def test_log_line_has_observability_fields(tmp_path):
 def test_context_carries_ids_and_metadata():
     ctx = format_context(HITS)
     assert f'id="{CHUNK.chunk_id}"' in ctx and 'ncd="30.3.3"' in ctx and CHUNK.text in ctx
+
+class RawResponse:
+    def __init__(self, message, headers):
+        self._message, self.headers = message, headers
+
+    def parse(self):
+        return self._message
+
+
+class GatewayClient(FakeClient):
+    """Like FakeClient, but through the LLM gateway: with_raw_response gives the gateway's headers."""
+
+    def __init__(self, *responses, headers):
+        super().__init__(*responses)
+        self.header_list = list(headers)
+        parse = self._parse
+        self.beta.messages.with_raw_response = SimpleNamespace(
+            parse=lambda **kw: RawResponse(parse(**kw), self.header_list.pop(0)))
+
+
+def test_gateway_cache_hit_is_logged_as_free(tmp_path):
+    log = tmp_path / "log.jsonl"
+    client = GatewayClient((GOOD, "end_turn"), headers=[{"x-gateway-cost-usd": "0", "x-gateway-cache": "exact"}])
+    r = answer_question("q", HITS, client=client, model="claude-opus-5-5", log_path=log)
+    assert r.cost_usd == 0.0 and r.cost_source == "gateway" and r.gateway_cache == ["exact"]
+    assert r.input_tokens == 1000  # usage is still the original call's, for the record
+    row = json.loads(log.read_text(encoding="utf-8").splitlines()[-1])
+    assert row["cost_usd"] == 0.0 and row["cost_source"] == "gateway" and row["gateway_cache"] == ["exact"]
+
+
+def test_gateway_costs_are_summed_over_attempts(tmp_path):
+    client = GatewayClient((BAD, "end_turn"), (GOOD, "end_turn"),
+                           headers=[{"x-gateway-cost-usd": "0.0123", "x-gateway-cache": "miss"},
+                                    {"x-gateway-cost-usd": "0.0456", "x-gateway-cache": "miss"}])
+    r = answer_question("q", HITS, client=client, log_path=None)
+    assert r.attempts == 2 and r.cost_usd == 0.0579 and r.gateway_cache == ["miss", "miss"]
+
+
+def test_raw_response_without_gateway_headers_keeps_usage_cost(tmp_path):
+    client = GatewayClient((GOOD, "end_turn"), headers=[{"request-id": "req_x"}])
+    r = answer_question("q", HITS, client=client, model="claude-opus-5-5", log_path=None)
+    assert r.cost_source == "usage" and r.cost_usd == round((1000 * 4 + 200 * 20) / 1e6, 6) and r.gateway_cache == []
+
+
+def test_unparseable_gateway_cost_falls_back_to_usage(tmp_path):
+    client = GatewayClient((GOOD, "end_turn"), headers=[{"x-gateway-cost-usd": "n/a", "x-gateway-cache": "miss"}])
+    r = answer_question("q", HITS, client=client, model="claude-opus-5-5", log_path=None)
+    assert r.cost_source == "usage" and r.cost_usd > 0
+
+
+def test_plain_fake_client_still_works(tmp_path):
+    r = answer_question("q", HITS, client=FakeClient((GOOD, "end_turn")), log_path=None)
+    assert r.cost_source == "usage" and r.gateway_cache == []

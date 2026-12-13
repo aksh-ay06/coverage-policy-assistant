@@ -89,6 +89,27 @@ class AnswerResult:
     output_tokens: int = 0
     cost_usd: float = 0.0
     api_request_ids: list[str] = field(default_factory=list)
+    cost_source: str = "usage"  # "gateway": the LLM gateway's billed cost (a cache hit costs $0)
+    gateway_cache: list[str] = field(default_factory=list)  # per attempt: exact | semantic | miss | off ...
+
+
+def parse_with_headers(messages_api, **kwargs):
+    """`messages_api.parse(**kwargs)` plus the response headers ({} when the client can't give them).
+
+    Through the LLM gateway, `x-gateway-cost-usd` is what the call actually cost: a cached answer
+    is free, though its `usage` still shows the original call's tokens."""
+    raw_api = getattr(messages_api, "with_raw_response", None)
+    if raw_api is None:
+        return messages_api.parse(**kwargs), {}
+    raw = raw_api.parse(**kwargs)
+    return raw.parse(), raw.headers
+
+
+def gateway_cost(headers) -> float | None:
+    try:
+        return float(headers.get("x-gateway-cost-usd"))
+    except (TypeError, ValueError):
+        return None
 
 
 def _make_client():
@@ -115,6 +136,8 @@ def answer_question(
     messages = [{"role": "user", "content": f"{format_context(hits)}\n\nQuestion: {question}"}]
     tokens_in = tokens_out = 0
     api_ids: list[str] = []
+    gw_costs: list[float | None] = []
+    gw_cache: list[str] = []
     served_by: str | None = None
     answer: Answer | None = None
     problems: list[str] = []
@@ -122,7 +145,8 @@ def answer_question(
     attempts = 0
 
     for attempts in range(1, max_attempts + 1):
-        resp = client.beta.messages.parse(
+        resp, headers = parse_with_headers(
+            client.beta.messages,
             model=model,
             max_tokens=16000,
             system=SYSTEM_PROMPT,
@@ -136,6 +160,9 @@ def answer_question(
         tokens_in += resp.usage.input_tokens
         tokens_out += resp.usage.output_tokens
         api_ids.append(getattr(resp, "_request_id", None) or "")
+        gw_costs.append(gateway_cost(headers))
+        if headers.get("x-gateway-cache"):
+            gw_cache.append(headers["x-gateway-cache"])
         served_by = getattr(resp, "model", None)
 
         if resp.stop_reason == "refusal":
@@ -171,6 +198,10 @@ def answer_question(
         answer = Answer(supported=False, answer=UNVERIFIABLE)
 
     price_in, price_out = PRICES.get(model, (0.0, 0.0))
+    cost = round((tokens_in * price_in + tokens_out * price_out) / 1_000_000, 6)
+    cost_source = "usage"
+    if gw_costs and all(c is not None for c in gw_costs):
+        cost, cost_source = round(sum(gw_costs), 6), "gateway"
     result = AnswerResult(
         answer=answer,
         request_id=request_id,
@@ -185,8 +216,10 @@ def answer_question(
         latency_ms=int((time.perf_counter() - t0) * 1000),
         input_tokens=tokens_in,
         output_tokens=tokens_out,
-        cost_usd=round((tokens_in * price_in + tokens_out * price_out) / 1_000_000, 6),
+        cost_usd=cost,
         api_request_ids=api_ids,
+        cost_source=cost_source,
+        gateway_cache=gw_cache,
     )
     if log_path is not None:
         log_request(result, question, effort, log_path)
