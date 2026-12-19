@@ -17,10 +17,10 @@ def test_faithfulness_is_scored_over_judged_supported_answers():
         row("q1", "answerable", True, judge_faithful=True, judge_error=None, judge_cost_usd=0.02),
         row("q2", "conditions", True, judge_faithful=False, judge_error=None, judge_cost_usd=0.02),
         row("q3", "answerable", True, judge_faithful=None, judge_error="judge refused", judge_cost_usd=0.01),
-        row("q4", "unanswerable", False),  # refusals aren't judged
+        row("q4", "unanswerable", False),
     ]
     s = score(rows)
-    assert s["faithful_supported"] == 0.5  # q1 of q1, q2 (q3 has no verdict)
+    assert s["faithful_supported"] == 0.5
     assert s["judge_flagged"] == ["q2"] and s["judge_errors"] == ["q3"]
     assert s["judge_cost_usd"] == 0.05
 

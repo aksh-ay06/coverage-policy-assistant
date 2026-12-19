@@ -26,7 +26,6 @@ from .schemas import Answer
 ROOT = Path(__file__).resolve().parents[2]
 JUDGE_PROMPT_VERSION = "judge-v1"
 JUDGE_PROMPT = (ROOT / "prompts" / f"{JUDGE_PROMPT_VERSION.replace('-', '_')}.md").read_text(encoding="utf-8")
-# A different model from the answering one (Opus 5.5), so the judge isn't grading its own output.
 DEFAULT_JUDGE_MODEL = "claude-sonnet-5-5"
 DEFAULT_JUDGE_EFFORT = "medium"
 
@@ -47,8 +46,8 @@ class Judgment(BaseModel):
 
 @dataclass
 class JudgeResult:
-    judgment: Judgment | None  # None when the judge refused or returned nothing parseable
-    faithful: bool | None  # None when there is no judgment
+    judgment: Judgment | None
+    faithful: bool | None
     error: str | None
     model: str
     served_by: str | None

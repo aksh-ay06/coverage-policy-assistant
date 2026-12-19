@@ -32,7 +32,7 @@ def main(argv: list[str] | None = None) -> None:
     a.add_argument("--context", choices=["top-k", "rules"], default="rules", help="add each retrieved NCD's rules section")
     a.add_argument("--model", default=None, help="Claude model (default: ANSWER_MODEL or claude-opus-5-5)")
     args = p.parse_args(argv)
-    if hasattr(sys.stdout, "reconfigure"):  # Windows consoles default to cp1252 and mangle § and ’
+    if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
     if args.cmd == "ingest":

@@ -60,7 +60,7 @@ def score(rows: list[dict]) -> dict:
         "downgrade_rate": share(rows, lambda r: r["downgraded"]),
         "model_refusals": sum(r["refused"] for r in rows),
         "latency_ms_p50": statistics.median(lat) if lat else None,
-        "latency_ms_p95": lat[min(len(lat) - 1, math.ceil(0.95 * len(lat)) - 1)] if lat else None,  # nearest-rank
+        "latency_ms_p95": lat[min(len(lat) - 1, math.ceil(0.95 * len(lat)) - 1)] if lat else None,
         "total_cost_usd": round(sum(r["cost_usd"] for r in rows), 4),
         "cost_per_question_usd": round(sum(r["cost_usd"] for r in rows) / len(rows), 4) if rows else None,
     }
@@ -103,14 +103,12 @@ def main() -> None:
         return build_context(retriever, question, args.k, args.context, rules, max_entries_per_ncd=max_entries)
 
     if args.estimate:
-        # ~4 characters per token for English. Output includes adaptive thinking, which varies a lot; 1,500 is a guess.
         chars = sum(len(SYSTEM_PROMPT) + len(format_context(context(q["question"]))) + len(q["question"]) for q in questions)
         tin, tout = chars / 4, 1500 * len(questions)
         pin, pout = PRICES.get(args.model, (0, 0))
         print(f"{len(questions)} questions, ~{tin:,.0f} input + ~{tout:,.0f} output tokens "
               f"=> ~${(tin * pin + tout * pout) / 1e6:.2f} on {args.model} (before retries)")
         if not args.no_judge:
-            # Upper bound: assumes every answer is supported and judged. ~600 characters of answer; ~1,200 output tokens (measured: the first judge run averaged about that).
             jin = sum(len(JUDGE_PROMPT) + len(format_context(context(q["question"]))) + len(q["question"]) + 600 for q in questions) / 4
             jout = 1200 * len(questions)
             jpin, jpout = PRICES.get(args.judge_model, (0, 0))

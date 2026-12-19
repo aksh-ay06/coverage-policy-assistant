@@ -68,6 +68,6 @@ def test_tokenizer_strips_plurals_only():
     from coverage_assistant.retrieval import tokenize
 
     assert tokenize("Humidifiers and Patient Lifts") == ["humidifier", "patient", "lift"]
-    assert tokenize("therapies class 240.4") == ["therapy", "class", "240.4"]  # -ies -> -y; "ss" and numbers untouched
-    assert tokenize("glasses") == tokenize("Glasses")  # crude ("glasse"), but query and documents stem alike
+    assert tokenize("therapies class 240.4") == ["therapy", "class", "240.4"]
+    assert tokenize("glasses") == tokenize("Glasses")
     assert tokenize("Lifts", stem=False) == ["lifts"]

@@ -114,14 +114,14 @@ def evaluate(retriever, questions: list[EvalQuestion], k: int, rules: dict | Non
             row["ctx_ncd_topk"] = len(gold & {h.chunk.ncd_id for h in top}) / len(gold)
             row["ctx_rules_topk"] = rules_coverage(top, gold, rules)
             row["ctx_rules_expanded"] = rules_coverage(ctx, gold, rules)
-            row["ctx_opening_topk"] = opening_coverage(top, gold, rules)  # ranking alone
-            row["ctx_opening_expanded"] = opening_coverage(ctx, gold, rules)  # = gold NCD in top k, by construction
+            row["ctx_opening_topk"] = opening_coverage(top, gold, rules)
+            row["ctx_opening_expanded"] = opening_coverage(ctx, gold, rules)
             row["ctx_size"] = len(ctx)
             row["context"] = [h.chunk.chunk_id for h in ctx]
         rows.append(row)
     result = _summary(rows, k)
     lat = sorted(r["latency_ms"] for r in rows)
-    result["latency_ms_p50"] = lat[len(lat) // 2] if lat else None  # includes the 50-chunk pool search
+    result["latency_ms_p50"] = lat[len(lat) // 2] if lat else None
     result["by_phrasing"] = {p: _summary([r for r in rows if r["phrasing"] == p], k) for p in sorted({r["phrasing"] for r in rows})}
     result["by_category"] = {c: _summary([r for r in rows if r["category"] == c], k) for c in sorted({r["category"] for r in rows})}
     result["per_question"] = rows
@@ -176,7 +176,7 @@ def main() -> None:
 
     questions = load_questions(ROOT / "evals" / args.questions)
     qset = "" if args.questions == "questions.jsonl" else Path(args.questions).stem + "-"
-    if args.fixture:  # only score questions whose gold NCDs exist in the small fixture corpus
+    if args.fixture:
         present = {c.ncd_id for c in chunks}
         questions = [q for q in questions if q.gold_ncd_ids and set(q.gold_ncd_ids) <= present]
     retriever = build_retriever(args.retriever, chunks, args.model, cache_dir=ROOT / "data" / "processed", reranker=args.reranker, rerank_pool=args.rerank_pool)

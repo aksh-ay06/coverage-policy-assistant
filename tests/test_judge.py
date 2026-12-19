@@ -18,7 +18,7 @@ def test_faithful_only_when_every_claim_is_supported():
     assert is_faithful(Judgment(claims=[claim("supported"), claim("supported")]))
     assert not is_faithful(Judgment(claims=[claim("supported"), claim("unsupported")]))
     assert not is_faithful(Judgment(claims=[claim("contradicted")]))
-    assert not is_faithful(Judgment(claims=[]))  # no claims extracted is not a pass
+    assert not is_faithful(Judgment(claims=[]))
 
 
 def test_judge_sends_excerpts_and_answer_and_computes_verdict():
@@ -36,7 +36,6 @@ def test_judge_refusal_gives_no_verdict():
 
 
 def test_agreement_counts_unfaithful_as_the_positive_class():
-    # (hand, judge): one caught, one missed, one false alarm, one agreed faithful
     m = agreement([(False, False), (False, True), (True, False), (True, True)])
     assert m["unfaithful_recall"] == 0.5 and m["unfaithful_precision"] == 0.5
     assert m["missed_unfaithful"] == 1 and m["false_alarms"] == 1 and m["agreement"] == 0.5

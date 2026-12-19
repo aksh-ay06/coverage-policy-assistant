@@ -15,7 +15,7 @@ def chunk(ncd: str, section: str, i: int = 0) -> Chunk:
 BG_A = chunk("A", "item_service_description")
 RULES_A0, RULES_A1 = chunk("A", "indications_limitations", 0), chunk("A", "indications_limitations", 1)
 RULES_B0 = chunk("B", "indications_limitations", 0)
-BG_C = chunk("C", "item_service_description")  # C has no rules section at all
+BG_C = chunk("C", "item_service_description")
 ALL = [BG_A, RULES_A0, RULES_A1, RULES_B0, BG_C]
 
 
@@ -32,10 +32,8 @@ def ids(hits):
 
 
 def test_background_only_ncd_gets_its_best_ranked_rules_chunk():
-    # A's background is in the top 2; A's second rules chunk ranks above its first in the pool.
     r = ListRetriever([BG_A, RULES_B0, RULES_A1, RULES_A0])
     ctx = build_context(r, "q", k=2, mode="rules", rules=rules_index(ALL))
-    # It also gets its opening rules chunk (A0), which holds the covered indications.
     assert ids(ctx) == [BG_A.chunk_id, RULES_B0.chunk_id, RULES_A1.chunk_id, RULES_A0.chunk_id]
 
 
@@ -55,7 +53,6 @@ def test_top_k_mode_is_unchanged_retrieval():
 
 
 def test_opening_rules_chunk_added_when_ncd_has_only_a_later_one():
-    # The CPAP case (q011): a later rules chunk is in the context, the opening one with the criteria isn't.
     top = [Hit(RULES_A1, 1.0)]
     assert ids(expand_with_rules(top, top, rules_index(ALL))) == [RULES_A1.chunk_id, RULES_A0.chunk_id]
 
@@ -82,4 +79,4 @@ def test_select_top_caps_list_rows_per_ncd():
 def test_list_ncd_gets_no_opening_chunk():
     rows = rules_index(ALL + [_entry("A", 0)])
     top = [Hit(_entry("A", 0), 1.0)]
-    assert ids(expand_with_rules(top, top, rows)) == [_entry("A", 0).chunk_id]  # A0 (first rows) not added
+    assert ids(expand_with_rules(top, top, rows)) == [_entry("A", 0).chunk_id]

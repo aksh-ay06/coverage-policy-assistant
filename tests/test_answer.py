@@ -58,7 +58,7 @@ def test_valid_answer_passes_first_try(tmp_path):
     call = client.calls[0]
     assert call["output_format"] is Answer
     assert call["fallbacks"] == "default" and "server-side-fallback-2026-07-01" in call["betas"]
-    assert "thinking" not in call  # thinking can't be disabled on Opus 5.5; effort is the control
+    assert "thinking" not in call
 
 
 def test_bad_quote_triggers_one_retry_with_feedback(tmp_path):
@@ -74,7 +74,7 @@ def test_still_bad_after_retry_is_downgraded_not_shown(tmp_path):
     client = FakeClient((BAD, "end_turn"), (BAD, "end_turn"))
     r = answer_question("q", HITS, client=client, log_path=None)
     assert r.downgraded and not r.answer.supported and r.answer.answer == UNVERIFIABLE
-    assert r.problems  # what failed is kept for the log
+    assert r.problems
 
 
 def test_model_refusal_is_reported_without_retry():
@@ -132,7 +132,7 @@ def test_gateway_cache_hit_is_logged_as_free(tmp_path):
     client = GatewayClient((GOOD, "end_turn"), headers=[{"x-gateway-cost-usd": "0", "x-gateway-cache": "exact"}])
     r = answer_question("q", HITS, client=client, model="claude-opus-5-5", log_path=log)
     assert r.cost_usd == 0.0 and r.cost_source == "gateway" and r.gateway_cache == ["exact"]
-    assert r.input_tokens == 1000  # usage is still the original call's, for the record
+    assert r.input_tokens == 1000
     row = json.loads(log.read_text(encoding="utf-8").splitlines()[-1])
     assert row["cost_usd"] == 0.0 and row["cost_source"] == "gateway" and row["gateway_cache"] == ["exact"]
 

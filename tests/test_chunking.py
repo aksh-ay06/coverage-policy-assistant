@@ -37,7 +37,6 @@ def test_chunk_ids_are_unique():
     assert len(ids) == len(set(ids))
 
 
-# --- list entries -------------------------------------------------------------------------
 
 from coverage_assistant.chunking import bullet_entries, chunk_document, reference_entries, resolve_pointers  # noqa: E402
 
@@ -81,9 +80,9 @@ def _doc(rules: str) -> dict:
 def test_entry_chunks_follow_section_chunks_and_quotes_stay_verbatim():
     chunks = chunk_document(_doc(REFERENCE), entries="reference")
     rules = [c for c in chunks if c.section == "indications_limitations"]
-    assert rules[0].chunk_id.endswith("indications_limitations-0")  # opening chunk is still first
+    assert rules[0].chunk_id.endswith("indications_limitations-0")
     entry = next(c for c in rules if "Percussors" in c.text and "-entry-" in c.chunk_id)
-    assert entry.text in REFERENCE  # entries are verbatim spans of the policy text
+    assert entry.text in REFERENCE
 
 
 def test_entries_none_keeps_the_old_chunking():
@@ -99,4 +98,4 @@ def test_pointer_rows_get_their_target_row():
     out = resolve_pointers(rows)
     assert out[0] == "Hydraulic Lifts\n(See Patient Lifts.)\n\nPatient Lifts\nCovered if periodic movement is necessary."
     assert out[1] == rows[1]
-    assert out[2] == rows[2]  # pointer to another NCD: unchanged
+    assert out[2] == rows[2]

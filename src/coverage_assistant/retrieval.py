@@ -141,9 +141,8 @@ class RerankingRetriever:
         if not head:
             return []
         scores = self.reranker.score(query, [chunk_embedding_text(h.chunk) for h in head])
-        order = sorted(range(len(head)), key=lambda i: (-scores[i], i))  # ties keep first-stage order
+        order = sorted(range(len(head)), key=lambda i: (-scores[i], i))
         lowest = min(scores)
-        # Chunks past the reranked pool keep first-stage order below every reranked chunk.
         return ([Hit(head[i].chunk, scores[i]) for i in order] + [Hit(h.chunk, lowest - 1.0) for h in tail])[:k]
 
 

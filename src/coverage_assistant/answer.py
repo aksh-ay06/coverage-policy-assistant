@@ -24,13 +24,12 @@ from .retrieval import Hit
 from .schemas import Answer
 
 ROOT = Path(__file__).resolve().parents[2]
-PROMPT_VERSION = "answer-v2"  # v2 adds the passing-mention rule (q037, hearing aids); v1 kept for comparison
+PROMPT_VERSION = "answer-v2"
 SYSTEM_PROMPT = (ROOT / "prompts" / f"{PROMPT_VERSION.replace('-', '_')}.md").read_text(encoding="utf-8")
 DEFAULT_MODEL = "claude-opus-5-5"
 DEFAULT_EFFORT = "medium"
 LOG_PATH = ROOT / "logs" / "requests.jsonl"
 
-# USD per 1M tokens (input, output). Update when prices or models change.
 PRICES = {
     "claude-opus-5-5": (4.00, 20.00),
     "claude-sonnet-5-5": (2.00, 10.00),
@@ -81,16 +80,16 @@ class AnswerResult:
     prompt_version: str
     chunk_ids: list[str]
     attempts: int
-    problems: list[str]  # citation problems on the final attempt (empty when it passed)
-    refused: bool  # the model declined (stop_reason == "refusal"), distinct from supported=False
-    downgraded: bool  # we forced supported=False because citations never validated
+    problems: list[str]
+    refused: bool
+    downgraded: bool
     latency_ms: int
     input_tokens: int = 0
     output_tokens: int = 0
     cost_usd: float = 0.0
     api_request_ids: list[str] = field(default_factory=list)
-    cost_source: str = "usage"  # "gateway": the LLM gateway's billed cost (a cache hit costs $0)
-    gateway_cache: list[str] = field(default_factory=list)  # per attempt: exact | semantic | miss | off ...
+    cost_source: str = "usage"
+    gateway_cache: list[str] = field(default_factory=list)
 
 
 def parse_with_headers(messages_api, **kwargs):
@@ -153,7 +152,6 @@ def answer_question(
             messages=messages,
             output_format=Answer,
             output_config={"effort": effort},
-            # Server-side refusal fallback: if the model declines, the API retries on a fallback model.
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
         )
@@ -179,7 +177,6 @@ def answer_question(
             if not problems:
                 break
         if attempts < max_attempts:
-            # Show the model its own output and what failed, then ask again.
             prior = answer.model_dump_json() if answer else "(no valid output)"
             messages = messages + [
                 {"role": "assistant", "content": prior},

@@ -24,9 +24,6 @@ from .schemas import Chunk
 
 RULES_SECTION = "indications_limitations"
 MODES = ("top-k", "rules")
-# At most this many list-row chunks (chunk ids with "-entry-") per NCD in the top k. The DME
-# reference list has 131 rows; uncapped, its rows crowded other NCDs out (q013, hospital bed).
-# Sweep on 51 training questions: caps 3 and 2 fix q013 for hybrid only, 1 fixes it for both.
 DEFAULT_MAX_ENTRIES = 1
 
 
@@ -72,9 +69,9 @@ def expand_with_rules(top: list[Hit], pool: list[Hit], rules: dict[str, list[Chu
             have.add(c.chunk_id)
 
     list_ncds = {h.chunk.ncd_id for h in top if is_entry(h.chunk)}
-    for ncd in dict.fromkeys(h.chunk.ncd_id for h in top):  # rank order, de-duplicated
+    for ncd in dict.fromkeys(h.chunk.ncd_id for h in top):
         if ncd not in rules or ncd in list_ncds:
-            continue  # a list NCD's opening chunk is just its first rows, not its criteria
+            continue
         if ncd not in covered:
             ranked = next((h.chunk for h in pool if h.chunk.ncd_id == ncd and h.chunk.section == RULES_SECTION), None)
             if ranked is not None:

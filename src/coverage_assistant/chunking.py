@@ -66,7 +66,7 @@ def reference_entries(text: str) -> list[str]:
     if not m:
         return []
     paras = [p.strip() for p in text[m.end():].split("\n\n") if p.strip()]
-    return [p for p in paras if "\n" in p]  # a name line plus at least one coverage line
+    return [p for p in paras if "\n" in p]
 
 
 _POINTER = re.compile(r"\(See ([^,§.)]+)[.)]*")
@@ -99,7 +99,7 @@ def bullet_entries(text: str, min_run: int = 6, max_len: int = 200) -> list[str]
             continue
         j = i
         while j < len(lines) and (lines[j].startswith("- ") or len(lines[j]) < 40):
-            j += 1  # a run of bullets, allowing short sub-headings such as "Monthly" between them
+            j += 1
         bullets = [k for k in range(i, j) if lines[k].startswith("- ")]
         if len(bullets) >= min_run and all(len(lines[k]) <= max_len for k in bullets):
             lead = next((lines[k] for k in range(i - 1, -1, -1) if len(lines[k]) >= 40), "")

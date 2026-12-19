@@ -103,7 +103,7 @@ def create_app(retriever=None, chunks=None, answer_fn=None) -> FastAPI:
         hits = build_context(state["retriever"], q.question, q.k, "rules", state["rules"])
         try:
             r = state["answer_fn"](q.question, hits)
-        except Exception as e:  # credentials missing, API down: say so instead of a bare 500
+        except Exception as e:
             name = type(e).__name__
             if "Authentication" in name or "api_key" in str(e).lower() or "credentials" in str(e).lower():
                 raise HTTPException(503, "No Anthropic credentials: set ANTHROPIC_API_KEY (or run `ant auth login`).") from e

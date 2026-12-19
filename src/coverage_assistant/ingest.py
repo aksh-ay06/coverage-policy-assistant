@@ -16,7 +16,6 @@ from pathlib import Path
 BASE = "https://api.coverage.cms.gov/v1"
 NCD_LIST = f"{BASE}/reports/national-coverage-ncd/"
 
-# Sections we index. `ama_statement` is deliberately excluded (AMA-copyrighted CPT text).
 TEXT_FIELDS = (
     "item_service_description",
     "indications_limitations",
@@ -42,7 +41,7 @@ def fetch_all(raw_dir: Path, delay_s: float = 0.2, force: bool = False) -> int:
         doc = _get_json(BASE + row["url"])
         path.write_text(json.dumps(doc["data"][0], indent=1), encoding="utf-8")
         fetched += 1
-        time.sleep(delay_s)  # be polite to a public API
+        time.sleep(delay_s)
     return fetched
 
 
@@ -72,7 +71,7 @@ def clean_html(raw: str | None) -> str:
     if not raw:
         return ""
     unescaped = html.unescape(raw)
-    if "&lt;" in unescaped or "&gt;" in unescaped:  # double-escaped
+    if "&lt;" in unescaped or "&gt;" in unescaped:
         unescaped = html.unescape(unescaped)
     parser = _TextExtractor()
     parser.feed(unescaped)

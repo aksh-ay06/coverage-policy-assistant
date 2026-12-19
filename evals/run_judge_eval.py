@@ -40,9 +40,9 @@ def agreement(pairs: list[tuple[bool, bool]]) -> dict:
     n = len(pairs)
     if not n:
         return {"n": 0}
-    tp = sum(1 for h, j in pairs if not h and not j)  # both say unfaithful
-    fp = sum(1 for h, j in pairs if h and not j)  # judge flags a faithful answer
-    fn = sum(1 for h, j in pairs if not h and j)  # judge misses an unfaithful answer
+    tp = sum(1 for h, j in pairs if not h and not j)
+    fp = sum(1 for h, j in pairs if h and not j)
+    fn = sum(1 for h, j in pairs if not h and j)
     tn = n - tp - fp - fn
     po = (tp + tn) / n
     pe = ((tp + fn) * (tp + fp) + (tn + fp) * (tn + fn)) / (n * n)
@@ -82,7 +82,7 @@ def main() -> None:
     if args.estimate:
         chars = sum(len(JUDGE_PROMPT) + len(format_context(h)) + len(format_answer(a)) + len(it["question"])
                     for it in items for h, a in [prepared(it)])
-        tin, tout = chars / 4, 2500 * len(items)  # output includes thinking; 2,500 is a guess
+        tin, tout = chars / 4, 2500 * len(items)
         pin, pout = PRICES.get(args.model, (0, 0))
         print(f"{len(items)} items, ~{tin:,.0f} input + ~{tout:,.0f} output tokens => ~${(tin * pin + tout * pout) / 1e6:.2f} on {args.model}")
         return

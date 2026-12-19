@@ -17,7 +17,6 @@ CHUNKS = [
     _chunk("acu", "Acupuncture", "Acupuncture for chronic low back pain."),
 ]
 
-# Hand-built concept space: [sleep/breathing-machine, oxygen, needles/back]
 CONCEPTS = {"cpap": [1, 0, 0], "sleep": [1, 0, 0], "breathing machine": [1, 0, 0], "oxygen": [0, 1, 0], "acupuncture": [0, 0, 1], "needles": [0, 0, 1]}
 
 
@@ -45,7 +44,7 @@ class FakeEmbedder:
 
 def test_dense_finds_paraphrase_that_bm25_misses():
     query = "will they pay for a breathing machine at night"
-    assert BM25Retriever(CHUNKS).search(query, k=3) == []  # no shared terms with any chunk
+    assert BM25Retriever(CHUNKS).search(query, k=3) == []
     hits = DenseRetriever(CHUNKS, FakeEmbedder()).search(query, k=1)
     assert hits[0].chunk.chunk_id == "cpap"
 
@@ -64,7 +63,7 @@ class _Fixed:
 def test_rrf_scores_and_order():
     hybrid = HybridRetriever([_Fixed(["cpap", "oxygen"]), _Fixed(["oxygen", "acu"])], rrf_k=60)
     hits = hybrid.search("q", k=3)
-    assert [h.chunk.chunk_id for h in hits] == ["oxygen", "cpap", "acu"]  # in both lists beats first in one
+    assert [h.chunk.chunk_id for h in hits] == ["oxygen", "cpap", "acu"]
     assert abs(hits[0].score - (1 / 62 + 1 / 61)) < 1e-12
     assert abs(hits[1].score - 1 / 61) < 1e-12
 
@@ -87,7 +86,7 @@ def test_embedding_cache_reuses_vectors(tmp_path):
     b = cached_document_embeddings(emb, texts, tmp_path)
     assert emb.doc_calls == 1
     np.testing.assert_array_equal(a, b)
-    cached_document_embeddings(emb, ["cpap", "acupuncture"], tmp_path)  # different texts -> new cache entry
+    cached_document_embeddings(emb, ["cpap", "acupuncture"], tmp_path)
     assert emb.doc_calls == 2
 
 
@@ -120,7 +119,7 @@ def test_reranker_promotes_a_low_ranked_match_from_the_pool():
     r = RerankingRetriever(base, FakeReranker(), pool=50)
     hits = r.search("breathing program for copd", k=1)
     assert [h.chunk.ncd_id for h in hits] == ["3"]
-    assert base.requested_k == 50  # reranks the whole pool, not just the top k
+    assert base.requested_k == 50
 
 
 def test_reranker_ties_keep_first_stage_order():
@@ -136,4 +135,4 @@ def test_reranker_handles_empty_pool():
 def test_chunks_past_the_rerank_pool_follow_in_first_stage_order():
     chunks = [_c(1, "alpha"), _c(2, "copd"), _c(3, "copd copd"), _c(4, "delta")]
     hits = RerankingRetriever(FixedRetriever(chunks), FakeReranker(), pool=2).search("copd", k=4)
-    assert [h.chunk.ncd_id for h in hits] == ["2", "1", "3", "4"]  # 3 matches but is outside the pool
+    assert [h.chunk.ncd_id for h in hits] == ["2", "1", "3", "4"]

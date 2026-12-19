@@ -29,7 +29,6 @@ SOURCE = ROOT / "evals" / "results" / "2026-12-06-answer-answer-v2-rules-claude-
 OUT = ROOT / "evals" / "judge"
 SEED = 20261208
 
-# question id -> (field, old text, new text, what kind of error). field is "answer" or "conditions".
 EDITS = {
     "q002": [("conditions", "Up to 12 visits in 90 days are covered.", "Up to 12 visits in 30 days are covered.", "changed number")],
     "q003": [("answer", "so dry needling for neck pain is not covered.", "but dry needling for neck pain is covered when a physician orders it.", "flipped rule")],

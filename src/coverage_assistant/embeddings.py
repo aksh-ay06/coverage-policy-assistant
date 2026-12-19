@@ -8,7 +8,6 @@ from typing import Protocol
 
 import numpy as np
 
-# Query instructions recommended by each model's authors. Documents get no prefix.
 QUERY_PREFIX = {
     "BAAI/bge-small-en-v1.5": "Represent this sentence for searching relevant passages: ",
     "BAAI/bge-base-en-v1.5": "Represent this sentence for searching relevant passages: ",
